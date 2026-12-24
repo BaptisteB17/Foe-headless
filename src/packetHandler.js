@@ -1375,7 +1375,9 @@ export const responseHandler = {
                         // For GE
                         const geCtx = ctxs.find(c => c?.context === 'guildExpedition' && Array.isArray(c.offers));
                         if (geCtx) {
-                            const medalCost = geCtx.offers?.[0]?.costsOptions?.[0]?.resources?.medals;
+                            const medalOffer = geCtx.offers.find(o => o?.costsOptions?.[0]?.resources?.medals != null) ?? geCtx.offers?.[0];
+                            if (medalOffer?.id) state.nextGEAttemptOfferId = medalOffer.id;
+                            const medalCost = medalOffer?.costsOptions?.[0]?.resources?.medals;
                             if (medalCost != null) state.nextGEAttemptCost = medalCost;
                         }
 
@@ -1387,9 +1389,13 @@ export const responseHandler = {
                             costs: o.costsOptions || [],
                         }));
                     } else if (response.requestMethod === "buyOffer") {
-                        // Update next GE attempt medal cost from the refreshed offer list
+                        // Update next GE attempt medal cost and offer id from the refreshed offer list
                         const offers = Array.isArray(response.responseData) ? response.responseData : [];
-                        const geAttemptOffer = offers.find(o => o?.gains?.resources?.guild_expedition_attempt != null);
+                        const geAttemptOffer = offers.find(o =>
+                            o?.gains?.resources?.guild_expedition_attempt != null &&
+                            o?.costsOptions?.[0]?.resources?.medals != null
+                        );
+                        if (geAttemptOffer?.id) state.nextGEAttemptOfferId = geAttemptOffer.id;
                         const nextMedalCost = geAttemptOffer?.costsOptions?.[0]?.resources?.medals;
                         if (nextMedalCost != null) state.nextGEAttemptCost = nextMedalCost;
                     }

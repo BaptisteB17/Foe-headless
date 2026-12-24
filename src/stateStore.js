@@ -50,6 +50,7 @@ function createInitialWorldRuntimeState() {
     secondWaveEra: null,
     secondWaveTotalWaves: null,
     nextGEAttemptCost: null,
+    nextGEAttemptOfferId: null,
     isRunningBattle: false,
     treasuryResources: {},
     GEUnlockCosts: {},

@@ -3,21 +3,25 @@ import chalk                        from 'chalk';
 import { state }                    from '../stateStore.js';
 import { payloadBuilder }           from '../packetHandler.js';
 import { sendPacket }               from '../transport/sendPacket.js';
-import { sleep, sleepHuman }        from '../utils/sleep.js';
-import { log, warn, err }           from '../logger.js';
-import { collectIncidents }         from './collectIncidents.js';
+import { sleep, sleepBetween, sleepHuman } from '../utils/sleep.js';
+import { DEFAULT_GPU_LABEL }                 from '../transport/tracking.js';
+import { log, warn, err }                    from '../logger.js';
+import { collectIncidents }                  from './collectIncidents.js';
 
 /**
  * Task: Guild Expedition automation ported from FoE-Tool and updated for ForgeHX 1.350:
  *   - Uses `state` instead of legacy `window` globals
- *   - Handles `GuildExpeditionTrialsOverview` by selecting a trial when none is active yet
+ *   - Handles `GuildExpeditionTrialsOverview` by selecting a trial then refreshing overview
+ *   - Emits GE entry performance metrics (FPSPerformance City + LoadTimePerformance GE)
  *   - Unlocks difficulties up to level 4 if guild treasury resources suffice
  *   - Passes explicit `ArmyContext`, `ArmyPoolTemplate`, `ArmyPool`, and `GuildExpeditionBattleType`
- *     (including wave 2 support)
- *   - Purchases additional attempts with medals up to `state.maxAttemptCost`
+ *     (matching fr6.har: attackerPlayerId=0, currentWaveId=0 on both waves, totalWaves=2 on wave 2)
+ *   - Sends `markContributionNotificationsRead` after battles/chests
+ *   - Purchases additional attempts via ResourceShopService.getContexts(["guildExpedition"]) & buyOffer
  */
 export async function guildExpedition({ cfg, client, jar } = {}) {
   const pause = () => sleepHuman(state.breakLength || 841, 0.4);
+  const geEnterTs = Date.now();
 
   try {
     if (state.isRunningBattle) {
@@ -48,6 +52,11 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
       const selectPayload = payloadBuilder.generatePayload('GuildExpeditionService', 'selectTrial');
       selectPayload[0].requestData.push(trialId);
       await sendPacket({ client, jar }, selectPayload);
+
+      // Matches fr6.har: selectTrial([id]) -> ~573ms -> getOverview([])
+      await sleepBetween(500, 650);
+      const refreshOverview = payloadBuilder.generatePayload('GuildExpeditionService', 'getOverview');
+      await sendPacket({ client, jar }, refreshOverview);
       await pause();
     }
 
@@ -56,6 +65,24 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
       process.stdout.write('\n');
       return;
     }
+
+    // Emit GE entry performance telemetry matching fr6.har (FPSPerformance City + LoadTimePerformance GE)
+    const fpsReq = payloadBuilder.generatePayload('LogService', 'logPerformanceMetrics');
+    fpsReq[0].requestData = [{
+      __class__    : 'FPSPerformance',
+      module       : 'City',
+      fps          : 30,
+      vram         : 0,
+      isLimited    : true,
+      openflVersion: state.openflVersion || 'OFL-7.1.1',
+      gpu          : cfg?.gpuLabel || DEFAULT_GPU_LABEL
+    }];
+    const prevPerf = state.performance;
+    state.performance = { module: 'GE', loadTime: Math.max(150, Date.now() - geEnterTs) };
+    const loadReq = payloadBuilder.generatePayload('LogService', 'logPerformanceMetrics');
+    state.performance = prevPerf;
+    await sendPacket({ client, jar }, [...fpsReq, ...loadReq]);
+    await pause();
 
     // 2. Check and unlock GE difficulties (1..4)
     const getDifficultiesPayload = payloadBuilder.generatePayload('GuildExpeditionService', 'getDifficulties');
@@ -190,7 +217,7 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
           attackPayload[0].requestData.push(
             {
               __class__       : 'GuildExpeditionBattleType',
-              attackerPlayerId: state.playerId || 0,
+              attackerPlayerId: 0,
               defenderPlayerId: 0,
               type            : 'guild_expedition',
               currentWaveId   : 0,
@@ -201,6 +228,11 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
             true
           );
           await sendPacket({ client, jar }, attackPayload);
+          await sleepBetween(500, 700);
+
+          // Matches fr6.har: markContributionNotificationsRead([]) after battle
+          const markReadPayload = payloadBuilder.generatePayload('GuildExpeditionService', 'markContributionNotificationsRead');
+          await sendPacket({ client, jar }, markReadPayload);
           await pause();
 
           if (state.nextWave && state.lastBattleOutcome) {
@@ -208,11 +240,11 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
             secondWavePayload[0].requestData.push(
               {
                 __class__       : 'GuildExpeditionBattleType',
-                attackerPlayerId: state.playerId || 0,
+                attackerPlayerId: 0,
                 defenderPlayerId: 0,
                 ...(state.secondWaveEra ? { era: state.secondWaveEra } : {}),
                 type            : 'guild_expedition',
-                currentWaveId   : 1,
+                currentWaveId   : 0,
                 totalWaves      : state.secondWaveTotalWaves || 2,
                 encounterId,
                 armyId          : 0
@@ -234,6 +266,7 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
       // Out of attempts -> check medal shop
       if (Number(state.inventory?.guild_expedition_attempt ?? 0) === 0) {
         const getContextsPayload = payloadBuilder.generatePayload('ResourceShopService', 'getContexts');
+        getContextsPayload[0].requestData.push(['guildExpedition']);
         await sendPacket({ client, jar }, getContextsPayload);
         await pause();
 
@@ -242,9 +275,18 @@ export async function guildExpedition({ cfg, client, jar } = {}) {
           state.nextGEAttemptCost <= state.maxAttemptCost &&
           state.nextGEAttemptCost <= Number(state.inventory?.medals ?? 0)
         ) {
+          const offerId   = state.nextGEAttemptOfferId || 'guild_expedition_attempt1medals0';
+          const offerCost = state.nextGEAttemptCost;
           const buyOfferPayload = payloadBuilder.generatePayload('ResourceShopService', 'buyOffer');
+          buyOfferPayload[0].requestData.push(
+            offerId,
+            {
+              __class__: 'Resources',
+              resources: { medals: offerCost }
+            }
+          );
           await sendPacket({ client, jar }, buyOfferPayload);
-          log(`[GE] Purchased extra GE attempt for ${chalk.yellow(state.nextGEAttemptCost)} medals`);
+          log(`[GE] Purchased extra GE attempt (${offerId}) for ${chalk.yellow(offerCost)} medals`);
           await pause();
           continue;
         } else {
