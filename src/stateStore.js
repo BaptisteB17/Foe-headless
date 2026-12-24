@@ -124,6 +124,16 @@ export const state = {
     loadTime: 14582
   },
 
+  viewport: {
+    stageWidth: 1352,
+    stageHeight: 947,
+    bufferWidth: 1352,
+    bufferHeight: 947,
+    displayWidth: 1920,
+    displayHeight: 1080,
+    contentsScaleFactor: 1
+  },
+
   loginTimestamp: 0,
   startupTime: 11543,
 
@@ -188,6 +198,9 @@ export const state = {
     if (cfg.breakLength != null) this.breakLength = cfg.breakLength;
     if (cfg.breakLengthMin != null) this.breakLengthMin = cfg.breakLengthMin;
     if (cfg.breakLengthMax != null) this.breakLengthMax = cfg.breakLengthMax;
+    if (cfg.viewport && typeof cfg.viewport === 'object') {
+      this.viewport = { ...this.viewport, ...cfg.viewport };
+    }
   },
 
   merge(obj) {

@@ -1,6 +1,7 @@
 // src/transport/tracking.js
 // Sends ForgeHX `/game/tracking?action=track_loading_process&step=...` GET pings
-// with exact browser headers matching live HAR captures.
+// with exact browser headers and `encodeURIComponent` query encoding (%20, literal parens)
+// matching jQuery `$.get` and live HAR captures.
 
 import { state }              from '../stateStore.js';
 import { warn }               from '../logger.js';
@@ -9,18 +10,26 @@ import { recordHttpExchange } from '../utils/packetLogger.js';
 export const DEFAULT_GPU_LABEL =
   'ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar';
 
+/**
+ * Encode query parameters identically to jQuery's `$.get` (`encodeURIComponent`),
+ * using `%20` for spaces and keeping `(` / `)` unencoded.
+ */
+export function buildTrackingQuery(step, details = {}) {
+  const entries = [
+    ['action', 'track_loading_process'],
+    ['step', step],
+    ...Object.entries(details).filter(([, v]) => v != null)
+  ];
+  return entries
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
+    .join('&');
+}
+
 export async function trackLoadingProcess({ client, jar }, step, details = {}) {
   if (!client || !state.currentWorld) return false;
 
-  const params = new URLSearchParams({
-    action: 'track_loading_process',
-    step
-  });
-  for (const [k, v] of Object.entries(details)) {
-    if (v != null) params.set(k, String(v));
-  }
-
-  const url = `https://${state.currentWorld}.forgeofempires.com/game/tracking?${params.toString()}`;
+  const qs  = buildTrackingQuery(step, details);
+  const url = `https://${state.currentWorld}.forgeofempires.com/game/tracking?${qs}`;
   const referer =
     state.gameIndexUrl ||
     `https://${state.currentWorld}.forgeofempires.com/game/index?ref=master-page-login`;
@@ -41,24 +50,28 @@ export async function trackLoadingProcess({ client, jar }, step, details = {}) {
       http2    : true,
       headers  : reqHeaders
     });
+    const effectiveHeaders = res?.request?.options?.headers || reqHeaders;
     recordHttpExchange({
-      label     : 'game_tracking',
-      method    : 'GET',
+      label      : 'game_tracking',
+      method     : 'GET',
       url,
-      reqHeaders,
-      statusCode: res?.statusCode ?? 200,
-      resHeaders: res?.headers,
-      durationMs: Date.now() - startedAt,
+      reqHeaders : effectiveHeaders,
+      statusCode : res?.statusCode ?? 200,
+      resHeaders : res?.headers,
+      startedAtMs: startedAt,
+      durationMs : Date.now() - startedAt,
       jar
     });
     return true;
   } catch (error) {
+    const effectiveHeaders = error?.request?.options?.headers || reqHeaders;
     recordHttpExchange({
-      label     : 'game_tracking',
-      method    : 'GET',
+      label      : 'game_tracking',
+      method     : 'GET',
       url,
-      reqHeaders,
-      durationMs: Date.now() - startedAt,
+      reqHeaders : effectiveHeaders,
+      startedAtMs: startedAt,
+      durationMs : Date.now() - startedAt,
       error,
       jar
     });

@@ -54,13 +54,14 @@ async function _dispatchPacket({ client: game, jar }, payload) {
     });
   } catch (networkErr) {
     recordHttpExchange({
-      label     : 'game_json',
-      method    : 'POST',
+      label      : 'game_json',
+      method     : 'POST',
       url,
-      reqHeaders,
-      reqBody   : payload,
-      durationMs: Date.now() - startedAt,
-      error     : networkErr,
+      reqHeaders : networkErr?.request?.options?.headers || reqHeaders,
+      reqBody    : payload,
+      startedAtMs: startedAt,
+      durationMs : Date.now() - startedAt,
+      error      : networkErr,
       jar
     });
     err('[NETWORK]', networkErr.message);
@@ -74,15 +75,16 @@ async function _dispatchPacket({ client: game, jar }, payload) {
   const responses = JSON.parse(res.body);
 
   recordHttpExchange({
-    label     : 'game_json',
-    method    : 'POST',
+    label      : 'game_json',
+    method     : 'POST',
     url,
-    reqHeaders,
-    reqBody   : payload,
-    statusCode: res.statusCode,
-    resHeaders: res.headers,
-    resBody   : responses,
-    durationMs: Date.now() - startedAt,
+    reqHeaders : res?.request?.options?.headers || reqHeaders,
+    reqBody    : payload,
+    statusCode : res.statusCode,
+    resHeaders : res.headers,
+    resBody    : responses,
+    startedAtMs: startedAt,
+    durationMs : Date.now() - startedAt,
     jar
   });
 

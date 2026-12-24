@@ -68,14 +68,14 @@ program
     process.exit(1);
   }
 
-  const { game, jar, targetWorlds, region } = await initSession(cfg);
+  const { game, jar, targetWorlds, region, browserProfile } = await initSession(cfg);
 
   for (let wIdx = 0; wIdx < targetWorlds.length; wIdx++) {
     const worldId = targetWorlds[wIdx];
 
     if (wIdx > 0) {
       await sleepBetween(2000, 4000);
-      await joinWorld({ worldId, jar, region });
+      await joinWorld({ worldId, jar, region, browserProfile });
     }
 
     log(

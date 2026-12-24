@@ -923,17 +923,18 @@ export const payloadBuilder = {
 
             case 'LogService':
                 if (requestMethod === 'logViewportMetrics') {
+                    const vp = state.viewport || {};
                     return [{
                         __class__: 'ServerRequest',
                         requestData: [{
                             __class__: 'ViewportMetrics',
-                            stageWidth: 1352,
-                            stageHeight: 947,
-                            bufferWidth: 1352,
-                            bufferHeight: 947,
-                            displayWidth: 1920,
-                            displayHeight: 1080,
-                            contentsScaleFactor: 1
+                            stageWidth: vp.stageWidth ?? 1352,
+                            stageHeight: vp.stageHeight ?? 947,
+                            bufferWidth: vp.bufferWidth ?? 1352,
+                            bufferHeight: vp.bufferHeight ?? 947,
+                            displayWidth: vp.displayWidth ?? 1920,
+                            displayHeight: vp.displayHeight ?? 1080,
+                            contentsScaleFactor: vp.contentsScaleFactor ?? 1
                         }],
                         requestClass: 'LogService',
                         requestMethod: 'logViewportMetrics',

@@ -23,6 +23,18 @@ minROI: 0.10
 # Optional: record all HTTP & WebSocket exchanges (redacted JSONL)
 # recordLog: true  # or a custom path like "logs/my-run.jsonl"
 
+# Optional: browser fingerprint & session settings
+# useRememberMe: true
+# acceptLanguage: "fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7"
+# viewport:
+#   stageWidth: 1024
+#   stageHeight: 947
+#   bufferWidth: 1024
+#   bufferHeight: 947
+#   displayWidth: 1920
+#   displayHeight: 1080
+#   contentsScaleFactor: 1
+
 # Optional custom task list (omit to run the default FoE-Tool pipeline):
 # tasks:
 #   - collectProductionAll

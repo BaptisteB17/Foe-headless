@@ -5,6 +5,7 @@ import { CookieJar }            from 'tough-cookie';
 import { log }                  from './logger.js';
 import { state }                from './stateStore.js';
 import { sleep, randomBetween } from './utils/sleep.js';
+import { resolveBrowserProfile } from './utils/browserProfile.js';
 import {
   seedMandatoryCookies,
   seedMetricsUvId,
@@ -18,9 +19,6 @@ import {
   setActiveSocket,
   closeActiveSocket
 } from './transport/socketClient.js';
-
-const USER_AGENT =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
 
 // Cache parsed ForgeHX bundle values across world switches in the same session
 const forgeBundleCache = new Map();
@@ -42,9 +40,6 @@ export function extractGatewayFromHtml(html, fallbackWorld = null) {
 
 /**
  * Extract `{ socketGatewayUrl, socketToken }` from `/game/index` HTML.
- * Supports ForgeHX 1.350 config format:
- *   socketGatewayUrl: (location.protocol === 'https:' ? 'wss' : 'ws') + '://fr5.forgeofempires.com/socket/',
- *   socketToken: '...',
  */
 export function extractSocketConfigFromHtml(html, fallbackWorld = null) {
   let socketGatewayUrl = null;
@@ -69,8 +64,7 @@ export function extractSocketConfigFromHtml(html, fallbackWorld = null) {
 
 /**
  * Extract the live ForgeHX client bundle URL from `/game/index` HTML,
- * supporting Haxe 5 / OpenFL 7 filenames (`ForgeHX-openfl7.1.1-haxe5.0.0-preview.1-29332565.js`)
- * while ignoring example comments (`foezz.innogamescdn.com/...-a1b2c3d4.js`).
+ * supporting Haxe 5 / OpenFL 7 filenames while ignoring example comments.
  */
 export function extractForgeHXUrlFromHtml(html) {
   const bundleVarMatch = /\bclientBundleUrl\s*=\s*['"]([^'"]*ForgeHX-[^'"]+\.js)['"]/.exec(html);
@@ -92,7 +86,7 @@ export function extractForgeHXUrlFromHtml(html) {
 }
 
 /**
- * Extract signature salt and Client-Identification fields from ForgeHX JS bundle text.
+ * Extract signature salt, Client-Identification metadata, and openflVersion from ForgeHX JS bundle text.
  */
 export function parseForgeHXBundle(forgeJs) {
   const saltMatch = /this\._signatureHash\s*\+\s*["']([A-Za-z0-9+/=]+)["']/.exec(forgeJs);
@@ -147,20 +141,30 @@ export function resolveTargetWorlds(cfg = {}) {
 
 /**
  * Load a world's `/game/index` login URL, reset per-world runtime state,
- * and populate `worldCatalogHash`, `signatureSalt`, and `Client-Identification` headers.
+ * extract gateway hash, socket config & ForgeHX keys, and register SocketClient
+ * (startup() triggers connect() at exact ForgeHX bootstrap timing).
  */
-export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = null, jar, region = 'fr', autoConnectSocket = false }) {
+export async function connectWorldFromLoginUrl({
+  loginUrl,
+  expectedWorldId = null,
+  jar,
+  region = 'fr',
+  browserProfile = null,
+  autoConnectSocket = false
+}) {
+  const profile = browserProfile || resolveBrowserProfile({ region });
   const portalOrigin = `https://${region}0.forgeofempires.com`;
   const indexHeaders = {
-    'user-agent'               : USER_AGENT,
+    'user-agent'               : profile.userAgent,
     'accept'                   : 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-    'accept-language'          : 'en-GB,en-US;q=0.9,en;q=0.8',
+    'accept-language'          : profile.acceptLanguage,
     'referer'                  : `${portalOrigin}/`,
     'upgrade-insecure-requests': '1',
     'sec-fetch-dest'           : 'document',
     'sec-fetch-mode'           : 'navigate',
     'sec-fetch-site'           : 'same-site',
-    'sec-fetch-user'           : '?1'
+    'sec-fetch-user'           : '?1',
+    'priority'                 : 'u=0, i'
   };
   const indexStart = Date.now();
   const resp = await got.get(loginUrl, {
@@ -182,7 +186,6 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
     throw new Error('unable to determine target world identifier from login page');
   }
 
-  // Cleanly disconnect any previous world's WebSocket before switching
   closeActiveSocket();
 
   state.switchWorld(resolvedWorld);
@@ -197,13 +200,13 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
   state.socketToken      = socketToken;
 
   recordHttpExchange({
-    label     : 'game_index',
-    method    : 'GET',
-    url       : resp.url || loginUrl,
-    reqHeaders: indexHeaders,
-    statusCode: resp.statusCode,
-    resHeaders: resp.headers,
-    resBody   : {
+    label      : 'game_index',
+    method     : 'GET',
+    url        : resp.url || loginUrl,
+    reqHeaders : resp?.request?.options?.headers || indexHeaders,
+    statusCode : resp.statusCode,
+    resHeaders : resp.headers,
+    resBody    : {
       htmlBytes       : Buffer.byteLength(html, 'utf8'),
       world           : resolvedWorld,
       hasGatewayHash  : Boolean(gw?.hash),
@@ -211,7 +214,8 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
       socketGatewayUrl,
       forgeHXUrl      : scriptUrl
     },
-    durationMs: Date.now() - indexStart,
+    startedAtMs: indexStart,
+    durationMs : Date.now() - indexStart,
     jar
   });
 
@@ -220,9 +224,9 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
   let parsed = forgeBundleCache.get(scriptUrl);
   if (!parsed) {
     const hxHeaders = {
-      'user-agent'     : USER_AGENT,
+      'user-agent'     : profile.userAgent,
       'accept'         : '*/*',
-      'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8',
+      'accept-language': profile.acceptLanguage,
       'origin'         : `https://${resolvedWorld}.forgeofempires.com`,
       'referer'        : `https://${resolvedWorld}.forgeofempires.com/`,
       'sec-fetch-dest' : 'script',
@@ -239,13 +243,13 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
     forgeBundleCache.set(scriptUrl, parsed);
 
     recordHttpExchange({
-      label     : 'forgehx_bundle',
-      method    : 'GET',
-      url       : scriptUrl,
-      reqHeaders: hxHeaders,
-      statusCode: hxResp.statusCode,
-      resHeaders: hxResp.headers,
-      resBody   : {
+      label      : 'forgehx_bundle',
+      method     : 'GET',
+      url        : scriptUrl,
+      reqHeaders : hxResp?.request?.options?.headers || hxHeaders,
+      statusCode : hxResp.statusCode,
+      resHeaders : hxResp.headers,
+      resBody    : {
         jsBytes        : Buffer.byteLength(forgeJs, 'utf8'),
         version        : parsed.version,
         requiredVersion: parsed.requiredVersion,
@@ -253,7 +257,8 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
         platformVersion: parsed.platformVersion,
         openflVersion  : parsed.openflVersion
       },
-      durationMs: Date.now() - hxStart
+      startedAtMs: hxStart,
+      durationMs : Date.now() - hxStart
     });
   }
 
@@ -266,15 +271,14 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
     parsed.platformVersion
   );
 
-  // Register SocketClient; startup() triggers connect() at exact browser step
-  // (between ConfigureAssetsCommand and ConfigureLoadingScreenCommand, before HTTP #0)
   if (socketGatewayUrl) {
     const wsClient = new SocketClient({
-      url      : socketGatewayUrl,
-      token    : socketToken,
-      worldId  : resolvedWorld,
+      url           : socketGatewayUrl,
+      token         : socketToken,
+      worldId       : resolvedWorld,
       jar,
-      userAgent: USER_AGENT
+      userAgent     : profile.userAgent,
+      acceptLanguage: profile.acceptLanguage
     });
     setActiveSocket(wsClient);
     if (autoConnectSocket) {
@@ -288,14 +292,16 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
 /**
  * Join a specific world via `play_now_login` and initialize its gateway hash & ForgeHX keys.
  */
-export async function joinWorld({ worldId, jar, region = 'fr' }) {
+export async function joinWorld({ worldId, jar, region = 'fr', browserProfile = null }) {
+  const profile = browserProfile || resolveBrowserProfile({ region });
   const portalOrigin = `https://${region}0.forgeofempires.com`;
 
   const joinUrl = `${portalOrigin}/start/index?action=play_now_login`;
   const joinHeaders = {
     origin            : portalOrigin,
     referer           : `${portalOrigin}/page/`,
-    'user-agent'      : USER_AGENT,
+    'user-agent'      : profile.userAgent,
+    'accept-language' : profile.acceptLanguage,
     'x-requested-with': 'XMLHttpRequest',
     'content-type'    : 'application/x-www-form-urlencoded'
   };
@@ -309,15 +315,16 @@ export async function joinWorld({ worldId, jar, region = 'fr' }) {
   const join = JSON.parse(joinResp.body);
 
   recordHttpExchange({
-    label     : 'play_now_login',
-    method    : 'POST',
-    url       : joinUrl,
-    reqHeaders: joinHeaders,
-    reqBody   : { json: JSON.stringify({ world_id: worldId }) },
-    statusCode: joinResp.statusCode,
-    resHeaders: joinResp.headers,
-    resBody   : join,
-    durationMs: Date.now() - joinStart,
+    label      : 'play_now_login',
+    method     : 'POST',
+    url        : joinUrl,
+    reqHeaders : joinResp?.request?.options?.headers || joinHeaders,
+    reqBody    : { json: JSON.stringify({ world_id: worldId }) },
+    statusCode : joinResp.statusCode,
+    resHeaders : joinResp.headers,
+    resBody    : join,
+    startedAtMs: joinStart,
+    durationMs : Date.now() - joinStart,
     jar
   });
 
@@ -329,7 +336,8 @@ export async function joinWorld({ worldId, jar, region = 'fr' }) {
     loginUrl       : join.login_url,
     expectedWorldId: worldId,
     jar,
-    region
+    region,
+    browserProfile : profile
   });
 
   log(`[CONNECTION] Successful connection to world: ${chalk.yellow(connectedWorld)} (client v${state.header.version})`);
@@ -337,9 +345,10 @@ export async function joinWorld({ worldId, jar, region = 'fr' }) {
 }
 
 export async function initSession(cfg) {
-  const region       = cfg.region || 'fr';
-  const playOrigin   = `https://${region}-play.forgeofempires.com`;
-  const portalOrigin = `https://${region}0.forgeofempires.com`;
+  const region         = cfg.region || 'fr';
+  const browserProfile = resolveBrowserProfile(cfg);
+  const playOrigin     = `https://${region}-play.forgeofempires.com`;
+  const portalOrigin   = `https://${region}0.forgeofempires.com`;
 
   /* ── Cookie jar scaffolding (matches browser pre-login cookie state) ── */
   const jar = new CookieJar();
@@ -353,8 +362,8 @@ export async function initSession(cfg) {
     cookieJar: jar,
     http2    : true,
     headers  : {
-      'user-agent'     : USER_AGENT,
-      'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8'
+      'user-agent'     : browserProfile.userAgent,
+      'accept-language': browserProfile.acceptLanguage
     }
   });
 
@@ -376,34 +385,40 @@ export async function initSession(cfg) {
   const login = JSON.parse(loginResp.body);
 
   recordHttpExchange({
-    label     : 'api_login',
-    method    : 'POST',
-    url       : `${playOrigin}/api/login`,
-    reqHeaders: loginHeaders,
-    reqBody   : loginBody,
-    statusCode: loginResp.statusCode,
-    resHeaders: loginResp.headers,
-    resBody   : login,
-    durationMs: Date.now() - loginStart,
+    label      : 'api_login',
+    method     : 'POST',
+    url        : `${playOrigin}/api/login`,
+    reqHeaders : loginResp?.request?.options?.headers || loginHeaders,
+    reqBody    : loginBody,
+    statusCode : loginResp.statusCode,
+    resHeaders : loginResp.headers,
+    resBody    : login,
+    startedAtMs: loginStart,
+    durationMs : Date.now() - loginStart,
     jar
   });
 
   if (!login.redirectUrl) throw new Error('login response missing redirectUrl');
   const redirStart = Date.now();
+  const redirHeaders = {
+    'user-agent'     : browserProfile.userAgent,
+    'accept-language': browserProfile.acceptLanguage
+  };
   const redirResp = await got.get(login.redirectUrl, {
     cookieJar: jar,
     http2    : true,
-    headers  : { 'user-agent': USER_AGENT }
+    headers  : redirHeaders
   });
   recordHttpExchange({
-    label     : 'login_redirect',
-    method    : 'GET',
-    url       : login.redirectUrl,
-    reqHeaders: { 'user-agent': USER_AGENT },
-    statusCode: redirResp.statusCode,
-    resHeaders: redirResp.headers,
-    resBody   : { htmlBytes: Buffer.byteLength(redirResp.body || '', 'utf8') },
-    durationMs: Date.now() - redirStart,
+    label      : 'login_redirect',
+    method     : 'GET',
+    url        : login.redirectUrl,
+    reqHeaders : redirResp?.request?.options?.headers || redirHeaders,
+    statusCode : redirResp.statusCode,
+    resHeaders : redirResp.headers,
+    resBody    : { htmlBytes: Buffer.byteLength(redirResp.body || '', 'utf8') },
+    startedAtMs: redirStart,
+    durationMs : Date.now() - redirStart,
     jar
   });
   log(`[CONNECTION] Successful log-in with account: ${chalk.yellow(cfg.username)}`);
@@ -414,7 +429,8 @@ export async function initSession(cfg) {
   const worldsHeaders = {
     origin            : portalOrigin,
     referer           : `${portalOrigin}/page/`,
-    'user-agent'      : USER_AGENT,
+    'user-agent'      : browserProfile.userAgent,
+    'accept-language' : browserProfile.acceptLanguage,
     'x-requested-with': 'XMLHttpRequest'
   };
   const worldsStart = Date.now();
@@ -427,18 +443,19 @@ export async function initSession(cfg) {
   const worlds = JSON.parse(worldsResp.body);
 
   recordHttpExchange({
-    label     : 'fetch_worlds',
-    method    : 'POST',
-    url       : worldsUrl,
-    reqHeaders: worldsHeaders,
-    reqBody   : { json: 'null' },
-    statusCode: worldsResp.statusCode,
-    resHeaders: worldsResp.headers,
-    resBody   : {
+    label      : 'fetch_worlds',
+    method     : 'POST',
+    url        : worldsUrl,
+    reqHeaders : worldsResp?.request?.options?.headers || worldsHeaders,
+    reqBody    : { json: 'null' },
+    statusCode : worldsResp.statusCode,
+    resHeaders : worldsResp.headers,
+    resBody    : {
       playerWorlds: Object.keys(worlds.player_worlds || {}),
       totalWorlds : Array.isArray(worlds.worlds) ? worlds.worlds.length : 0
     },
-    durationMs: Date.now() - worldsStart,
+    startedAtMs: worldsStart,
+    durationMs : Date.now() - worldsStart,
     jar
   });
 
@@ -452,19 +469,19 @@ export async function initSession(cfg) {
 
   /* ── 3 · Join initial world & extract h + ForgeHX 1.350 headers ───── */
   await sleep(randomBetween(0.8, 1.2));
-  await joinWorld({ worldId: targetWorlds[0], jar, region });
+  await joinWorld({ worldId: targetWorlds[0], jar, region, browserProfile });
 
   const game = got.extend({
     cookieJar: jar,
     http2    : true,
     headers  : {
       'accept'         : '*/*',
-      'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8',
-      'user-agent'     : USER_AGENT
+      'accept-language': browserProfile.acceptLanguage,
+      'user-agent'     : browserProfile.userAgent
     }
   });
 
   setActiveTransport({ client: game, jar });
 
-  return { play, game, jar, cfg, targetWorlds, region };
+  return { play, game, jar, cfg, targetWorlds, region, browserProfile };
 }

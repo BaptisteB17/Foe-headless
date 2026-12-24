@@ -17,7 +17,8 @@ import chalk               from 'chalk';
 import { state }           from '../stateStore.js';
 import { log, warn, err }  from '../logger.js';
 import { responseHandler } from '../packetHandler.js';
-import { recordWsEvent }   from '../utils/packetLogger.js';
+import { recordWsEvent }      from '../utils/packetLogger.js';
+import { DEFAULT_USER_AGENT } from '../utils/browserProfile.js';
 
 const RECONNECTION_TIMEOUTS    = [1_000, 2_000, 4_000, 8_000, 15_000, 30_000];
 const RANDOM_TIMEOUT_MAX       = 2_000;
@@ -27,9 +28,6 @@ const PING_BASE_MS             = 30_000;
 const PING_JITTER_MS           = 1_000;
 const RECONNECT_COOLDOWN_MIN   = 5_000;
 const RECONNECT_COOLDOWN_MAX   = 10_000;
-
-const DEFAULT_USER_AGENT =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
 
 export class SocketClient {
   constructor({
