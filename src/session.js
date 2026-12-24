@@ -12,6 +12,11 @@ import {
   seedIgConvLastSite
 } from './utils/forgeCookies.js';
 import { setActiveTransport }   from './transport/sendPacket.js';
+import {
+  SocketClient,
+  setActiveSocket,
+  closeActiveSocket
+} from './transport/socketClient.js';
 
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
@@ -32,6 +37,33 @@ export function extractGatewayFromHtml(html, fallbackWorld = null) {
     return { server: fallbackWorld, hash: hOnly[1] };
   }
   return null;
+}
+
+/**
+ * Extract `{ socketGatewayUrl, socketToken }` from `/game/index` HTML.
+ * Supports ForgeHX 1.350 config format:
+ *   socketGatewayUrl: (location.protocol === 'https:' ? 'wss' : 'ws') + '://fr5.forgeofempires.com/socket/',
+ *   socketToken: '...',
+ */
+export function extractSocketConfigFromHtml(html, fallbackWorld = null) {
+  let socketGatewayUrl = null;
+
+  const protoMatch = /socketGatewayUrl:\s*\([^)]*\)\s*\+\s*['"]([^'"]+)['"]/.exec(html);
+  if (protoMatch) {
+    socketGatewayUrl = `wss${protoMatch[1]}`;
+  } else {
+    const directMatch = /socketGatewayUrl:\s*['"](wss?:\/\/[^'"]+)['"]/.exec(html);
+    if (directMatch) {
+      socketGatewayUrl = directMatch[1];
+    } else if (fallbackWorld) {
+      socketGatewayUrl = `wss://${fallbackWorld}.forgeofempires.com/socket/`;
+    }
+  }
+
+  const tokenMatch = /socketToken:\s*['"]([^'"]+)['"]/.exec(html);
+  const socketToken = tokenMatch ? tokenMatch[1] : null;
+
+  return { socketGatewayUrl, socketToken };
 }
 
 /**
@@ -131,9 +163,16 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
     throw new Error('unable to determine target world identifier from login page');
   }
 
+  // Cleanly disconnect any previous world's WebSocket before switching
+  closeActiveSocket();
+
   state.switchWorld(resolvedWorld);
   state.loginTimestamp   = Date.now();
   state.worldCatalogHash = gw.hash;
+
+  const { socketGatewayUrl, socketToken } = extractSocketConfigFromHtml(html, resolvedWorld);
+  state.socketGatewayUrl = socketGatewayUrl;
+  state.socketToken      = socketToken;
 
   seedIgConvLastSite(jar, `https://${resolvedWorld}.forgeofempires.com/game/index`);
 
@@ -154,6 +193,19 @@ export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = nul
     parsed.platform,
     parsed.platformVersion
   );
+
+  // Connect WebSocket before StartupService.getData (matches fr5_1859.har: +1497ms WS -> +1578ms /game/json)
+  if (socketGatewayUrl) {
+    const wsClient = new SocketClient({
+      url      : socketGatewayUrl,
+      token    : socketToken,
+      worldId  : resolvedWorld,
+      jar,
+      userAgent: USER_AGENT
+    });
+    setActiveSocket(wsClient);
+    await wsClient.connect(5_000);
+  }
 
   return resolvedWorld;
 }

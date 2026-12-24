@@ -6,6 +6,7 @@ import { initSession, joinWorld }             from '../src/session.js';
 import { createScheduler }                    from '../src/scheduler.js';
 import { log, err }                           from '../src/logger.js';
 import { sleepBetween }                       from '../src/utils/sleep.js';
+import { closeActiveSocket }                  from '../src/transport/socketClient.js';
 import {
   defaultTaskList,
   taskRegistry,
@@ -93,8 +94,10 @@ program
   }
 
   log('✅ All tasks finished');
+  closeActiveSocket();
   process.exit(0);
 })().catch(fatal => {
   err('[FATAL]', fatal);
+  closeActiveSocket();
   process.exit(1);
 });

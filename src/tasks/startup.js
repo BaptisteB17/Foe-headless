@@ -9,6 +9,7 @@
 import chalk                    from 'chalk';
 import { payloadBuilder }       from '../packetHandler.js';
 import { sendPacket }           from '../transport/sendPacket.js';
+import { getActiveSocket }      from '../transport/socketClient.js';
 import { sleep, randomBetween } from '../utils/sleep.js';
 import { log }                  from '../logger.js';
 import { state }                from '../stateStore.js';
@@ -20,6 +21,9 @@ export default async function startup({ cfg, client, jar } = {}) {
   const p1 = payloadBuilder.generatePayload('LogService', 'logViewportMetrics');
   const p2 = payloadBuilder.generatePayload('StartupService', 'getData');
   await sendPacket({ client, jar }, [...p1, ...p2]);
+
+  // Flush any WebSocket frames buffered while HTTP startup was initializing
+  getActiveSocket()?.startHandling();
 
   const baseTs = state.loginTimestamp || Date.now();
 

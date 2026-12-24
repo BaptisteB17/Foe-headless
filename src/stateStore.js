@@ -11,6 +11,10 @@ function createInitialWorldRuntimeState() {
     sentRequestIds: [],
     isStartupComplete: false,
     switchWorldUrl: null,
+    socketGatewayUrl: null,
+    socketToken: null,
+    socketConnected: false,
+    socketAuthenticated: false,
 
     // Runtime cache
     currentTime: null,
