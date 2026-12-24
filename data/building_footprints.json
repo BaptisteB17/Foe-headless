@@ -1,0 +1,9928 @@
+{
+  "animatedCitizen": {
+    "x": 1,
+    "y": 1
+  },
+  "animatedCar": {
+    "x": 1,
+    "y": 1
+  },
+  "A_ArcticFuture_Culture1": {
+    "x": 6,
+    "y": 6
+  },
+  "A_ArcticFuture_Culture2": {
+    "x": 4,
+    "y": 7
+  },
+  "A_ArcticFuture_Culture3": {
+    "x": 5,
+    "y": 4
+  },
+  "A_ArcticFuture_Culture4": {
+    "x": 3,
+    "y": 6
+  },
+  "A_ArcticFuture_Culture5": {
+    "x": 5,
+    "y": 5
+  },
+  "A_BronzeAge_Memorial": {
+    "x": 3,
+    "y": 3
+  },
+  "A_BronzeAge_School": {
+    "x": 3,
+    "y": 3
+  },
+  "A_BronzeAge_Tavern": {
+    "x": 3,
+    "y": 3
+  },
+  "A_BronzeAge_Theater": {
+    "x": 3,
+    "y": 4
+  },
+  "A_ColonialAge_Coiffeur": {
+    "x": 2,
+    "y": 3
+  },
+  "A_ColonialAge_Embassy": {
+    "x": 4,
+    "y": 3
+  },
+  "A_ColonialAge_ExoticGoodsVendor": {
+    "x": 2,
+    "y": 3
+  },
+  "A_ColonialAge_TravellingCircus": {
+    "x": 5,
+    "y": 5
+  },
+  "A_ContemporaryEra_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_ContemporaryEra_Culture2": {
+    "x": 4,
+    "y": 2
+  },
+  "A_ContemporaryEra_Culture3": {
+    "x": 4,
+    "y": 6
+  },
+  "A_ContemporaryEra_Culture4": {
+    "x": 4,
+    "y": 4
+  },
+  "A_EarlyMiddleAge_Galgen": {
+    "x": 2,
+    "y": 2
+  },
+  "A_EarlyMiddleAge_Marketplace": {
+    "x": 3,
+    "y": 3
+  },
+  "A_EarlyMiddleAge_Pranger": {
+    "x": 2,
+    "y": 2
+  },
+  "A_EarlyMiddleAge_Tavern": {
+    "x": 3,
+    "y": 3
+  },
+  "A_FutureEra_Culture1": {
+    "x": 5,
+    "y": 6
+  },
+  "A_FutureEra_Culture2": {
+    "x": 3,
+    "y": 3
+  },
+  "A_FutureEra_Culture3": {
+    "x": 4,
+    "y": 4
+  },
+  "A_FutureEra_Culture4": {
+    "x": 3,
+    "y": 4
+  },
+  "A_HighMiddleAge_Church": {
+    "x": 3,
+    "y": 3
+  },
+  "A_HighMiddleAge_Doctor": {
+    "x": 3,
+    "y": 3
+  },
+  "A_HighMiddleAge_Printshop": {
+    "x": 3,
+    "y": 3
+  },
+  "A_IndustrialAge_Culture1": {
+    "x": 3,
+    "y": 3
+  },
+  "A_IndustrialAge_Culture2": {
+    "x": 4,
+    "y": 3
+  },
+  "A_IndustrialAge_Culture3": {
+    "x": 5,
+    "y": 4
+  },
+  "A_IndustrialAge_Culture4": {
+    "x": 4,
+    "y": 6
+  },
+  "A_IronAge_Amphitheatre": {
+    "x": 4,
+    "y": 4
+  },
+  "A_IronAge_Publicbath": {
+    "x": 4,
+    "y": 4
+  },
+  "A_IronAge_Triumphalarch": {
+    "x": 2,
+    "y": 3
+  },
+  "A_LateMiddleAge_Academy": {
+    "x": 4,
+    "y": 4
+  },
+  "A_LateMiddleAge_Cartographer": {
+    "x": 2,
+    "y": 3
+  },
+  "A_LateMiddleAge_Library": {
+    "x": 4,
+    "y": 4
+  },
+  "A_LateMiddleAge_Palace": {
+    "x": 4,
+    "y": 4
+  },
+  "A_ModernEra_Culture1": {
+    "x": 4,
+    "y": 8
+  },
+  "A_ModernEra_Culture2": {
+    "x": 4,
+    "y": 6
+  },
+  "A_ModernEra_Culture3": {
+    "x": 4,
+    "y": 3
+  },
+  "A_ModernEra_Culture4": {
+    "x": 4,
+    "y": 5
+  },
+  "A_MultiAge_ArcheologyBonus19": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_ArcheologyBonus20": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_ArcheologyBonus22a": {
+    "x": 3,
+    "y": 2
+  },
+  "A_MultiAge_BalloonBonus16": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_CarnivalBonus19a": {
+    "x": 2,
+    "y": 3
+  },
+  "A_MultiAge_CarnivalBonus19b": {
+    "x": 2,
+    "y": 3
+  },
+  "A_MultiAge_ChristmasBonus1": {
+    "x": 2,
+    "y": 3
+  },
+  "A_MultiAge_ChristmasBonus15": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_ChristmasBonusSet1": {
+    "x": 1,
+    "y": 2
+  },
+  "A_MultiAge_CupBonus16": {
+    "x": 2,
+    "y": 3
+  },
+  "A_MultiAge_FallBonus18": {
+    "x": 3,
+    "y": 4
+  },
+  "A_MultiAge_FallBonus20": {
+    "x": 2,
+    "y": 3
+  },
+  "A_MultiAge_GandhiBonus17": {
+    "x": 4,
+    "y": 4
+  },
+  "A_MultiAge_HalloweenBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_HalloweenBonus15": {
+    "x": 3,
+    "y": 6
+  },
+  "A_MultiAge_HalloweenBonus16": {
+    "x": 3,
+    "y": 7
+  },
+  "A_MultiAge_HalloweenBonus16b": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_HalloweenBonus17": {
+    "x": 3,
+    "y": 7
+  },
+  "A_MultiAge_HalloweenBonus2": {
+    "x": 3,
+    "y": 4
+  },
+  "A_MultiAge_HalloweenBonus3": {
+    "x": 3,
+    "y": 5
+  },
+  "A_MultiAge_HalloweenBonusSet21a": {
+    "x": 3,
+    "y": 2
+  },
+  "A_MultiAge_HalloweenBonusSet21b": {
+    "x": 3,
+    "y": 2
+  },
+  "A_MultiAge_KhanBonus18": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_MayDayBonus16": {
+    "x": 2,
+    "y": 2
+  },
+  "A_MultiAge_MayDayBonus17": {
+    "x": 2,
+    "y": 3
+  },
+  "A_MultiAge_MayDayBonus17b": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_PatrickBonusSet20a": {
+    "x": 3,
+    "y": 2
+  },
+  "A_MultiAge_PatrickBonusSet20b": {
+    "x": 3,
+    "y": 2
+  },
+  "A_MultiAge_SportBonus17": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_SportBonus17b": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_SportBonus18": {
+    "x": 3,
+    "y": 4
+  },
+  "A_MultiAge_SportBonusSet18": {
+    "x": 2,
+    "y": 4
+  },
+  "A_MultiAge_SummerBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "A_MultiAge_SummerBonus15": {
+    "x": 5,
+    "y": 4
+  },
+  "A_MultiAge_SummerBonusSetB17a": {
+    "x": 4,
+    "y": 4
+  },
+  "A_OceanicFuture_Culture1": {
+    "x": 5,
+    "y": 6
+  },
+  "A_OceanicFuture_Culture2": {
+    "x": 6,
+    "y": 6
+  },
+  "A_OceanicFuture_Culture3": {
+    "x": 5,
+    "y": 5
+  },
+  "A_OceanicFuture_Culture4": {
+    "x": 4,
+    "y": 8
+  },
+  "A_OceanicFuture_Culture5": {
+    "x": 4,
+    "y": 7
+  },
+  "A_OceanicFuture_Culture6": {
+    "x": 3,
+    "y": 4
+  },
+  "A_OceanicFuture_Culture7": {
+    "x": 3,
+    "y": 6
+  },
+  "A_OceanicFuture_Culture8": {
+    "x": 6,
+    "y": 4
+  },
+  "A_OceanicFuture_Culture9": {
+    "x": 5,
+    "y": 4
+  },
+  "A_PostModernEra_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_PostModernEra_Culture2": {
+    "x": 6,
+    "y": 5
+  },
+  "A_PostModernEra_Culture3": {
+    "x": 4,
+    "y": 5
+  },
+  "A_PostModernEra_Culture4": {
+    "x": 4,
+    "y": 6
+  },
+  "A_ProgressiveEra_Culture1": {
+    "x": 3,
+    "y": 4
+  },
+  "A_ProgressiveEra_Culture2": {
+    "x": 5,
+    "y": 5
+  },
+  "A_ProgressiveEra_Culture3": {
+    "x": 6,
+    "y": 5
+  },
+  "A_ProgressiveEra_Culture4": {
+    "x": 6,
+    "y": 3
+  },
+  "A_ProgressiveEra_Culture5": {
+    "x": 1,
+    "y": 2
+  },
+  "A_SpaceAgeAsteroidBelt_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_SpaceAgeAsteroidBelt_Culture2": {
+    "x": 3,
+    "y": 5
+  },
+  "A_SpaceAgeJupiterMoon_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_SpaceAgeJupiterMoon_Culture2": {
+    "x": 3,
+    "y": 5
+  },
+  "A_SpaceAgeMars_Culture1": {
+    "x": 4,
+    "y": 5
+  },
+  "A_SpaceAgeMars_Culture2": {
+    "x": 4,
+    "y": 3
+  },
+  "A_SpaceAgeSpaceHub_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_SpaceAgeSpaceHub_Culture2": {
+    "x": 5,
+    "y": 3
+  },
+  "A_SpaceAgeTitan_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_SpaceAgeTitan_Culture2": {
+    "x": 3,
+    "y": 5
+  },
+  "A_SpaceAgeVenus_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_SpaceAgeVenus_Culture2": {
+    "x": 5,
+    "y": 3
+  },
+  "A_TomorrowEra_Culture1": {
+    "x": 5,
+    "y": 5
+  },
+  "A_TomorrowEra_Culture2": {
+    "x": 4,
+    "y": 5
+  },
+  "A_TomorrowEra_Culture3": {
+    "x": 4,
+    "y": 4
+  },
+  "A_TomorrowEra_Culture4": {
+    "x": 4,
+    "y": 6
+  },
+  "A_VirtualFuture_Culture1": {
+    "x": 6,
+    "y": 5
+  },
+  "A_VirtualFuture_Culture2": {
+    "x": 4,
+    "y": 4
+  },
+  "A_VirtualFuture_Culture3": {
+    "x": 5,
+    "y": 4
+  },
+  "A_VirtualFuture_Culture4": {
+    "x": 3,
+    "y": 6
+  },
+  "B_Aztecs_CulturalGoodsProduction1": {
+    "x": 3,
+    "y": 4
+  },
+  "B_Aztecs_CulturalGoodsProduction2": {
+    "x": 3,
+    "y": 3
+  },
+  "B_Aztecs_CulturalGoodsProduction3": {
+    "x": 5,
+    "y": 3
+  },
+  "B_Aztecs_CulturalGoodsProduction4": {
+    "x": 4,
+    "y": 4
+  },
+  "B_Egyptians_CulturalGoodsProduction1": {
+    "x": 4,
+    "y": 3
+  },
+  "B_Egyptians_CulturalGoodsProduction2": {
+    "x": 3,
+    "y": 4
+  },
+  "B_Egyptians_CulturalGoodsProduction3": {
+    "x": 5,
+    "y": 3
+  },
+  "B_Egyptians_CulturalGoodsProduction4": {
+    "x": 5,
+    "y": 3
+  },
+  "B_Japanese_CulturalGoodsProduction1": {
+    "x": 3,
+    "y": 4
+  },
+  "B_Japanese_CulturalGoodsProduction2": {
+    "x": 3,
+    "y": 3
+  },
+  "B_Japanese_CulturalGoodsProduction3": {
+    "x": 4,
+    "y": 4
+  },
+  "B_Japanese_CulturalGoodsProduction4": {
+    "x": 4,
+    "y": 3
+  },
+  "B_Mughals_CulturalGoodsProduction1": {
+    "x": 3,
+    "y": 4
+  },
+  "B_Mughals_CulturalGoodsProduction2": {
+    "x": 3,
+    "y": 3
+  },
+  "B_Mughals_CulturalGoodsProduction3": {
+    "x": 3,
+    "y": 4
+  },
+  "B_Mughals_CulturalGoodsProduction4": {
+    "x": 5,
+    "y": 3
+  },
+  "B_Polynesia_CulturalGoodsProduction1": {
+    "x": 3,
+    "y": 3
+  },
+  "B_Polynesia_CulturalGoodsProduction2": {
+    "x": 3,
+    "y": 4
+  },
+  "B_Polynesia_CulturalGoodsProduction3": {
+    "x": 4,
+    "y": 3
+  },
+  "B_Polynesia_CulturalGoodsProduction4": {
+    "x": 4,
+    "y": 4
+  },
+  "B_Vikings_CulturalGoodsProduction1": {
+    "x": 3,
+    "y": 3
+  },
+  "B_Vikings_CulturalGoodsProduction2": {
+    "x": 4,
+    "y": 3
+  },
+  "B_Vikings_CulturalGoodsProduction3": {
+    "x": 3,
+    "y": 3
+  },
+  "B_Vikings_CulturalGoodsProduction4": {
+    "x": 3,
+    "y": 5
+  },
+  "C_BronzeAge_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_BronzeAge_Expansion02": {
+    "x": 4,
+    "y": 4
+  },
+  "C_BronzeAge_Expansion03": {
+    "x": 4,
+    "y": 4
+  },
+  "C_Mughals_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_SpaceAgeAsteroidBelt_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_SpaceAgeJupiterMoon_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_SpaceAgeMars_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_SpaceAgeSpaceHub_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_SpaceAgeTitan_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_SpaceAgeVenus_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "C_Vikings_Expansion01": {
+    "x": 4,
+    "y": 4
+  },
+  "D_AllAge_HiddenRewardTree": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ArcticFuture_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ArcticFuture_Decoration2": {
+    "x": 1,
+    "y": 2
+  },
+  "D_ArcticFuture_Decoration3": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ArcticFuture_Decoration4": {
+    "x": 1,
+    "y": 1
+  },
+  "D_BronzeAge_Bushes": {
+    "x": 1,
+    "y": 1
+  },
+  "D_BronzeAge_Flowerfield": {
+    "x": 1,
+    "y": 1
+  },
+  "D_BronzeAge_Hedge": {
+    "x": 1,
+    "y": 1
+  },
+  "D_BronzeAge_Obelisk": {
+    "x": 1,
+    "y": 1
+  },
+  "D_BronzeAge_Statue": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ColonialAge_ClockTower": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ColonialAge_EagleHedge": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ColonialAge_FlamingoHedge": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ColonialAge_GlobeStatue": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ColonialAge_Guillotine": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ColonialAge_Kite": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ColonialAge_NeptuneStatue": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ColonialAge_OrnamentalTree": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ColonialAge_PeacockHedge": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ContemporaryEra_Decoration1": {
+    "x": 2,
+    "y": 1
+  },
+  "D_ContemporaryEra_Decoration2": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ContemporaryEra_Decoration3": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ContemporaryEra_Decoration4": {
+    "x": 1,
+    "y": 1
+  },
+  "D_EarlyMiddleAge_Cypress": {
+    "x": 1,
+    "y": 1
+  },
+  "D_EarlyMiddleAge_Flowerfield": {
+    "x": 1,
+    "y": 1
+  },
+  "D_EarlyMiddleAge_Hedgewithflowers": {
+    "x": 1,
+    "y": 1
+  },
+  "D_EarlyMiddleAge_Pond": {
+    "x": 2,
+    "y": 2
+  },
+  "D_FutureEra_Deco1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_FutureEra_Deco2": {
+    "x": 2,
+    "y": 2
+  },
+  "D_FutureEra_Deco3": {
+    "x": 1,
+    "y": 1
+  },
+  "D_HighMiddleAge_Fence": {
+    "x": 1,
+    "y": 1
+  },
+  "D_HighMiddleAge_Flag": {
+    "x": 1,
+    "y": 1
+  },
+  "D_HighMiddleAge_Gargoyle": {
+    "x": 1,
+    "y": 1
+  },
+  "D_HighMiddleAge_Latern": {
+    "x": 1,
+    "y": 1
+  },
+  "D_HighMiddleAge_Signpost": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IndustrialAge_Deco1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IndustrialAge_Deco2": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IndustrialAge_Deco3": {
+    "x": 1,
+    "y": 2
+  },
+  "D_IndustrialAge_Deco5": {
+    "x": 1,
+    "y": 2
+  },
+  "D_IndustrialAge_Deco6": {
+    "x": 2,
+    "y": 1
+  },
+  "D_IndustrialAge_Deco7": {
+    "x": 2,
+    "y": 2
+  },
+  "D_IndustrialAge_Deco8": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IndustrialAge_Deco9": {
+    "x": 2,
+    "y": 2
+  },
+  "D_IronAge_Aquaduct": {
+    "x": 1,
+    "y": 3
+  },
+  "D_IronAge_Bushinflowertub": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IronAge_Fountain": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IronAge_Statueonsocket": {
+    "x": 1,
+    "y": 1
+  },
+  "D_IronAge_Victorypillar": {
+    "x": 1,
+    "y": 1
+  },
+  "D_LateMiddleAge_Decayedtower": {
+    "x": 2,
+    "y": 2
+  },
+  "D_LateMiddleAge_Flowerstub": {
+    "x": 1,
+    "y": 1
+  },
+  "D_LateMiddleAge_Fountain": {
+    "x": 1,
+    "y": 1
+  },
+  "D_LateMiddleAge_Sailorstatue": {
+    "x": 1,
+    "y": 1
+  },
+  "D_LateMiddleAge_Treegroup": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ModernEra_Deco1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ModernEra_Deco2": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ModernEra_Deco3": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ModernEra_Deco4": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ModernEra_Deco5": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_ArcheologyBonus22a": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_ArcheologyBonus22b": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_ArcheologyBonus22c": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_AwardBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_Battlegrounds2": {
+    "x": 2,
+    "y": 3
+  },
+  "D_MultiAge_Battlegrounds4": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_Bonus": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_CarnivalBonus17": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_CarnivalBonus17b": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_CarnivalBonus18": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_CarnivalBonus19a": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_CarnivalBonus19b": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_ChristmasBonus1": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_ChristmasBonus15": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_ChristmasBonus16": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_ChristmasBonus2": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_ChristmasBonusSet1a": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_ChristmasBonusSet1b": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_CupBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_CupBonus16": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_CupBonus16b": {
+    "x": 2,
+    "y": 1
+  },
+  "D_MultiAge_DavinciBonus": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_EasterBonus16": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_Expedition16a": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition16b": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition16c": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition16d": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22Feathers": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22FeathersGold": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22FeathersGoldb": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22FeathersGoldc": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22FeathersSilver": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22FeathersSilverb": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22FeathersSilverc": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22Scales": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22ScalesGold": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22ScalesGoldb": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22ScalesGoldc": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22ScalesSilver": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22ScalesSilverb": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22ScalesSilverc": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22Spikes": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22SpikesGold": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22SpikesGoldb": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22SpikesGoldc": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22SpikesSilver": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22SpikesSilverb": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_Expedition22SpikesSilverc": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_FallBonus20a": {
+    "x": 2,
+    "y": 3
+  },
+  "D_MultiAge_FallBonus20b": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_HalloweenBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "D_MultiAge_HalloweenBonus16": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_HalloweenBonusSet21a": {
+    "x": 1,
+    "y": 3
+  },
+  "D_MultiAge_HalloweenBonusSet21b": {
+    "x": 1,
+    "y": 3
+  },
+  "D_MultiAge_InviteBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_MarketingBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_Monolith": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_PatrickBonusSet20a": {
+    "x": 2,
+    "y": 1
+  },
+  "D_MultiAge_PatrickBonusSet20b": {
+    "x": 2,
+    "y": 1
+  },
+  "D_MultiAge_PhoenixStatue": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_PhoenixStatue2": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_RankingFix16a": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_RankingFix16b": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_RankingFix16c": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_RankingFix16d": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_RoyalBonusSet17a": {
+    "x": 3,
+    "y": 3
+  },
+  "D_MultiAge_RoyalBonusSet17b": {
+    "x": 3,
+    "y": 3
+  },
+  "D_MultiAge_SamsungBonus15": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SoccerBonus20Leukoi": {
+    "x": 4,
+    "y": 1
+  },
+  "D_MultiAge_SoccerBonus20Rousioi": {
+    "x": 4,
+    "y": 1
+  },
+  "D_MultiAge_SoccerBonus20Venetoi": {
+    "x": 4,
+    "y": 1
+  },
+  "D_MultiAge_SoccerBonus22flowerpath": {
+    "x": 1,
+    "y": 4
+  },
+  "D_MultiAge_SoccerBonus22olivepath": {
+    "x": 1,
+    "y": 4
+  },
+  "D_MultiAge_SoccerBonus22rockypath": {
+    "x": 1,
+    "y": 4
+  },
+  "D_MultiAge_SoccerBonus22wheatpath": {
+    "x": 1,
+    "y": 4
+  },
+  "D_MultiAge_SportBonus17": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SportBonus21Cypress": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SportBonus21Grapevines": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SportBonus21Lavender": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SportBonus21Olive": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SportBonusSet18": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_SpringBonusSet17a": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_SpringBonusSet17b": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_SpringBonusSet18a": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_SpringBonusSet18b": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SummerBonus15": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonus16": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SummerBonus18": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonus19Pirate": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonus19Royal": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonus19Trader": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonus2": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SummerBonus21Boat": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SummerBonus21Pier": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SummerBonus21Sharks": {
+    "x": 2,
+    "y": 5
+  },
+  "D_MultiAge_SummerBonus3": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SummerBonusSetA17a": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonusSetA17b": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_SummerBonusSetB17a": {
+    "x": 1,
+    "y": 1
+  },
+  "D_MultiAge_SummerBonusSetB17b": {
+    "x": 3,
+    "y": 1
+  },
+  "D_MultiAge_ValentineBonus1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_MultiAge_ValentineBonus2": {
+    "x": 2,
+    "y": 3
+  },
+  "D_MultiAge_ValentineBonus3": {
+    "x": 3,
+    "y": 3
+  },
+  "D_MultiAge_WILD23B": {
+    "x": 2,
+    "y": 4
+  },
+  "D_MultiAge_WILD23C": {
+    "x": 2,
+    "y": 4
+  },
+  "D_MultiAge_WILD23D": {
+    "x": 2,
+    "y": 4
+  },
+  "D_MultiAge_WinterBonus19Dining": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_WinterBonus19Freight": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_WinterBonus19Sleeping": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_WinterBonus21Parlor": {
+    "x": 3,
+    "y": 2
+  },
+  "D_MultiAge_WinterBonusSet17a": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_WinterBonusSet17b": {
+    "x": 2,
+    "y": 1
+  },
+  "D_MultiAge_WinterBonusSet17c": {
+    "x": 1,
+    "y": 2
+  },
+  "D_MultiAge_WinterBonusSet17d": {
+    "x": 2,
+    "y": 1
+  },
+  "D_OceanicFuture_Decoration1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_OceanicFuture_Decoration2": {
+    "x": 2,
+    "y": 2
+  },
+  "D_OceanicFuture_Decoration3": {
+    "x": 2,
+    "y": 1
+  },
+  "D_OceanicFuture_Decoration4": {
+    "x": 2,
+    "y": 2
+  },
+  "D_OceanicFuture_Decoration5": {
+    "x": 1,
+    "y": 2
+  },
+  "D_OceanicFuture_Decoration6": {
+    "x": 1,
+    "y": 1
+  },
+  "D_OceanicFuture_Decoration7": {
+    "x": 2,
+    "y": 2
+  },
+  "D_OceanicFuture_Decoration8": {
+    "x": 2,
+    "y": 2
+  },
+  "D_PostModernEra_Decoration1": {
+    "x": 3,
+    "y": 2
+  },
+  "D_PostModernEra_Decoration2": {
+    "x": 2,
+    "y": 2
+  },
+  "D_PostModernEra_Decoration3": {
+    "x": 1,
+    "y": 2
+  },
+  "D_PostModernEra_Decoration4": {
+    "x": 2,
+    "y": 2
+  },
+  "D_PostModernEra_Decoration5": {
+    "x": 2,
+    "y": 2
+  },
+  "D_PostModernEra_Decoration6": {
+    "x": 2,
+    "y": 2
+  },
+  "D_ProgressiveEra_Deco1": {
+    "x": 2,
+    "y": 1
+  },
+  "D_ProgressiveEra_Deco2": {
+    "x": 1,
+    "y": 2
+  },
+  "D_ProgressiveEra_Deco3": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ProgressiveEra_Deco4": {
+    "x": 1,
+    "y": 1
+  },
+  "D_ProgressiveEra_Deco5": {
+    "x": 2,
+    "y": 1
+  },
+  "D_SpaceAgeAsteroidBelt_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_SpaceAgeJupiterMoon_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_SpaceAgeMars_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_SpaceAgeSpaceHub_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_SpaceAgeTitan_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_SpaceAgeVenus_Decoration1": {
+    "x": 2,
+    "y": 2
+  },
+  "D_StoneAge_Rockformation": {
+    "x": 1,
+    "y": 1
+  },
+  "D_StoneAge_Statue": {
+    "x": 2,
+    "y": 2
+  },
+  "D_StoneAge_Tree": {
+    "x": 1,
+    "y": 1
+  },
+  "D_TomorrowEra_Deco1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_TomorrowEra_Deco2": {
+    "x": 2,
+    "y": 1
+  },
+  "D_TomorrowEra_Deco3": {
+    "x": 1,
+    "y": 2
+  },
+  "D_TomorrowEra_Deco4": {
+    "x": 1,
+    "y": 2
+  },
+  "D_TomorrowEra_Deco5": {
+    "x": 2,
+    "y": 1
+  },
+  "D_VirtualFuture_Decoration1": {
+    "x": 1,
+    "y": 1
+  },
+  "D_VirtualFuture_Decoration2": {
+    "x": 1,
+    "y": 1
+  },
+  "D_VirtualFuture_Decoration3": {
+    "x": 2,
+    "y": 2
+  },
+  "D_VirtualFuture_Decoration4": {
+    "x": 2,
+    "y": 1
+  },
+  "F_BronzeAge_FriendsTavern": {
+    "x": 6,
+    "y": 5
+  },
+  "F_EarlyMiddleAge_FriendsTavern": {
+    "x": 7,
+    "y": 5
+  },
+  "F_FutureEra_FriendsTavern": {
+    "x": 5,
+    "y": 5
+  },
+  "F_IndustrialAge_FriendsTavern": {
+    "x": 7,
+    "y": 5
+  },
+  "F_StoneAge_FriendsTavern": {
+    "x": 6,
+    "y": 5
+  },
+  "G_ArcticFuture_Goods1": {
+    "x": 7,
+    "y": 4
+  },
+  "G_ArcticFuture_Goods2": {
+    "x": 5,
+    "y": 5
+  },
+  "G_ArcticFuture_Goods3": {
+    "x": 6,
+    "y": 5
+  },
+  "G_ArcticFuture_Goods4": {
+    "x": 4,
+    "y": 6
+  },
+  "G_ArcticFuture_Goods5": {
+    "x": 5,
+    "y": 5
+  },
+  "G_BronzeAge_Alabaster": {
+    "x": 3,
+    "y": 3
+  },
+  "G_BronzeAge_IndigoPlantation": {
+    "x": 3,
+    "y": 3
+  },
+  "G_BronzeAge_LimestoneMason": {
+    "x": 4,
+    "y": 4
+  },
+  "G_BronzeAge_Lumbermill": {
+    "x": 3,
+    "y": 3
+  },
+  "G_BronzeAge_Wineyard": {
+    "x": 3,
+    "y": 3
+  },
+  "G_ColonialAge_CoffeeRoaster": {
+    "x": 3,
+    "y": 3
+  },
+  "G_ColonialAge_Papermill": {
+    "x": 3,
+    "y": 2
+  },
+  "G_ColonialAge_PorcelainManufactory": {
+    "x": 4,
+    "y": 4
+  },
+  "G_ColonialAge_TarKiln": {
+    "x": 5,
+    "y": 3
+  },
+  "G_ColonialAge_Wiremill": {
+    "x": 3,
+    "y": 3
+  },
+  "G_ContemporaryEra_Goods1": {
+    "x": 5,
+    "y": 6
+  },
+  "G_ContemporaryEra_Goods2": {
+    "x": 5,
+    "y": 5
+  },
+  "G_ContemporaryEra_Goods3": {
+    "x": 4,
+    "y": 6
+  },
+  "G_ContemporaryEra_Goods4": {
+    "x": 6,
+    "y": 4
+  },
+  "G_ContemporaryEra_Goods5": {
+    "x": 7,
+    "y": 4
+  },
+  "G_EarlyMiddleAge_Beekeeper": {
+    "x": 3,
+    "y": 3
+  },
+  "G_EarlyMiddleAge_BronzeFoundry": {
+    "x": 3,
+    "y": 4
+  },
+  "G_EarlyMiddleAge_Goldsmith": {
+    "x": 3,
+    "y": 4
+  },
+  "G_EarlyMiddleAge_GraniteMason": {
+    "x": 4,
+    "y": 4
+  },
+  "G_EarlyMiddleAge_MarbleMason": {
+    "x": 3,
+    "y": 4
+  },
+  "G_FutureEra_Goods1": {
+    "x": 5,
+    "y": 5
+  },
+  "G_FutureEra_Goods2": {
+    "x": 4,
+    "y": 7
+  },
+  "G_FutureEra_Goods3": {
+    "x": 5,
+    "y": 6
+  },
+  "G_FutureEra_Goods4": {
+    "x": 6,
+    "y": 4
+  },
+  "G_FutureEra_Goods5": {
+    "x": 5,
+    "y": 5
+  },
+  "G_HighMiddleAge_Brickworks": {
+    "x": 3,
+    "y": 4
+  },
+  "G_HighMiddleAge_GlassblowingWorkshop": {
+    "x": 3,
+    "y": 4
+  },
+  "G_HighMiddleAge_Herbs": {
+    "x": 3,
+    "y": 4
+  },
+  "G_HighMiddleAge_Ropery": {
+    "x": 2,
+    "y": 3
+  },
+  "G_HighMiddleAge_Saltworks": {
+    "x": 4,
+    "y": 3
+  },
+  "G_IndustrialAge_GoodProduction1": {
+    "x": 3,
+    "y": 5
+  },
+  "G_IndustrialAge_GoodProduction2": {
+    "x": 5,
+    "y": 4
+  },
+  "G_IndustrialAge_GoodProduction3": {
+    "x": 4,
+    "y": 3
+  },
+  "G_IndustrialAge_GoodProduction4": {
+    "x": 3,
+    "y": 4
+  },
+  "G_IndustrialAge_GoodProduction5": {
+    "x": 5,
+    "y": 4
+  },
+  "G_IronAge_Carpenter": {
+    "x": 4,
+    "y": 4
+  },
+  "G_IronAge_JewelryManufacturer": {
+    "x": 4,
+    "y": 3
+  },
+  "G_IronAge_Leadfoundry": {
+    "x": 3,
+    "y": 3
+  },
+  "G_IronAge_LimestoneMason": {
+    "x": 4,
+    "y": 4
+  },
+  "G_IronAge_Weavingmill": {
+    "x": 3,
+    "y": 4
+  },
+  "G_LateMiddleAge_Gunpowder": {
+    "x": 3,
+    "y": 3
+  },
+  "G_LateMiddleAge_Metalfoundry": {
+    "x": 4,
+    "y": 4
+  },
+  "G_LateMiddleAge_Silkweaver": {
+    "x": 3,
+    "y": 3
+  },
+  "G_LateMiddleAge_Stonecarver": {
+    "x": 4,
+    "y": 4
+  },
+  "G_LateMiddleAge_Talc": {
+    "x": 3,
+    "y": 3
+  },
+  "G_ModernEra_GoodProduction1": {
+    "x": 6,
+    "y": 5
+  },
+  "G_ModernEra_GoodProduction2": {
+    "x": 4,
+    "y": 7
+  },
+  "G_ModernEra_GoodProduction3": {
+    "x": 4,
+    "y": 6
+  },
+  "G_ModernEra_GoodProduction4": {
+    "x": 5,
+    "y": 5
+  },
+  "G_ModernEra_GoodProduction5": {
+    "x": 6,
+    "y": 4
+  },
+  "G_OceanicFuture_Goods1": {
+    "x": 5,
+    "y": 6
+  },
+  "G_OceanicFuture_Goods2": {
+    "x": 6,
+    "y": 5
+  },
+  "G_OceanicFuture_Goods3": {
+    "x": 5,
+    "y": 6
+  },
+  "G_OceanicFuture_Goods4": {
+    "x": 5,
+    "y": 6
+  },
+  "G_OceanicFuture_Goods5": {
+    "x": 4,
+    "y": 7
+  },
+  "G_PostModernEra_GoodProduction1": {
+    "x": 4,
+    "y": 6
+  },
+  "G_PostModernEra_GoodProduction2": {
+    "x": 5,
+    "y": 6
+  },
+  "G_PostModernEra_GoodProduction3": {
+    "x": 6,
+    "y": 4
+  },
+  "G_PostModernEra_GoodProduction4": {
+    "x": 7,
+    "y": 4
+  },
+  "G_PostModernEra_GoodProduction5": {
+    "x": 4,
+    "y": 7
+  },
+  "G_ProgressiveEra_GoodProduction1": {
+    "x": 5,
+    "y": 5
+  },
+  "G_ProgressiveEra_GoodProduction2": {
+    "x": 4,
+    "y": 7
+  },
+  "G_ProgressiveEra_GoodProduction3": {
+    "x": 4,
+    "y": 6
+  },
+  "G_ProgressiveEra_GoodProduction4": {
+    "x": 6,
+    "y": 3
+  },
+  "G_ProgressiveEra_GoodProduction5": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeAsteroidBelt_Goods1": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeAsteroidBelt_Goods10": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeAsteroidBelt_Goods2": {
+    "x": 4,
+    "y": 5
+  },
+  "G_SpaceAgeAsteroidBelt_Goods3": {
+    "x": 4,
+    "y": 6
+  },
+  "G_SpaceAgeAsteroidBelt_Goods4": {
+    "x": 5,
+    "y": 5
+  },
+  "G_SpaceAgeAsteroidBelt_Goods5": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeAsteroidBelt_Goods6": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeAsteroidBelt_Goods7": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeAsteroidBelt_Goods8": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeAsteroidBelt_Goods9": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeAsteroidBelt_SpecialGoods1": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeJupiterMoon_Goods1": {
+    "x": 4,
+    "y": 5
+  },
+  "G_SpaceAgeJupiterMoon_Goods10": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeJupiterMoon_Goods2": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeJupiterMoon_Goods3": {
+    "x": 3,
+    "y": 6
+  },
+  "G_SpaceAgeJupiterMoon_Goods4": {
+    "x": 6,
+    "y": 4
+  },
+  "G_SpaceAgeJupiterMoon_Goods5": {
+    "x": 4,
+    "y": 6
+  },
+  "G_SpaceAgeJupiterMoon_Goods6": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeJupiterMoon_Goods7": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeJupiterMoon_Goods8": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeJupiterMoon_Goods9": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeJupiterMoon_SpecialGoods1": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeMars_Goods1": {
+    "x": 4,
+    "y": 3
+  },
+  "G_SpaceAgeMars_Goods2": {
+    "x": 4,
+    "y": 4
+  },
+  "G_SpaceAgeMars_Goods3": {
+    "x": 4,
+    "y": 4
+  },
+  "G_SpaceAgeMars_Goods4": {
+    "x": 3,
+    "y": 4
+  },
+  "G_SpaceAgeMars_Goods5": {
+    "x": 3,
+    "y": 4
+  },
+  "G_SpaceAgeSpaceHub_Goods1": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeSpaceHub_Goods10": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeSpaceHub_Goods2": {
+    "x": 5,
+    "y": 5
+  },
+  "G_SpaceAgeSpaceHub_Goods3": {
+    "x": 5,
+    "y": 5
+  },
+  "G_SpaceAgeSpaceHub_Goods4": {
+    "x": 5,
+    "y": 5
+  },
+  "G_SpaceAgeSpaceHub_Goods5": {
+    "x": 4,
+    "y": 5
+  },
+  "G_SpaceAgeSpaceHub_Goods6": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeSpaceHub_Goods7": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeSpaceHub_Goods8": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeSpaceHub_Goods9": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeSpaceHub_SpecialGoods1": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeTitan_Goods1": {
+    "x": 4,
+    "y": 6
+  },
+  "G_SpaceAgeTitan_Goods10": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeTitan_Goods2": {
+    "x": 6,
+    "y": 4
+  },
+  "G_SpaceAgeTitan_Goods3": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeTitan_Goods4": {
+    "x": 4,
+    "y": 5
+  },
+  "G_SpaceAgeTitan_Goods5": {
+    "x": 3,
+    "y": 6
+  },
+  "G_SpaceAgeTitan_Goods6": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeTitan_Goods7": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeTitan_Goods8": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeTitan_Goods9": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeTitan_SpecialGoods1": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeVenus_Goods1": {
+    "x": 4,
+    "y": 5
+  },
+  "G_SpaceAgeVenus_Goods10": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeVenus_Goods2": {
+    "x": 5,
+    "y": 4
+  },
+  "G_SpaceAgeVenus_Goods3": {
+    "x": 4,
+    "y": 6
+  },
+  "G_SpaceAgeVenus_Goods4": {
+    "x": 5,
+    "y": 5
+  },
+  "G_SpaceAgeVenus_Goods5": {
+    "x": 4,
+    "y": 5
+  },
+  "G_SpaceAgeVenus_Goods6": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeVenus_Goods7": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeVenus_Goods8": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeVenus_Goods9": {
+    "x": 3,
+    "y": 3
+  },
+  "G_SpaceAgeVenus_SpecialGoods1": {
+    "x": 3,
+    "y": 3
+  },
+  "G_TomorrowEra_Goods1": {
+    "x": 4,
+    "y": 5
+  },
+  "G_TomorrowEra_Goods2": {
+    "x": 5,
+    "y": 5
+  },
+  "G_TomorrowEra_Goods3": {
+    "x": 4,
+    "y": 4
+  },
+  "G_TomorrowEra_Goods4": {
+    "x": 5,
+    "y": 4
+  },
+  "G_TomorrowEra_Goods5": {
+    "x": 3,
+    "y": 5
+  },
+  "G_VirtualFuture_Goods1": {
+    "x": 7,
+    "y": 4
+  },
+  "G_VirtualFuture_Goods2": {
+    "x": 5,
+    "y": 6
+  },
+  "G_VirtualFuture_Goods3": {
+    "x": 6,
+    "y": 5
+  },
+  "G_VirtualFuture_Goods4": {
+    "x": 5,
+    "y": 6
+  },
+  "G_VirtualFuture_Goods5": {
+    "x": 4,
+    "y": 7
+  },
+  "H_ArcticFuture_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_Aztecs_Townhall": {
+    "x": 5,
+    "y": 5
+  },
+  "H_BronzeAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_ColonialAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_ContemporaryEra_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_EarlyMiddleAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_Egyptians_Townhall": {
+    "x": 8,
+    "y": 6
+  },
+  "H_FutureEra_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_HighMiddleAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_IndustrialAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_IronAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_Japanese_Townhall": {
+    "x": 4,
+    "y": 3
+  },
+  "H_LateMiddleAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_ModernEra_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_Mughals_Townhall": {
+    "x": 6,
+    "y": 9
+  },
+  "H_OceanicFuture_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_Polynesia_Townhall": {
+    "x": 4,
+    "y": 3
+  },
+  "H_PostModernEra_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_ProgressiveEra_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeAsteroidBelt_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeAsteroidBelt_Townhall2": {
+    "x": 5,
+    "y": 5
+  },
+  "H_SpaceAgeJupiterMoon_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeJupiterMoon_Townhall2": {
+    "x": 5,
+    "y": 5
+  },
+  "H_SpaceAgeMars_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeMars_Townhall2": {
+    "x": 6,
+    "y": 6
+  },
+  "H_SpaceAgeSpaceHub_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeSpaceHub_Townhall2": {
+    "x": 5,
+    "y": 5
+  },
+  "H_SpaceAgeTitan_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeTitan_Townhall2": {
+    "x": 5,
+    "y": 5
+  },
+  "H_SpaceAgeVenus_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_SpaceAgeVenus_Townhall2": {
+    "x": 5,
+    "y": 5
+  },
+  "H_StoneAge_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_TomorrowEra_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "H_Vikings_Townhall": {
+    "x": 3,
+    "y": 4
+  },
+  "H_VirtualFuture_Townhall": {
+    "x": 6,
+    "y": 7
+  },
+  "I_Aztecs_Impediment1": {
+    "x": 1,
+    "y": 2
+  },
+  "I_Aztecs_Impediment2": {
+    "x": 2,
+    "y": 1
+  },
+  "I_Egyptians_Impediment1": {
+    "x": 1,
+    "y": 2
+  },
+  "I_Egyptians_Impediment2": {
+    "x": 2,
+    "y": 1
+  },
+  "I_GuildRaidsIronAge_Impediment1": {
+    "x": 1,
+    "y": 2
+  },
+  "I_GuildRaidsIronAge_Impediment2": {
+    "x": 2,
+    "y": 1
+  },
+  "I_Japanese_Impediment1": {
+    "x": 1,
+    "y": 1
+  },
+  "I_Japanese_Impediment2": {
+    "x": 1,
+    "y": 2
+  },
+  "I_Japanese_Impediment3": {
+    "x": 2,
+    "y": 1
+  },
+  "I_Mughals_Impediment1": {
+    "x": 1,
+    "y": 2
+  },
+  "I_Mughals_Impediment2": {
+    "x": 2,
+    "y": 1
+  },
+  "I_Polynesia_Impediment1": {
+    "x": 1,
+    "y": 2
+  },
+  "I_Polynesia_Impediment2": {
+    "x": 2,
+    "y": 1
+  },
+  "I_Vikings_Impediment1": {
+    "x": 1,
+    "y": 1
+  },
+  "I_Vikings_Impediment2": {
+    "x": 2,
+    "y": 1
+  },
+  "I_Vikings_Impediment3": {
+    "x": 1,
+    "y": 2
+  },
+  "J_Aztecs_Diplomacy1": {
+    "x": 1,
+    "y": 1
+  },
+  "J_Aztecs_Diplomacy2": {
+    "x": 3,
+    "y": 1
+  },
+  "J_Aztecs_Diplomacy3": {
+    "x": 1,
+    "y": 3
+  },
+  "J_Aztecs_Diplomacy4": {
+    "x": 3,
+    "y": 3
+  },
+  "J_Aztecs_Diplomacy5": {
+    "x": 2,
+    "y": 2
+  },
+  "J_Aztecs_Diplomacy6": {
+    "x": 3,
+    "y": 4
+  },
+  "J_Aztecs_Diplomacy7": {
+    "x": 5,
+    "y": 3
+  },
+  "J_Egyptians_Diplomacy1": {
+    "x": 1,
+    "y": 1
+  },
+  "J_Egyptians_Diplomacy10": {
+    "x": 6,
+    "y": 6
+  },
+  "J_Egyptians_Diplomacy2": {
+    "x": 2,
+    "y": 1
+  },
+  "J_Egyptians_Diplomacy3": {
+    "x": 1,
+    "y": 2
+  },
+  "J_Egyptians_Diplomacy4": {
+    "x": 3,
+    "y": 1
+  },
+  "J_Egyptians_Diplomacy5": {
+    "x": 1,
+    "y": 3
+  },
+  "J_Egyptians_Diplomacy6": {
+    "x": 3,
+    "y": 3
+  },
+  "J_Egyptians_Diplomacy7": {
+    "x": 2,
+    "y": 3
+  },
+  "J_Egyptians_Diplomacy8": {
+    "x": 3,
+    "y": 3
+  },
+  "J_Egyptians_Diplomacy9": {
+    "x": 4,
+    "y": 6
+  },
+  "J_Japanese_Diplomacy1": {
+    "x": 1,
+    "y": 1
+  },
+  "J_Japanese_Diplomacy2": {
+    "x": 1,
+    "y": 3
+  },
+  "J_Japanese_Diplomacy3": {
+    "x": 3,
+    "y": 1
+  },
+  "J_Japanese_Diplomacy4": {
+    "x": 2,
+    "y": 3
+  },
+  "J_Japanese_Diplomacy5": {
+    "x": 3,
+    "y": 2
+  },
+  "J_Japanese_Diplomacy6": {
+    "x": 4,
+    "y": 3
+  },
+  "J_Japanese_Diplomacy7": {
+    "x": 3,
+    "y": 5
+  },
+  "J_Mughals_Diplomacy1": {
+    "x": 3,
+    "y": 2
+  },
+  "J_Mughals_Diplomacy2": {
+    "x": 2,
+    "y": 3
+  },
+  "J_Mughals_Diplomacy3": {
+    "x": 2,
+    "y": 2
+  },
+  "J_Mughals_Diplomacy4": {
+    "x": 3,
+    "y": 3
+  },
+  "J_Mughals_Diplomacy5": {
+    "x": 3,
+    "y": 5
+  },
+  "J_Polynesia_Diplomacy1": {
+    "x": 1,
+    "y": 1
+  },
+  "J_Polynesia_Diplomacy2": {
+    "x": 1,
+    "y": 3
+  },
+  "J_Polynesia_Diplomacy3": {
+    "x": 3,
+    "y": 1
+  },
+  "J_Polynesia_Diplomacy4": {
+    "x": 3,
+    "y": 2
+  },
+  "J_Polynesia_Diplomacy5": {
+    "x": 3,
+    "y": 2
+  },
+  "J_Polynesia_Diplomacy6": {
+    "x": 4,
+    "y": 3
+  },
+  "J_Polynesia_Diplomacy7": {
+    "x": 5,
+    "y": 3
+  },
+  "J_Vikings_Diplomacy1": {
+    "x": 1,
+    "y": 1
+  },
+  "J_Vikings_Diplomacy2": {
+    "x": 2,
+    "y": 1
+  },
+  "J_Vikings_Diplomacy3": {
+    "x": 2,
+    "y": 3
+  },
+  "J_Vikings_Diplomacy4": {
+    "x": 2,
+    "y": 2
+  },
+  "J_Vikings_Diplomacy5": {
+    "x": 3,
+    "y": 3
+  },
+  "J_Vikings_Diplomacy6": {
+    "x": 3,
+    "y": 5
+  },
+  "K_SpaceAgeAsteroidBelt_Lifesupport1": {
+    "x": 2,
+    "y": 2
+  },
+  "K_SpaceAgeAsteroidBelt_Lifesupport2": {
+    "x": 2,
+    "y": 3
+  },
+  "K_SpaceAgeAsteroidBelt_Lifesupport3": {
+    "x": 4,
+    "y": 2
+  },
+  "K_SpaceAgeAsteroidBelt_Lifesupport4": {
+    "x": 4,
+    "y": 4
+  },
+  "K_SpaceAgeJupiterMoon_Lifesupport1": {
+    "x": 2,
+    "y": 2
+  },
+  "K_SpaceAgeJupiterMoon_Lifesupport2": {
+    "x": 2,
+    "y": 3
+  },
+  "K_SpaceAgeJupiterMoon_Lifesupport3": {
+    "x": 4,
+    "y": 2
+  },
+  "K_SpaceAgeJupiterMoon_Lifesupport4": {
+    "x": 4,
+    "y": 4
+  },
+  "K_SpaceAgeMars_Lifesupport1": {
+    "x": 1,
+    "y": 1
+  },
+  "K_SpaceAgeMars_Lifesupport2": {
+    "x": 1,
+    "y": 2
+  },
+  "K_SpaceAgeMars_Lifesupport3": {
+    "x": 2,
+    "y": 1
+  },
+  "K_SpaceAgeMars_Lifesupport4": {
+    "x": 4,
+    "y": 3
+  },
+  "K_SpaceAgeMars_Lifesupport5": {
+    "x": 2,
+    "y": 2
+  },
+  "K_SpaceAgeMars_Lifesupport6": {
+    "x": 4,
+    "y": 4
+  },
+  "K_SpaceAgeSpaceHub_Lifesupport1": {
+    "x": 3,
+    "y": 3
+  },
+  "K_SpaceAgeSpaceHub_Lifesupport2": {
+    "x": 3,
+    "y": 4
+  },
+  "K_SpaceAgeSpaceHub_Lifesupport3": {
+    "x": 4,
+    "y": 4
+  },
+  "K_SpaceAgeTitan_Lifesupport1": {
+    "x": 3,
+    "y": 3
+  },
+  "K_SpaceAgeTitan_Lifesupport2": {
+    "x": 4,
+    "y": 3
+  },
+  "K_SpaceAgeTitan_Lifesupport3": {
+    "x": 4,
+    "y": 4
+  },
+  "K_SpaceAgeVenus_Lifesupport1": {
+    "x": 2,
+    "y": 2
+  },
+  "K_SpaceAgeVenus_Lifesupport2": {
+    "x": 3,
+    "y": 2
+  },
+  "K_SpaceAgeVenus_Lifesupport3": {
+    "x": 2,
+    "y": 4
+  },
+  "K_SpaceAgeVenus_Lifesupport4": {
+    "x": 4,
+    "y": 4
+  },
+  "L_AllAge_ArcheologyBonus22a": {
+    "x": 1,
+    "y": 3
+  },
+  "L_AllAge_ArcheologyBonus22b": {
+    "x": 1,
+    "y": 3
+  },
+  "L_AllAge_CarnivalBonus19a": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_CarnivalBonus19b": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_CupBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_AllAge_CupBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_CupBonus2": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_EasterBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "L_AllAge_EasterBonus1Small": {
+    "x": 2,
+    "y": 3
+  },
+  "L_AllAge_Expedition16": {
+    "x": 3,
+    "y": 3
+  },
+  "L_AllAge_Expedition16Small": {
+    "x": 2,
+    "y": 3
+  },
+  "L_AllAge_Expedition24Tiny": {
+    "x": 2,
+    "y": 2
+  },
+  "L_AllAge_FallBonus20a": {
+    "x": 3,
+    "y": 1
+  },
+  "L_AllAge_FallBonus20b": {
+    "x": 3,
+    "y": 1
+  },
+  "L_AllAge_HalloweenBonusSet21a": {
+    "x": 1,
+    "y": 2
+  },
+  "L_AllAge_HalloweenBonusSet21b": {
+    "x": 1,
+    "y": 2
+  },
+  "L_AllAge_PatrickBonusSet20a": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_PatrickBonusSet20b": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_ShahBonus17": {
+    "x": 4,
+    "y": 5
+  },
+  "L_AllAge_SpringBonusSet17": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_SpringBonusSet18": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_WinterBonusSet17a": {
+    "x": 1,
+    "y": 1
+  },
+  "L_AllAge_WinterBonusSet17b": {
+    "x": 1,
+    "y": 1
+  },
+  "M_AllAge_EasterBonus1": {
+    "x": 3,
+    "y": 2
+  },
+  "M_AllAge_EasterBonus16": {
+    "x": 4,
+    "y": 4
+  },
+  "M_AllAge_EasterBonus1Small": {
+    "x": 2,
+    "y": 2
+  },
+  "M_AllAge_EasterBonus4": {
+    "x": 4,
+    "y": 4
+  },
+  "M_ArcticFuture_Military1": {
+    "x": 4,
+    "y": 4
+  },
+  "M_ArcticFuture_Military2": {
+    "x": 6,
+    "y": 3
+  },
+  "M_ArcticFuture_Military3": {
+    "x": 6,
+    "y": 5
+  },
+  "M_ArcticFuture_Military4": {
+    "x": 5,
+    "y": 5
+  },
+  "M_ArcticFuture_Military5": {
+    "x": 4,
+    "y": 6
+  },
+  "M_ArcticFuture_Military6": {
+    "x": 6,
+    "y": 6
+  },
+  "M_BronzeAge_ArcheryRange": {
+    "x": 3,
+    "y": 2
+  },
+  "M_BronzeAge_HopliteBarracks": {
+    "x": 3,
+    "y": 3
+  },
+  "M_BronzeAge_JavelinerBarracks": {
+    "x": 3,
+    "y": 3
+  },
+  "M_BronzeAge_SiegeCamp": {
+    "x": 3,
+    "y": 3
+  },
+  "M_BronzeAge_Stable": {
+    "x": 3,
+    "y": 3
+  },
+  "M_ColonialAge_ArtilleryStables": {
+    "x": 4,
+    "y": 3
+  },
+  "M_ColonialAge_DragoonStables": {
+    "x": 3,
+    "y": 4
+  },
+  "M_ColonialAge_GrenadierBarracks": {
+    "x": 3,
+    "y": 4
+  },
+  "M_ColonialAge_MarksmanRange": {
+    "x": 3,
+    "y": 5
+  },
+  "M_ColonialAge_RangerEncampment": {
+    "x": 2,
+    "y": 4
+  },
+  "M_ContemporaryEra_Military1": {
+    "x": 3,
+    "y": 4
+  },
+  "M_ContemporaryEra_Military2": {
+    "x": 5,
+    "y": 4
+  },
+  "M_ContemporaryEra_Military3": {
+    "x": 4,
+    "y": 5
+  },
+  "M_ContemporaryEra_Military4": {
+    "x": 4,
+    "y": 7
+  },
+  "M_ContemporaryEra_Military5": {
+    "x": 6,
+    "y": 3
+  },
+  "M_EarlyMiddleAge_Archeryrange": {
+    "x": 4,
+    "y": 3
+  },
+  "M_EarlyMiddleAge_Armoredswordsmsanbarracks": {
+    "x": 3,
+    "y": 3
+  },
+  "M_EarlyMiddleAge_Siegecamp": {
+    "x": 3,
+    "y": 3
+  },
+  "M_EarlyMiddleAge_Spearmanbarracks": {
+    "x": 3,
+    "y": 3
+  },
+  "M_EarlyMiddleAge_Stablecataphract": {
+    "x": 4,
+    "y": 3
+  },
+  "M_Egyptians_Military1": {
+    "x": 3,
+    "y": 3
+  },
+  "M_Egyptians_Military2": {
+    "x": 3,
+    "y": 3
+  },
+  "M_Egyptians_Military3": {
+    "x": 5,
+    "y": 2
+  },
+  "M_Egyptians_Military4": {
+    "x": 4,
+    "y": 3
+  },
+  "M_Egyptians_Military5": {
+    "x": 3,
+    "y": 4
+  },
+  "M_FutureEra_Military1": {
+    "x": 5,
+    "y": 4
+  },
+  "M_FutureEra_Military2": {
+    "x": 5,
+    "y": 5
+  },
+  "M_FutureEra_Military3": {
+    "x": 4,
+    "y": 4
+  },
+  "M_FutureEra_Military4": {
+    "x": 5,
+    "y": 6
+  },
+  "M_FutureEra_Military5": {
+    "x": 3,
+    "y": 6
+  },
+  "M_HighMiddleAge_Archery": {
+    "x": 3,
+    "y": 3
+  },
+  "M_HighMiddleAge_Axehammer": {
+    "x": 3,
+    "y": 3
+  },
+  "M_HighMiddleAge_Dismountedknight": {
+    "x": 3,
+    "y": 3
+  },
+  "M_HighMiddleAge_Siege": {
+    "x": 3,
+    "y": 3
+  },
+  "M_HighMiddleAge_Stable": {
+    "x": 4,
+    "y": 3
+  },
+  "M_IndustrialAge_Military1": {
+    "x": 3,
+    "y": 3
+  },
+  "M_IndustrialAge_Military2": {
+    "x": 3,
+    "y": 3
+  },
+  "M_IndustrialAge_Military3": {
+    "x": 3,
+    "y": 4
+  },
+  "M_IndustrialAge_Military4": {
+    "x": 3,
+    "y": 4
+  },
+  "M_IndustrialAge_Military5": {
+    "x": 5,
+    "y": 3
+  },
+  "M_IronAge_Archeryrange": {
+    "x": 2,
+    "y": 2
+  },
+  "M_IronAge_Legionairebarracks": {
+    "x": 3,
+    "y": 3
+  },
+  "M_IronAge_Militiamanbarracks": {
+    "x": 2,
+    "y": 3
+  },
+  "M_IronAge_Siegecamp": {
+    "x": 3,
+    "y": 4
+  },
+  "M_IronAge_Stable": {
+    "x": 4,
+    "y": 3
+  },
+  "M_LateMiddleAge_Archeryrange": {
+    "x": 3,
+    "y": 3
+  },
+  "M_LateMiddleAge_BidenhnderMercenaryBarracks": {
+    "x": 3,
+    "y": 3
+  },
+  "M_LateMiddleAge_Pikemanbarracks": {
+    "x": 4,
+    "y": 3
+  },
+  "M_LateMiddleAge_Siegecamp": {
+    "x": 4,
+    "y": 3
+  },
+  "M_LateMiddleAge_Stable": {
+    "x": 4,
+    "y": 4
+  },
+  "M_ModernEra_Military1": {
+    "x": 4,
+    "y": 4
+  },
+  "M_ModernEra_Military2": {
+    "x": 3,
+    "y": 5
+  },
+  "M_ModernEra_Military3": {
+    "x": 4,
+    "y": 5
+  },
+  "M_ModernEra_Military4": {
+    "x": 6,
+    "y": 4
+  },
+  "M_ModernEra_Military5": {
+    "x": 4,
+    "y": 5
+  },
+  "M_MultiAge_EasterBonus3": {
+    "x": 3,
+    "y": 3
+  },
+  "M_OceanicFuture_Military1": {
+    "x": 5,
+    "y": 4
+  },
+  "M_OceanicFuture_Military10": {
+    "x": 4,
+    "y": 6
+  },
+  "M_OceanicFuture_Military2": {
+    "x": 6,
+    "y": 4
+  },
+  "M_OceanicFuture_Military3": {
+    "x": 5,
+    "y": 5
+  },
+  "M_OceanicFuture_Military4": {
+    "x": 3,
+    "y": 7
+  },
+  "M_OceanicFuture_Military5": {
+    "x": 6,
+    "y": 4
+  },
+  "M_OceanicFuture_Military6": {
+    "x": 5,
+    "y": 6
+  },
+  "M_OceanicFuture_Military7": {
+    "x": 5,
+    "y": 4
+  },
+  "M_OceanicFuture_Military8": {
+    "x": 7,
+    "y": 3
+  },
+  "M_OceanicFuture_Military9": {
+    "x": 5,
+    "y": 5
+  },
+  "M_PostModernEra_Military1": {
+    "x": 3,
+    "y": 6
+  },
+  "M_PostModernEra_Military2": {
+    "x": 4,
+    "y": 4
+  },
+  "M_PostModernEra_Military3": {
+    "x": 5,
+    "y": 4
+  },
+  "M_PostModernEra_Military4": {
+    "x": 6,
+    "y": 4
+  },
+  "M_PostModernEra_Military5": {
+    "x": 7,
+    "y": 3
+  },
+  "M_ProgressiveEra_Military1": {
+    "x": 3,
+    "y": 6
+  },
+  "M_ProgressiveEra_Military2": {
+    "x": 4,
+    "y": 5
+  },
+  "M_ProgressiveEra_Military3": {
+    "x": 4,
+    "y": 5
+  },
+  "M_ProgressiveEra_Military4": {
+    "x": 5,
+    "y": 4
+  },
+  "M_ProgressiveEra_Military5": {
+    "x": 5,
+    "y": 4
+  },
+  "M_SpaceAgeAsteroidBelt_Military1": {
+    "x": 6,
+    "y": 5
+  },
+  "M_SpaceAgeAsteroidBelt_Military2": {
+    "x": 4,
+    "y": 6
+  },
+  "M_SpaceAgeAsteroidBelt_Military3": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeAsteroidBelt_Military4": {
+    "x": 4,
+    "y": 7
+  },
+  "M_SpaceAgeAsteroidBelt_Military5": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeJupiterMoon_Military1": {
+    "x": 4,
+    "y": 6
+  },
+  "M_SpaceAgeJupiterMoon_Military2": {
+    "x": 4,
+    "y": 7
+  },
+  "M_SpaceAgeJupiterMoon_Military3": {
+    "x": 6,
+    "y": 4
+  },
+  "M_SpaceAgeJupiterMoon_Military4": {
+    "x": 7,
+    "y": 4
+  },
+  "M_SpaceAgeJupiterMoon_Military5": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeMars_Military1": {
+    "x": 4,
+    "y": 5
+  },
+  "M_SpaceAgeMars_Military2": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeMars_Military3": {
+    "x": 4,
+    "y": 6
+  },
+  "M_SpaceAgeMars_Military4": {
+    "x": 7,
+    "y": 4
+  },
+  "M_SpaceAgeMars_Military5": {
+    "x": 6,
+    "y": 4
+  },
+  "M_SpaceAgeSpaceHub_Military1": {
+    "x": 6,
+    "y": 4
+  },
+  "M_SpaceAgeSpaceHub_Military2": {
+    "x": 7,
+    "y": 4
+  },
+  "M_SpaceAgeSpaceHub_Military3": {
+    "x": 4,
+    "y": 6
+  },
+  "M_SpaceAgeSpaceHub_Military4": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeSpaceHub_Military5": {
+    "x": 4,
+    "y": 7
+  },
+  "M_SpaceAgeTitan_Military1": {
+    "x": 4,
+    "y": 6
+  },
+  "M_SpaceAgeTitan_Military2": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeTitan_Military3": {
+    "x": 7,
+    "y": 4
+  },
+  "M_SpaceAgeTitan_Military4": {
+    "x": 4,
+    "y": 7
+  },
+  "M_SpaceAgeTitan_Military5": {
+    "x": 6,
+    "y": 4
+  },
+  "M_SpaceAgeVenus_Military1": {
+    "x": 6,
+    "y": 4
+  },
+  "M_SpaceAgeVenus_Military2": {
+    "x": 5,
+    "y": 6
+  },
+  "M_SpaceAgeVenus_Military3": {
+    "x": 7,
+    "y": 4
+  },
+  "M_SpaceAgeVenus_Military4": {
+    "x": 5,
+    "y": 5
+  },
+  "M_SpaceAgeVenus_Military5": {
+    "x": 5,
+    "y": 5
+  },
+  "M_TomorrowEra_Military1": {
+    "x": 5,
+    "y": 3
+  },
+  "M_TomorrowEra_Military2": {
+    "x": 4,
+    "y": 4
+  },
+  "M_TomorrowEra_Military3": {
+    "x": 5,
+    "y": 5
+  },
+  "M_TomorrowEra_Military4": {
+    "x": 3,
+    "y": 4
+  },
+  "M_TomorrowEra_Military5": {
+    "x": 6,
+    "y": 4
+  },
+  "M_VirtualFuture_Military1": {
+    "x": 5,
+    "y": 5
+  },
+  "M_VirtualFuture_Military2": {
+    "x": 5,
+    "y": 5
+  },
+  "M_VirtualFuture_Military3": {
+    "x": 5,
+    "y": 4
+  },
+  "M_VirtualFuture_Military4": {
+    "x": 6,
+    "y": 4
+  },
+  "M_VirtualFuture_Military5": {
+    "x": 3,
+    "y": 3
+  },
+  "O_ArcticFuture_Hub0": {
+    "x": 7,
+    "y": 13
+  },
+  "O_ArcticFuture_Hub1": {
+    "x": 7,
+    "y": 13
+  },
+  "O_OceanicFuture_Hub0": {
+    "x": 9,
+    "y": 9
+  },
+  "O_OceanicFuture_Hub1": {
+    "x": 11,
+    "y": 13
+  },
+  "P_ArcticFuture_Workshop1": {
+    "x": 4,
+    "y": 4
+  },
+  "P_ArcticFuture_Workshop2": {
+    "x": 5,
+    "y": 4
+  },
+  "P_ArcticFuture_Workshop3": {
+    "x": 4,
+    "y": 5
+  },
+  "P_ArcticFuture_Workshop4": {
+    "x": 5,
+    "y": 6
+  },
+  "P_ArcticFuture_Workshop5": {
+    "x": 2,
+    "y": 3
+  },
+  "P_BronzeAge_Blacksmith": {
+    "x": 2,
+    "y": 2
+  },
+  "P_BronzeAge_DomesticationPen": {
+    "x": 4,
+    "y": 4
+  },
+  "P_BronzeAge_Fruitfarm": {
+    "x": 4,
+    "y": 5
+  },
+  "P_BronzeAge_Pottery": {
+    "x": 3,
+    "y": 4
+  },
+  "P_ColonialAge_Clockmaker": {
+    "x": 2,
+    "y": 3
+  },
+  "P_ColonialAge_PerfumeDistillery": {
+    "x": 2,
+    "y": 3
+  },
+  "P_ColonialAge_Sailmaker": {
+    "x": 3,
+    "y": 3
+  },
+  "P_ColonialAge_TobaccoPlantation": {
+    "x": 4,
+    "y": 4
+  },
+  "P_ContemporaryEra_Workshop1": {
+    "x": 3,
+    "y": 4
+  },
+  "P_ContemporaryEra_Workshop2": {
+    "x": 4,
+    "y": 5
+  },
+  "P_ContemporaryEra_Workshop3": {
+    "x": 6,
+    "y": 4
+  },
+  "P_ContemporaryEra_Workshop4": {
+    "x": 5,
+    "y": 5
+  },
+  "P_EarlyMiddleAge_Bakery": {
+    "x": 3,
+    "y": 4
+  },
+  "P_EarlyMiddleAge_Shoemaker": {
+    "x": 3,
+    "y": 3
+  },
+  "P_EarlyMiddleAge_Tannery": {
+    "x": 3,
+    "y": 3
+  },
+  "P_FutureEra_Workshop1": {
+    "x": 5,
+    "y": 6
+  },
+  "P_FutureEra_Workshop2": {
+    "x": 4,
+    "y": 4
+  },
+  "P_FutureEra_Workshop3": {
+    "x": 5,
+    "y": 5
+  },
+  "P_FutureEra_Workshop4": {
+    "x": 4,
+    "y": 3
+  },
+  "P_HighMiddleAge_Alchimist": {
+    "x": 2,
+    "y": 3
+  },
+  "P_HighMiddleAge_Wheatfarm": {
+    "x": 5,
+    "y": 4
+  },
+  "P_HighMiddleAge_Windmill": {
+    "x": 4,
+    "y": 3
+  },
+  "P_IndustrialAge_Workshop1": {
+    "x": 3,
+    "y": 2
+  },
+  "P_IndustrialAge_Workshop2": {
+    "x": 3,
+    "y": 5
+  },
+  "P_IndustrialAge_Workshop3": {
+    "x": 3,
+    "y": 4
+  },
+  "P_IndustrialAge_Workshop4": {
+    "x": 3,
+    "y": 4
+  },
+  "P_IronAge_Butcher": {
+    "x": 3,
+    "y": 4
+  },
+  "P_IronAge_Goatbreed": {
+    "x": 5,
+    "y": 4
+  },
+  "P_IronAge_Tailor": {
+    "x": 4,
+    "y": 3
+  },
+  "P_LateMiddleAge_Barrelproducer": {
+    "x": 4,
+    "y": 3
+  },
+  "P_LateMiddleAge_Brewery": {
+    "x": 3,
+    "y": 3
+  },
+  "P_LateMiddleAge_Spicefarm": {
+    "x": 3,
+    "y": 3
+  },
+  "P_ModernEra_Workshop1": {
+    "x": 4,
+    "y": 6
+  },
+  "P_ModernEra_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "P_ModernEra_Workshop3": {
+    "x": 5,
+    "y": 4
+  },
+  "P_ModernEra_Workshop4": {
+    "x": 5,
+    "y": 7
+  },
+  "P_MultiAge_Aviary": {
+    "x": 4,
+    "y": 3
+  },
+  "P_MultiAge_CarnivalBonus17": {
+    "x": 5,
+    "y": 4
+  },
+  "P_MultiAge_CarnivalBonus18": {
+    "x": 5,
+    "y": 4
+  },
+  "P_MultiAge_ChristmasBonus1": {
+    "x": 2,
+    "y": 4
+  },
+  "P_MultiAge_ChristmasBonus15": {
+    "x": 3,
+    "y": 5
+  },
+  "P_MultiAge_ChristmasBonus16": {
+    "x": 4,
+    "y": 5
+  },
+  "P_MultiAge_ChristmasBonus2": {
+    "x": 3,
+    "y": 4
+  },
+  "P_MultiAge_ChristmasBonus3": {
+    "x": 4,
+    "y": 4
+  },
+  "P_MultiAge_ChristmasBonus4": {
+    "x": 3,
+    "y": 5
+  },
+  "P_MultiAge_CupBonus1": {
+    "x": 3,
+    "y": 2
+  },
+  "P_MultiAge_CupBonus16": {
+    "x": 4,
+    "y": 5
+  },
+  "P_MultiAge_CurieBonus18": {
+    "x": 3,
+    "y": 3
+  },
+  "P_MultiAge_EasterBonus16": {
+    "x": 4,
+    "y": 3
+  },
+  "P_MultiAge_Expedition16": {
+    "x": 6,
+    "y": 5
+  },
+  "P_MultiAge_Expedition16b": {
+    "x": 6,
+    "y": 5
+  },
+  "P_MultiAge_FallBonus16": {
+    "x": 3,
+    "y": 2
+  },
+  "P_MultiAge_FallBonus17a": {
+    "x": 3,
+    "y": 3
+  },
+  "P_MultiAge_FallBonus17b": {
+    "x": 4,
+    "y": 3
+  },
+  "P_MultiAge_FallBonus17c": {
+    "x": 5,
+    "y": 3
+  },
+  "P_MultiAge_FallBonus17d": {
+    "x": 6,
+    "y": 3
+  },
+  "P_MultiAge_FallBonus17e": {
+    "x": 7,
+    "y": 3
+  },
+  "P_MultiAge_HalloweenBonus15": {
+    "x": 4,
+    "y": 4
+  },
+  "P_MultiAge_MonroeBonus17": {
+    "x": 4,
+    "y": 3
+  },
+  "P_MultiAge_SportBonus17": {
+    "x": 5,
+    "y": 4
+  },
+  "P_MultiAge_SummerBonus1": {
+    "x": 2,
+    "y": 3
+  },
+  "P_MultiAge_SummerBonus15": {
+    "x": 4,
+    "y": 5
+  },
+  "P_MultiAge_SummerBonus16": {
+    "x": 5,
+    "y": 4
+  },
+  "P_MultiAge_SummerBonus18": {
+    "x": 3,
+    "y": 2
+  },
+  "P_MultiAge_SummerBonus2": {
+    "x": 2,
+    "y": 3
+  },
+  "P_MultiAge_VanGoghBonus18": {
+    "x": 2,
+    "y": 3
+  },
+  "P_MultiAge_WildBonus22": {
+    "x": 3,
+    "y": 2
+  },
+  "P_MultiAge_WinterBonus18": {
+    "x": 3,
+    "y": 2
+  },
+  "P_OceanicFuture_Workshop1": {
+    "x": 5,
+    "y": 6
+  },
+  "P_OceanicFuture_Workshop2": {
+    "x": 6,
+    "y": 5
+  },
+  "P_OceanicFuture_Workshop3": {
+    "x": 4,
+    "y": 4
+  },
+  "P_OceanicFuture_Workshop4": {
+    "x": 3,
+    "y": 4
+  },
+  "P_OceanicFuture_Workshop5": {
+    "x": 5,
+    "y": 5
+  },
+  "P_OceanicFuture_Workshop6": {
+    "x": 4,
+    "y": 6
+  },
+  "P_OceanicFuture_Workshop7": {
+    "x": 5,
+    "y": 4
+  },
+  "P_OceanicFuture_Workshop8": {
+    "x": 5,
+    "y": 5
+  },
+  "P_OceanicFuture_Workshop9": {
+    "x": 5,
+    "y": 3
+  },
+  "P_PostModernEra_Workshop1": {
+    "x": 6,
+    "y": 5
+  },
+  "P_PostModernEra_Workshop2": {
+    "x": 3,
+    "y": 5
+  },
+  "P_PostModernEra_Workshop3": {
+    "x": 5,
+    "y": 5
+  },
+  "P_PostModernEra_Workshop4": {
+    "x": 4,
+    "y": 5
+  },
+  "P_ProgressiveEra_Workshop1": {
+    "x": 6,
+    "y": 7
+  },
+  "P_ProgressiveEra_Workshop2": {
+    "x": 3,
+    "y": 6
+  },
+  "P_ProgressiveEra_Workshop3": {
+    "x": 4,
+    "y": 4
+  },
+  "P_ProgressiveEra_Workshop4": {
+    "x": 3,
+    "y": 4
+  },
+  "P_SpaceAgeAsteroidBelt_Workshop1": {
+    "x": 4,
+    "y": 4
+  },
+  "P_SpaceAgeAsteroidBelt_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "P_SpaceAgeMars_Workshop1": {
+    "x": 4,
+    "y": 5
+  },
+  "P_SpaceAgeMars_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "P_SpaceAgeSpaceHub_Workshop1": {
+    "x": 4,
+    "y": 4
+  },
+  "P_SpaceAgeSpaceHub_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "P_SpaceAgeTitan_Workshop1": {
+    "x": 4,
+    "y": 4
+  },
+  "P_SpaceAgeTitan_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "P_SpaceAgeVenus_Workshop1": {
+    "x": 4,
+    "y": 4
+  },
+  "P_SpaceAgeVenus_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "P_StoneAge_Hunter": {
+    "x": 3,
+    "y": 3
+  },
+  "P_TomorrowEra_Workshop1": {
+    "x": 3,
+    "y": 6
+  },
+  "P_TomorrowEra_Workshop2": {
+    "x": 3,
+    "y": 4
+  },
+  "P_TomorrowEra_Workshop3": {
+    "x": 4,
+    "y": 6
+  },
+  "P_TomorrowEra_Workshop4": {
+    "x": 4,
+    "y": 4
+  },
+  "P_VirtualFuture_Workshop1": {
+    "x": 6,
+    "y": 5
+  },
+  "P_VirtualFuture_Workshop2": {
+    "x": 4,
+    "y": 5
+  },
+  "P_VirtualFuture_Workshop3": {
+    "x": 5,
+    "y": 4
+  },
+  "P_VirtualFuture_Workshop4": {
+    "x": 3,
+    "y": 3
+  },
+  "R_ArcticFuture_Residential1": {
+    "x": 4,
+    "y": 4
+  },
+  "R_ArcticFuture_Residential2": {
+    "x": 5,
+    "y": 5
+  },
+  "R_ArcticFuture_Residential3": {
+    "x": 4,
+    "y": 3
+  },
+  "R_ArcticFuture_Residential4": {
+    "x": 3,
+    "y": 3
+  },
+  "R_ArcticFuture_Residential5": {
+    "x": 3,
+    "y": 4
+  },
+  "R_Aztecs_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Aztecs_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_Aztecs_Residential3": {
+    "x": 3,
+    "y": 5
+  },
+  "R_BronzeAge_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_BronzeAge_Residential2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_BronzeAge_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_BronzeAge_Residential4": {
+    "x": 2,
+    "y": 4
+  },
+  "R_ColonialAge_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_ColonialAge_Residential2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_ColonialAge_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_ColonialAge_Residential4": {
+    "x": 2,
+    "y": 2
+  },
+  "R_ContemporaryEra_Residential1": {
+    "x": 4,
+    "y": 4
+  },
+  "R_ContemporaryEra_Residential2": {
+    "x": 4,
+    "y": 3
+  },
+  "R_ContemporaryEra_Residential3": {
+    "x": 4,
+    "y": 4
+  },
+  "R_ContemporaryEra_Residential4": {
+    "x": 3,
+    "y": 4
+  },
+  "R_EarlyMiddleAge_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_EarlyMiddleAge_Residential2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_EarlyMiddleAge_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Egyptians_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Egyptians_Residential2": {
+    "x": 2,
+    "y": 3
+  },
+  "R_Egyptians_Residential3": {
+    "x": 5,
+    "y": 3
+  },
+  "R_Egyptians_Residential4": {
+    "x": 4,
+    "y": 4
+  },
+  "R_FutureEra_Residential1": {
+    "x": 3,
+    "y": 4
+  },
+  "R_FutureEra_Residential2": {
+    "x": 4,
+    "y": 3
+  },
+  "R_FutureEra_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_FutureEra_Residential4": {
+    "x": 6,
+    "y": 6
+  },
+  "R_HighMiddleAge_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_HighMiddleAge_Residential2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_HighMiddleAge_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_IndustrialAge_Residential1": {
+    "x": 2,
+    "y": 3
+  },
+  "R_IndustrialAge_Residential2": {
+    "x": 2,
+    "y": 3
+  },
+  "R_IndustrialAge_Residential3": {
+    "x": 2,
+    "y": 3
+  },
+  "R_IndustrialAge_Residential4": {
+    "x": 2,
+    "y": 3
+  },
+  "R_IronAge_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_IronAge_Residential2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_IronAge_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Japanese_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Japanese_Residential2": {
+    "x": 4,
+    "y": 2
+  },
+  "R_Japanese_Residential3": {
+    "x": 4,
+    "y": 4
+  },
+  "R_LateMiddleAge_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_LateMiddleAge_Residential2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_LateMiddleAge_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_ModernEra_Residential1": {
+    "x": 3,
+    "y": 4
+  },
+  "R_ModernEra_Residential2": {
+    "x": 3,
+    "y": 4
+  },
+  "R_ModernEra_Residential3": {
+    "x": 3,
+    "y": 4
+  },
+  "R_ModernEra_Residential4": {
+    "x": 3,
+    "y": 4
+  },
+  "R_Mughals_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Mughals_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_Mughals_Residential3": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19c": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19d": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19e": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19f": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19g": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_AntiquesDealerBonus19h": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_Anw15": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_ArcheologyBonus19a": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19b": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19c": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19d": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19e": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19f": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19g": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19h": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19i": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus19j": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus20a": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20b": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20c": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20d": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20e": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20f": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20g": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20h": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20i": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20j": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus20k": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_ArcheologyBonus21a": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21b": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21c": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21d": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21e": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21f": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21g": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21h": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21i": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21jGreat": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus21jWonder": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ArcheologyBonus22a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_ArcheologyBonus22b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_ArcheologyBonus22c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_ArcheologyBonus22d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_ArcheologyBonus22e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1f": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1g": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds1h": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_Battlegrounds3a": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3b": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3c": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3d": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3e": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3f": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3g": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3hBazaar": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3hCitadel": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Battlegrounds3hRoyalty": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_BirthdayBonus1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_BirthdayBonus2": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_BirthdayBonus22a": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_BirthdayBonus22b": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_BirthdayBonus22c": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_BirthdayBonus22d": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CarnivalBonus17": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CarnivalBonus18": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18a": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18b": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18c": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18d": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18e": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18f": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus18g": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CarnivalBonus19a": {
+    "x": 3,
+    "y": 2
+  },
+  "R_MultiAge_CarnivalBonus19b": {
+    "x": 3,
+    "y": 2
+  },
+  "R_MultiAge_CarnivalBonus19c": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_CarnivalBonus19d": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_ChristmasBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_ChristmasBonus2": {
+    "x": 3,
+    "y": 2
+  },
+  "R_MultiAge_ChristmasBonus3": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_CleopatraBonus18": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding10a": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding10b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding10c": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding10d": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding1a": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1b": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1c": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1d": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1e": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1f": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1g": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1h": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding1i": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding2a": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding2b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding2c": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding2d": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding2e": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding3a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3f": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3g": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3h": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding3i": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding4a": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding4b": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding4c": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding4d": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding4e": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding5a": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding5b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding5c": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding5d": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding6a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding6b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding6c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding6d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding6e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding6f": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_CulturalBuilding7a": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7b": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7c": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7d": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7e": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7f": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7g": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7h": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding7i": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding8a": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding8b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding8c": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding8d": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding8e": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_CulturalBuilding9a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding9b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding9c": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding9d": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding9e": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_CulturalBuilding9f": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_DoyleBonus17": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_EasterBonus16": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_EasterBonus5": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_EasterBonus5b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_EasterBonus6": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_EinsteinBonus17": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_Expedition16a": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Expedition16b": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition16c": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_Expedition16d": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition16e": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition22a": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition22b": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition22c": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition22dSilver": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_Expedition22eGold": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_FallBonus18a": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18b": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18c": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18d": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18e": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18f": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18gaqueous": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18gcolorful": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus18gsunflower": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19f": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19gApple": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19gFlower": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus19gPond": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus20a": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_FallBonus20b": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_FallBonus20c": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_FallBonus20d": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_FallBonus20e": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_FallBonus22a": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22b": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22c": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22d": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22e": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22f": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22g": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22h": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22i": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22j": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_FallBonus22k": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_ForgeBonus22a": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22b": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22c": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22d": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22e": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22f": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22g": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22h": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22i": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_ForgeBonus22j": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_GalileoBonus17": {
+    "x": 3,
+    "y": 2
+  },
+  "R_MultiAge_HalloweenBonus17": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_HalloweenBonus18": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus19a": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19b": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19c": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19d": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19e": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19f": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19g": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19h": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus19i": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonus20a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20f": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20gClown": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20gDemon": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus20gWolf": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonus4": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_HalloweenBonusSet21a": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonusSet21b": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_HalloweenBonusSet21c": {
+    "x": 2,
+    "y": 5
+  },
+  "R_MultiAge_HalloweenBonusSet21d": {
+    "x": 2,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_HeroBonus22a": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22b": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22c": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22d": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22e": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22f": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22g": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22h": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22i": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22j": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22k": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_HeroBonus22pass": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_NapoleonBonus18": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_ParksBonus17": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_PatrickBonus21a": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21b": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21c": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21d": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21e": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21f": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21g": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21h": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21i": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus21j": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22a": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22b": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22c": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22d": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22e": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22f": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22g": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22h": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22i": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonus22j": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_PatrickBonusSet20a": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_PatrickBonusSet20b": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_PatrickBonusSet20c": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_PatrickBonusSet20d": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_RoyalBonusSet17a": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_RoyalBonusSet17b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_SacajaweaBonus18": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_ShakespeareBonus18": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus19a": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19b": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19c": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19d": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19eAphrodite": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19eArtemis": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19eAthena": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19eDemeter": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19eHera": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus19eHestia": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20a": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20b": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20c": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20d": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20e": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20f": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SoccerBonus20g": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus20h": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus20i": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus20j": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus20k": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus20l": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus21a": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21b": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21c": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21d": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21e": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21f": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21g": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21h": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21i": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21j": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus21k": {
+    "x": 4,
+    "y": 5
+  },
+  "R_MultiAge_SoccerBonus22a": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22b": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22c": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22d": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22e": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22f": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22g": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22h": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SoccerBonus22i": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus17": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17a": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17b": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17c": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17d": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17e": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17f": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus17g": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus18": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SportBonus18a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18c": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18d": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18e": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18f": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18g": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18h": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18i": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus18j": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19c": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19d": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19e": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19f": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19g": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19h": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19i": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus19j": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20a": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20b": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20c": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20d": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20e": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20f": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20g": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20h": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20i": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus20j": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SportBonus21a": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21b": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21c": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21d": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21e": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21f": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21g": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonus21h": {
+    "x": 3,
+    "y": 5
+  },
+  "R_MultiAge_SportBonusSet18": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_SpringBonus17a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17c": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17d": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17e": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17f": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17gBlue": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17gGreen": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus17gRed": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20a": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20b": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20c": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20d": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20e": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20f": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20g": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20hMikawa": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus20hMikoto": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21a": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21b": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21c": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21d": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21e": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21f": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21g": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21h": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonus21i": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SpringBonusSet17a": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SpringBonusSet17b": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SpringBonusSet18a": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SpringBonusSet18b": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_SummerBonus1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_SummerBonus15": {
+    "x": 3,
+    "y": 3
+  },
+  "R_MultiAge_SummerBonus15b": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_SummerBonus16": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_SummerBonus16b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SummerBonus18": {
+    "x": 2,
+    "y": 4
+  },
+  "R_MultiAge_SummerBonus18a": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18b": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18c": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18d": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18e": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18f": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18gPirate": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18gRoyal": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus18gTrader": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_SummerBonus19a": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19b": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19c": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19d": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19e": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19f": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19g": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus19h": {
+    "x": 5,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus2": {
+    "x": 4,
+    "y": 3
+  },
+  "R_MultiAge_SummerBonus20a": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20b": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20c": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20d": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20e": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20f": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20g": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20h": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20i": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus20j": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21a": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21b": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21c": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21d": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21e": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21f": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21g": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21h": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonus21i": {
+    "x": 6,
+    "y": 5
+  },
+  "R_MultiAge_SummerBonusSetA17a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_SummerBonusSetA17b": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_SummerBonusSetA17c": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_SummerBonusSetB17a": {
+    "x": 1,
+    "y": 1
+  },
+  "R_MultiAge_SummerBonusSetB17b": {
+    "x": 3,
+    "y": 1
+  },
+  "R_MultiAge_TourBonus17": {
+    "x": 2,
+    "y": 3
+  },
+  "R_MultiAge_WILD23A1": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A10": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A2": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A3": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A4": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A5": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A6": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A7": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A8": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WILD23A9": {
+    "x": 5,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21a": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21b": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21c": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21d": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21e": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21f": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21gBear": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21gEagle": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus21gMoose": {
+    "x": 6,
+    "y": 4
+  },
+  "R_MultiAge_WildBonus22a": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22b": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22c": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22d": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22e": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22f": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22g": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22h": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22i": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WildBonus22j": {
+    "x": 3,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus18": {
+    "x": 3,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18a": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18b": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18c": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18d": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18e": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18f": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18g": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18h": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18i": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18j": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18k": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus18l": {
+    "x": 4,
+    "y": 4
+  },
+  "R_MultiAge_WinterBonus19a": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19b": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19c": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19d": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19e": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19f": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19g": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19h": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19iCharcoal": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19iEvergreen": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus19iSleighride": {
+    "x": 3,
+    "y": 7
+  },
+  "R_MultiAge_WinterBonus20a": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20b": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20c": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20d": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20e": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20fGingerbread": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20fLussebullar": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20fMarzipan": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus20fPatisserie": {
+    "x": 5,
+    "y": 3
+  },
+  "R_MultiAge_WinterBonus21a": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21b": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21c": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21d": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21e": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21f": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21g": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21h": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21i": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21jFestive": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonus21jJolie": {
+    "x": 4,
+    "y": 6
+  },
+  "R_MultiAge_WinterBonusSet17a": {
+    "x": 2,
+    "y": 2
+  },
+  "R_MultiAge_WinterBonusSet17b": {
+    "x": 3,
+    "y": 2
+  },
+  "R_MultiAge_WinterBonusSet17c": {
+    "x": 2,
+    "y": 3
+  },
+  "R_OceanicFuture_Residential1": {
+    "x": 5,
+    "y": 5
+  },
+  "R_OceanicFuture_Residential2": {
+    "x": 4,
+    "y": 3
+  },
+  "R_OceanicFuture_Residential3": {
+    "x": 4,
+    "y": 5
+  },
+  "R_OceanicFuture_Residential4": {
+    "x": 4,
+    "y": 4
+  },
+  "R_OceanicFuture_Residential5": {
+    "x": 3,
+    "y": 3
+  },
+  "R_OceanicFuture_Residential6": {
+    "x": 5,
+    "y": 4
+  },
+  "R_OceanicFuture_Residential7": {
+    "x": 3,
+    "y": 3
+  },
+  "R_OceanicFuture_Residential8": {
+    "x": 3,
+    "y": 4
+  },
+  "R_Polynesia_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Polynesia_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_Polynesia_Residential3": {
+    "x": 4,
+    "y": 4
+  },
+  "R_PostModernEra_Residential1": {
+    "x": 3,
+    "y": 3
+  },
+  "R_PostModernEra_Residential2": {
+    "x": 4,
+    "y": 4
+  },
+  "R_PostModernEra_Residential3": {
+    "x": 3,
+    "y": 4
+  },
+  "R_PostModernEra_Residential4": {
+    "x": 4,
+    "y": 3
+  },
+  "R_ProgressiveEra_Residential1": {
+    "x": 3,
+    "y": 3
+  },
+  "R_ProgressiveEra_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_ProgressiveEra_Residential3": {
+    "x": 3,
+    "y": 3
+  },
+  "R_ProgressiveEra_Residential4": {
+    "x": 3,
+    "y": 3
+  },
+  "R_SpaceAgeAsteroidBelt_Residential1": {
+    "x": 4,
+    "y": 3
+  },
+  "R_SpaceAgeAsteroidBelt_Residential2": {
+    "x": 3,
+    "y": 2
+  },
+  "R_SpaceAgeAsteroidBelt_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_SpaceAgeAsteroidBelt_Residential4": {
+    "x": 3,
+    "y": 2
+  },
+  "R_SpaceAgeAsteroidBelt_Residential5": {
+    "x": 3,
+    "y": 4
+  },
+  "R_SpaceAgeAsteroidBelt_Residential6": {
+    "x": 4,
+    "y": 4
+  },
+  "R_SpaceAgeJupiterMoon_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_SpaceAgeJupiterMoon_Residential4": {
+    "x": 3,
+    "y": 2
+  },
+  "R_SpaceAgeJupiterMoon_Residential5": {
+    "x": 3,
+    "y": 4
+  },
+  "R_SpaceAgeJupiterMoon_Residential6": {
+    "x": 5,
+    "y": 3
+  },
+  "R_SpaceAgeMars_Residential1": {
+    "x": 5,
+    "y": 3
+  },
+  "R_SpaceAgeMars_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_SpaceAgeMars_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_SpaceAgeMars_Residential4": {
+    "x": 3,
+    "y": 3
+  },
+  "R_SpaceAgeMars_Residential5": {
+    "x": 3,
+    "y": 5
+  },
+  "R_SpaceAgeMars_Residential6": {
+    "x": 5,
+    "y": 4
+  },
+  "R_SpaceAgeSpaceHub_Residential1": {
+    "x": 4,
+    "y": 3
+  },
+  "R_SpaceAgeSpaceHub_Residential2": {
+    "x": 2,
+    "y": 3
+  },
+  "R_SpaceAgeSpaceHub_Residential3": {
+    "x": 2,
+    "y": 3
+  },
+  "R_SpaceAgeSpaceHub_Residential4": {
+    "x": 3,
+    "y": 4
+  },
+  "R_SpaceAgeSpaceHub_Residential5": {
+    "x": 4,
+    "y": 4
+  },
+  "R_SpaceAgeTitan_Residential1": {
+    "x": 3,
+    "y": 4
+  },
+  "R_SpaceAgeTitan_Residential2": {
+    "x": 2,
+    "y": 3
+  },
+  "R_SpaceAgeTitan_Residential3": {
+    "x": 3,
+    "y": 3
+  },
+  "R_SpaceAgeTitan_Residential4": {
+    "x": 4,
+    "y": 3
+  },
+  "R_SpaceAgeTitan_Residential5": {
+    "x": 4,
+    "y": 4
+  },
+  "R_SpaceAgeVenus_Residential1": {
+    "x": 4,
+    "y": 3
+  },
+  "R_SpaceAgeVenus_Residential2": {
+    "x": 3,
+    "y": 2
+  },
+  "R_SpaceAgeVenus_Residential3": {
+    "x": 2,
+    "y": 2
+  },
+  "R_SpaceAgeVenus_Residential4": {
+    "x": 2,
+    "y": 3
+  },
+  "R_SpaceAgeVenus_Residential5": {
+    "x": 4,
+    "y": 3
+  },
+  "R_SpaceAgeVenus_Residential6": {
+    "x": 3,
+    "y": 5
+  },
+  "R_StoneAge_Residential": {
+    "x": 2,
+    "y": 2
+  },
+  "R_TomorrowEra_Residential1": {
+    "x": 3,
+    "y": 4
+  },
+  "R_TomorrowEra_Residential2": {
+    "x": 4,
+    "y": 3
+  },
+  "R_TomorrowEra_Residential3": {
+    "x": 1,
+    "y": 1
+  },
+  "R_TomorrowEra_Residential4": {
+    "x": 4,
+    "y": 4
+  },
+  "R_Vikings_Residential1": {
+    "x": 2,
+    "y": 2
+  },
+  "R_Vikings_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_Vikings_Residential3": {
+    "x": 5,
+    "y": 3
+  },
+  "R_VirtualFuture_Residential1": {
+    "x": 5,
+    "y": 4
+  },
+  "R_VirtualFuture_Residential2": {
+    "x": 3,
+    "y": 3
+  },
+  "R_VirtualFuture_Residential3": {
+    "x": 4,
+    "y": 4
+  },
+  "R_VirtualFuture_Residential4": {
+    "x": 3,
+    "y": 4
+  },
+  "S_ArcticFuture_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_ArcticFuture_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_Aztecs_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_BronzeAge_Street": {
+    "x": 1,
+    "y": 1
+  },
+  "S_ColonialAge_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_ColonialAge_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "S_EarlyMiddleAge_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_Egyptians_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_FutureEra_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_FutureEra_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_HighMiddleAge_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_IndustrialAge_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_IronAge_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_Japanese_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_LateMiddleAge_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_ModernEra_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_ModernEra_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_Mughals_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_OceanicFuture_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_OceanicFuture_CarStreet2": {
+    "x": 2,
+    "y": 2
+  },
+  "S_OceanicFuture_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_OceanicFuture_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "S_PostModernEra_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_PostModernEra_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_ProgressiveEra_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_ProgressiveEra_CarStreet2": {
+    "x": 2,
+    "y": 2
+  },
+  "S_ProgressiveEra_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeAsteroidBelt_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_SpaceAgeAsteroidBelt_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeAsteroidBelt_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeJupiterMoon_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_SpaceAgeJupiterMoon_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeJupiterMoon_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeMars_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_SpaceAgeMars_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeMars_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeSpaceHub_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_SpaceAgeSpaceHub_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeTitan_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_SpaceAgeTitan_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeVenus_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_SpaceAgeVenus_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_SpaceAgeVenus_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "S_StoneAge_Street": {
+    "x": 1,
+    "y": 1
+  },
+  "S_Vikings_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_VirtualFuture_CarStreet1": {
+    "x": 2,
+    "y": 2
+  },
+  "S_VirtualFuture_CarStreet2": {
+    "x": 2,
+    "y": 2
+  },
+  "S_VirtualFuture_Street1": {
+    "x": 1,
+    "y": 1
+  },
+  "S_VirtualFuture_Street2": {
+    "x": 1,
+    "y": 1
+  },
+  "T_AllAge_EasterBonus1": {
+    "x": 1,
+    "y": 1
+  },
+  "T_AllAge_EasterBonus1b": {
+    "x": 1,
+    "y": 1
+  },
+  "T_AllAge_Expedition16": {
+    "x": 1,
+    "y": 2
+  },
+  "T_AllAge_Expedition16b": {
+    "x": 1,
+    "y": 2
+  },
+  "T_AllAge_Expedition16c": {
+    "x": 1,
+    "y": 2
+  },
+  "T_AllAge_SportBonus20a": {
+    "x": 1,
+    "y": 1
+  },
+  "T_AllAge_SportBonus20b": {
+    "x": 1,
+    "y": 1
+  },
+  "T_AllAge_WinterBonus19a": {
+    "x": 1,
+    "y": 1
+  },
+  "T_AllAge_WinterBonus19b": {
+    "x": 1,
+    "y": 1
+  },
+  "T_EarlyMiddleAge_TowerBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "T_MultiAge_SummerBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "U_ArcticFuture_HubPart0": {
+    "x": 4,
+    "y": 5
+  },
+  "U_ArcticFuture_HubPart1": {
+    "x": 6,
+    "y": 10
+  },
+  "U_OceanicFuture_HubPart0": {
+    "x": 1,
+    "y": 1
+  },
+  "U_OceanicFuture_HubPart1": {
+    "x": 1,
+    "y": 1
+  },
+  "U_OceanicFuture_HubPart2": {
+    "x": 6,
+    "y": 7
+  },
+  "V_AllAge_CastleSystem0": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem1": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem2": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem3": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem4": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem5": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem6": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_CastleSystem7": {
+    "x": 10,
+    "y": 10
+  },
+  "V_AllAge_EventHub21AdditionA": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionALocked": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionB": {
+    "x": 1,
+    "y": 1
+  },
+  "V_AllAge_EventHub21AdditionBLocked": {
+    "x": 1,
+    "y": 1
+  },
+  "V_AllAge_EventHub21AdditionC": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionCLocked": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionD": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionDLocked": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionE": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionELocked": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionF": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21AdditionFLocked": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_EventHub21Base": {
+    "x": 14,
+    "y": 8
+  },
+  "V_AllAge_EventHub21BaseA": {
+    "x": 12,
+    "y": 6
+  },
+  "V_AllAge_ForgePlus": {
+    "x": 2,
+    "y": 2
+  },
+  "V_AllAge_GuildRaid": {
+    "x": 4,
+    "y": 4
+  },
+  "V_AllAge_GuildRaidRuin": {
+    "x": 4,
+    "y": 4
+  },
+  "V_AllAge_ReindeerSleigh19a": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19b": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19c": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19d": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19e": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19f": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19g": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19h": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19i": {
+    "x": 2,
+    "y": 6
+  },
+  "V_AllAge_ReindeerSleigh19j": {
+    "x": 2,
+    "y": 6
+  },
+  "V_Aztecs_Courtyard": {
+    "x": 6,
+    "y": 8
+  },
+  "V_BronzeAge_HistoricalAllies": {
+    "x": 4,
+    "y": 4
+  },
+  "V_BronzeAge_HistoricalAlliesTasks": {
+    "x": 3,
+    "y": 3
+  },
+  "V_BronzeAge_MiniGameArcade": {
+    "x": 3,
+    "y": 3
+  },
+  "V_BronzeAge_Theater": {
+    "x": 5,
+    "y": 5
+  },
+  "V_EarlyMiddleAge_AntiquesDealer": {
+    "x": 6,
+    "y": 6
+  },
+  "V_EarlyMiddleAge_Harbor": {
+    "x": 7,
+    "y": 13
+  },
+  "V_Egyptians_SiegeCampClosed": {
+    "x": 9,
+    "y": 4
+  },
+  "V_Egyptians_SiegeCampOpen": {
+    "x": 9,
+    "y": 4
+  },
+  "V_FutureEra_Theater": {
+    "x": 5,
+    "y": 5
+  },
+  "V_HighMiddleAge_Theater": {
+    "x": 5,
+    "y": 5
+  },
+  "V_IndustrialAge_Harbor": {
+    "x": 7,
+    "y": 13
+  },
+  "V_IndustrialAge_Theater": {
+    "x": 5,
+    "y": 5
+  },
+  "V_IronAge_BattlegroundCopper": {
+    "x": 8,
+    "y": 7
+  },
+  "V_IronAge_BattlegroundDiamond": {
+    "x": 8,
+    "y": 9
+  },
+  "V_IronAge_BattlegroundGold": {
+    "x": 8,
+    "y": 7
+  },
+  "V_IronAge_BattlegroundPlatinum": {
+    "x": 8,
+    "y": 7
+  },
+  "V_IronAge_BattlegroundSilver": {
+    "x": 8,
+    "y": 7
+  },
+  "V_IronAge_GuildExpedition": {
+    "x": 5,
+    "y": 8
+  },
+  "V_IronAge_Harbor": {
+    "x": 7,
+    "y": 13
+  },
+  "V_IronAge_PVPArena": {
+    "x": 6,
+    "y": 4
+  },
+  "V_Japanese_Merchant": {
+    "x": 3,
+    "y": 3
+  },
+  "V_StoneAge_AntiquesDealer": {
+    "x": 6,
+    "y": 6
+  },
+  "V_StoneAge_BattlegroundRuins": {
+    "x": 7,
+    "y": 7
+  },
+  "V_StoneAge_GuildExpedition": {
+    "x": 5,
+    "y": 8
+  },
+  "V_StoneAge_Harbor": {
+    "x": 7,
+    "y": 13
+  },
+  "V_StoneAge_HistoricalAllies": {
+    "x": 4,
+    "y": 4
+  },
+  "V_StoneAge_HistoricalAlliesTasks": {
+    "x": 3,
+    "y": 3
+  },
+  "V_StoneAge_PVPArena": {
+    "x": 6,
+    "y": 4
+  },
+  "V_StoneAge_Theater": {
+    "x": 5,
+    "y": 5
+  },
+  "W_AllAge_WishingWell": {
+    "x": 3,
+    "y": 3
+  },
+  "W_AllAge_WishingWellSmall": {
+    "x": 2,
+    "y": 3
+  },
+  "W_Basic_Residential": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_ANNI23A1": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A10": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A11a": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A11b": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A11c": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A11d": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A2": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A3": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A4": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A5": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A6": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A7": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A8": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23A9": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23B1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23B2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23B3": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_ANNI23B4": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_ANNI24A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A10": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A11": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A12": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A3": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A4": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A5": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A6": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A7": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A8": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24A9": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_ANNI24B1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_ANNI24B2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_ANNI24B3": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_ANNI24C1": {
+    "x": 2,
+    "y": 1
+  },
+  "W_MultiAge_ANNI24D1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_ANNI25A1": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A10": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A11": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A12": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A2": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A3": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A4": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A5": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A6": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A7": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A8": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25A9": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_ANNI25B1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_ANNI25B2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_ANNI25C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_ANNI25C2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_ANNI25D1": {
+    "x": 5,
+    "y": 3
+  },
+  "W_MultiAge_ANNI25E1": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_ARCH20A12": {
+    "x": 3,
+    "y": 7
+  },
+  "W_MultiAge_ARCH20A13": {
+    "x": 3,
+    "y": 7
+  },
+  "W_MultiAge_ARCH20A14": {
+    "x": 3,
+    "y": 7
+  },
+  "W_MultiAge_AgeBonus22": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22a": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22b": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22c": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22d": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22e": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22f": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22g": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22h": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22i": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22j": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22k": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_AgeBonus22stage": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_Anw23A1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_BOWL23A1": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A10": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A11a": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A11b": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A2": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A3": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A4": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A5": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A6": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A7": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A8": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL23A9": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_BOWL21E1": {
+    "x": 2,
+    "y": 5
+  },
+  "W_MultiAge_BOWL21A1": {
+    "x": 3,
+    "y": 5
+  },
+  "W_MultiAge_Bazaar": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE24A1": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A10": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A11": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A2": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A3": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A4": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A5": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A6": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A7": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A8": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24A9": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_CARE24B1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_CARE24B2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_CARE24C1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_CARE24C2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_CARE24D1": {
+    "x": 3,
+    "y": 5
+  },
+  "W_MultiAge_CARE24D2": {
+    "x": 3,
+    "y": 5
+  },
+  "W_MultiAge_CARE24D3": {
+    "x": 3,
+    "y": 5
+  },
+  "W_MultiAge_CARE24E1": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A1": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A10": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A11": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A2": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A3": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A4": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A5": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A6": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A7": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A8": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25A9": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_CARE25B1": {
+    "x": 4,
+    "y": 2
+  },
+  "W_MultiAge_CARE25B2": {
+    "x": 4,
+    "y": 2
+  },
+  "W_MultiAge_CARE25C1": {
+    "x": 2,
+    "y": 1
+  },
+  "W_MultiAge_CARE25C2": {
+    "x": 2,
+    "y": 1
+  },
+  "W_MultiAge_CARE25D1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CARE25E1": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_CARE25E2": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_COP24A9": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A3": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A4": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A5": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A6": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A7": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A8": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24A10TEMP": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_COP24B4": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B5": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B6": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B7": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B8": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B9": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B10": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24B10TEMP": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24C7TEMP": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_COP24D10TEMP": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24E7TEMP": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_COP24J1": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J10TEMP": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J2": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J3": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J4": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J5": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J6": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J7": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J8": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24J9": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_COP24JB1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_COP24JB2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_COP24JB3": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_COP24JB4": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_COP24JB5": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_CUP22A8": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP22A7": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP22A9": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP22A6": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP22D1": {
+    "x": 1,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A10a": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A10b": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A10c": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A2": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A3": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A4": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A5": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A6": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A7": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A8": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23A9": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_CUP23B1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_CUP23C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_CUP23D1": {
+    "x": 2,
+    "y": 1
+  },
+  "W_MultiAge_Expedition16cSilver": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_Expedition16dGold": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_Expedition22": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_Expedition22Decoration": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_FALL16A10": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_FALL16A1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_FALL16A11": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL16A7": {
+    "x": 6,
+    "y": 3
+  },
+  "W_MultiAge_FALL16A8": {
+    "x": 5,
+    "y": 3
+  },
+  "W_MultiAge_FALL16A9": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A1": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A10": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A11": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A12": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A2": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A3": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A4": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A5": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A6": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A7": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A8": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23A9": {
+    "x": 7,
+    "y": 3
+  },
+  "W_MultiAge_FALL23B1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL23B2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL23C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL23C2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL23D1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL23D2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL23E1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_FALL23E2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_FALL23F1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_FALL23F2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_FALL24A1": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A10": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A11": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A2": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A3": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A4": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A5": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A6": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A7": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A8": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24A9": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL24B1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL24B2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL24C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL24C2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL24D1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FALL25A1": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A10": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A11": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A2": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A3": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A4": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A5": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A6": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A7": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A8": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25A9": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_FALL25B1": {
+    "x": 2,
+    "y": 6
+  },
+  "W_MultiAge_FALL25C1": {
+    "x": 2,
+    "y": 6
+  },
+  "W_MultiAge_FALL25D1": {
+    "x": 2,
+    "y": 6
+  },
+  "W_MultiAge_FALL25E1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL25E2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FALL25F1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL25F2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_FALL25G1": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_FELL22A10": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_FELL22A12": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_FELL22B1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FELL22B2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FELL23A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A10": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A3": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A4": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A5": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A6": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A7": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A8": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23A9": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FELL23B1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_FELL23C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_FELL23D1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_FELL24A1": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A10": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A2": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A3": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A4": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A5": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A6": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A7": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A8": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24A9": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_FELL24B1": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_FELL24B2": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_FELL24C1": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_FELL24C2": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_FELL24D1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_FELL24E1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_FallBonus21a": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21b": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21c": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21d": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21e": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21f": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21g": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21h": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus21i": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_FallBonus22donkey": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GBG2023A": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_GBG2023ADecoration": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_GBG24A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24B1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GBG24B2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GBG24C1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24C2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24D1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GBG24D2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GBG24E1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24E2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24F1": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_GBG24F2": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_GBG24G1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24G2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG24H1": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_GBG24H2": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_GBG25A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG25A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG25B1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GBG25B2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GBG25C1": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_GBG25C2": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_GBG25D1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_GBG25D2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_GBG25E1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_GBG25E2": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_GBG25F1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_GBG25F2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_GBG25G1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG25G2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBG25H1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GBG25H2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GBGWatchtower2023A": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBGWatchtower2023B": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBGWatchtower2023C1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GBGWatchtower2023C2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A10": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A11": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A3": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A4": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A5": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A6": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A7": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A8": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23A9": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_GR23B1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR23B2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR23C1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_GR23C2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_GR23D1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR23D2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR24A1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_GR24A2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_GR24B1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_GR24B2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_GR24C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GR24C2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GR24D1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GR24D2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GR25A1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR25A2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR25B1": {
+    "x": 4,
+    "y": 2
+  },
+  "W_MultiAge_GR25B2": {
+    "x": 4,
+    "y": 2
+  },
+  "W_MultiAge_GR25E1": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_GR25E2": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_GR25F1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_GR25F2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_GR25G1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR25G2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_GR25H1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_GR25H2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_HAL19A10": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_HAL19A11": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_HAL23A1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A10": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A2": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A3": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A4": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A5": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A6": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A7": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A8": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23A9": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL23B1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HAL23B2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HAL23B3": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HAL23B4": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HAL23C1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_HAL23D1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HAL23E1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_HAL23F1": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_HAL23G1": {
+    "x": 3,
+    "y": 1
+  },
+  "W_MultiAge_HAL24A1": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A10": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A2": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A3": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A4": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A5": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A6": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A7": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A8": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24A9": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HAL24B1": {
+    "x": 2,
+    "y": 5
+  },
+  "W_MultiAge_HAL24C1": {
+    "x": 3,
+    "y": 5
+  },
+  "W_MultiAge_HAL24D1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HAL24E1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_HAL24F1": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_HAL24F2": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_HAL24F3": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_HERO24A1": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A2": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A3": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A4": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A5": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A6": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A7": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A8": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24A9": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_HERO24B1": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24B1REG": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24B2": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24B2TEMP": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24C1": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24C1REG": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24C2": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24C2TEMP": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24D1": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24D1REG": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24D2": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24D2TEMP": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_HERO24E1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_HERO24F1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HERO24G1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_HERO24H1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HERO24H2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HERO24H3": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HERO24H4": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HIS25A1": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A10": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A11": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A12": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A2": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A3": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A4": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A5": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A6": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A7": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A8": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25A9": {
+    "x": 4,
+    "y": 7
+  },
+  "W_MultiAge_HIS25B1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HIS25B2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HIS25C1": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_HIS25C2": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_HIS25D1": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HIS25E1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_HIS25F1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HIS25F2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HIS25F3": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HIS25F4": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_HIS25G1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HIS25G2": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HIS25G3": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_HalloweenBonus22a": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_HalloweenBonus22aDecoration": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_HalloweenBonus22b": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HalloweenBonus22bDecoration": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_HalloweenBonusGP22a": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22b": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22c": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22d": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22e": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22f": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22g": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22h": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22i": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22j": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22k": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22l": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HalloweenBonusGP22m": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_HistoricalAlliesStarter24A": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_LTE24A1": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A10": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A11": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A2": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A3": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A4": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A5": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A6": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A7": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A8": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_LTE24A9": {
+    "x": 6,
+    "y": 6
+  },
+  "W_MultiAge_ONBOARD25A1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PAT22A9": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_PAT22A11": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_PAT22A12": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_PAT22A13": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A1": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A10": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A11": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A2": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A3": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A4": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A5": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A6": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A7": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A8": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23A9": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_PAT23B1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_PAT23B2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_PAT23C1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_PAT23C2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_PAT23D1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_PAT23D2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_PAT24A1": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A2": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A3": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A4": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A5": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A6": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A7": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A8": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24A9": {
+    "x": 5,
+    "y": 6
+  },
+  "W_MultiAge_PAT24B1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_PAT24B2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_PAT24B3": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_PAT24C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PAT24C2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PAT24D1": {
+    "x": 3,
+    "y": 1
+  },
+  "W_MultiAge_PAT24E1": {
+    "x": 1,
+    "y": 3
+  },
+  "W_MultiAge_PAT25A1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A10": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A11": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A2": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A3": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A4": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A5": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A6": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A7": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A8": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25A9": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25B1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_PAT25B2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_PAT25C1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_PAT25C2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_PAT25D1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_PAT25E1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_PAT25E2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_PassBonus22a": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PassBonus22aDecoration": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PassBonus22b": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PassBonus22bDecoration": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_PirateShip": {
+    "x": 3,
+    "y": 7
+  },
+  "W_MultiAge_SUM20A9": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_SUM20A11": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_SUM20A12": {
+    "x": 6,
+    "y": 5
+  },
+  "W_MultiAge_SUM23A1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A10": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A2": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A3": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A4": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A5": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A6": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A7": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A8": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23A9": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_SUM23B1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_SUM23C1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_SUM23D1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM23E1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM23F1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24A1": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A10": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A11": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A2": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A3": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A4": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A5": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A6": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A7": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A8": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24A9": {
+    "x": 4,
+    "y": 6
+  },
+  "W_MultiAge_SUM24B1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24B2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24B3": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24C1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24C2": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24C3": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_SUM24D1": {
+    "x": 3,
+    "y": 4
+  },
+  "W_MultiAge_SUM24E1": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_SUM24F1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_SUM24F2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_SUM24F3": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_SUM24F4": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_SUM25A1": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A10": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A11": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A12": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A13": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A14": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A15": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A16": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A17": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A18": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A2": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A3": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A4": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A5": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A6": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A7": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A8": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25A9": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25B1": {
+    "x": 3,
+    "y": 1
+  },
+  "W_MultiAge_SUM25B2": {
+    "x": 3,
+    "y": 1
+  },
+  "W_MultiAge_SUM25C1": {
+    "x": 3,
+    "y": 1
+  },
+  "W_MultiAge_SUM25C2": {
+    "x": 3,
+    "y": 1
+  },
+  "W_MultiAge_SUM25D1": {
+    "x": 5,
+    "y": 5
+  },
+  "W_MultiAge_SUM25E1": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_SUM25F1": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_SUM25F2": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_SUM25F3": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_SUM25F4": {
+    "x": 5,
+    "y": 2
+  },
+  "W_MultiAge_SummerBonus22Buccaneer": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22Deadman": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22a": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22b": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22c": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22d": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22e": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22f": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22g": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22h": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22i": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_SummerBonus22j": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_TEMP24GR": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_TEMP24GRDecoration": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_TEMP24WW": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_TEMP24WWDecoration": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_TimelessDojo": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_TimelessDojoLevel5": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WILD21A8a": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WILD21A8b": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WILD21A8c": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WILD21A7b": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WILD23E1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WILD23E2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WILD23F1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WILD23F2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WILD23G": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_WILD23GDecoration": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_WILD24A1": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A10": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A11": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A12": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A13": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A2": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A3": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A4": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A5": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A6": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A7": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A8": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24A9": {
+    "x": 4,
+    "y": 5
+  },
+  "W_MultiAge_WILD24B1": {
+    "x": 5,
+    "y": 4
+  },
+  "W_MultiAge_WILD24C1": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_WILD24C2": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_WILD24D1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WILD24D2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WILD24E1": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_WILD24F1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WILD24G1": {
+    "x": 1,
+    "y": 1
+  },
+  "W_MultiAge_WILD25A1": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A10": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A11": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A2": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A3": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A4": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A5": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A6": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A7": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A8": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25A9": {
+    "x": 3,
+    "y": 8
+  },
+  "W_MultiAge_WILD25B1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WILD25B2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WILD25C1": {
+    "x": 1,
+    "y": 3
+  },
+  "W_MultiAge_WILD25C2": {
+    "x": 1,
+    "y": 3
+  },
+  "W_MultiAge_WILD25D1": {
+    "x": 5,
+    "y": 3
+  },
+  "W_MultiAge_WIN18B1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WIN18B2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WIN22A1": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A10": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A11a": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A11b": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A12a": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A12b": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A2": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A3": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A4": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A5": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A6": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A7": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A8": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22A9": {
+    "x": 6,
+    "y": 4
+  },
+  "W_MultiAge_WIN22B1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WIN22B2": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WIN23A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A10": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A11": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A12": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A3": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A4": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A5": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A6": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A7": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A8": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23A9": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN23B1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WIN23C1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WIN23C2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WIN23C3": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WIN23C4": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WIN23D1": {
+    "x": 3,
+    "y": 3
+  },
+  "W_MultiAge_WIN23E1": {
+    "x": 2,
+    "y": 3
+  },
+  "W_MultiAge_WIN23F1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WIN24A1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A10": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A11": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A12": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A2": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A3": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A4": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A5": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A6": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A7": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A8": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24A9": {
+    "x": 4,
+    "y": 4
+  },
+  "W_MultiAge_WIN24B1": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_WIN24B2": {
+    "x": 2,
+    "y": 4
+  },
+  "W_MultiAge_WIN24C1": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WIN24C2": {
+    "x": 3,
+    "y": 2
+  },
+  "W_MultiAge_WIN24D1": {
+    "x": 2,
+    "y": 2
+  },
+  "W_MultiAge_WIN24E1": {
+    "x": 4,
+    "y": 3
+  },
+  "W_MultiAge_WIN24F1": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_WIN24F2": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_WIN24F3": {
+    "x": 1,
+    "y": 2
+  },
+  "W_MultiAge_WIN24F4": {
+    "x": 1,
+    "y": 2
+  },
+  "W_SpaceAgeJupiterMoon_Residential1": {
+    "x": 3,
+    "y": 4
+  },
+  "W_SpaceAgeJupiterMoon_Residential2": {
+    "x": 2,
+    "y": 3
+  },
+  "W_SpaceAgeJupiterMoon_Workshop1": {
+    "x": 4,
+    "y": 4
+  },
+  "W_SpaceAgeJupiterMoon_Workshop2": {
+    "x": 3,
+    "y": 3
+  },
+  "W_StoneAge_Goods": {
+    "x": 4,
+    "y": 5
+  },
+  "W_StoneAge_Producer": {
+    "x": 1,
+    "y": 1
+  },
+  "W_StoneAge_Tree": {
+    "x": 1,
+    "y": 1
+  },
+  "X_AllAge_EasterBonus4": {
+    "x": 3,
+    "y": 3
+  },
+  "X_AllAge_Expedition": {
+    "x": 6,
+    "y": 6
+  },
+  "X_AllAge_Galata": {
+    "x": 3,
+    "y": 3
+  },
+  "X_AllAge_Oracle": {
+    "x": 3,
+    "y": 3
+  },
+  "X_ArcticFuture_Landmark1": {
+    "x": 4,
+    "y": 6
+  },
+  "X_ArcticFuture_Landmark2": {
+    "x": 7,
+    "y": 7
+  },
+  "X_ArcticFuture_Landmark3": {
+    "x": 6,
+    "y": 5
+  },
+  "X_BronzeAge_Landmark1": {
+    "x": 4,
+    "y": 4
+  },
+  "X_BronzeAge_Landmark2": {
+    "x": 3,
+    "y": 2
+  },
+  "X_ColonialAge_Landmark1": {
+    "x": 5,
+    "y": 5
+  },
+  "X_ColonialAge_Landmark2": {
+    "x": 7,
+    "y": 7
+  },
+  "X_ContemporaryEra_Landmark1": {
+    "x": 6,
+    "y": 6
+  },
+  "X_ContemporaryEra_Landmark2": {
+    "x": 6,
+    "y": 6
+  },
+  "X_EarlyMiddleAge_Landmark1": {
+    "x": 6,
+    "y": 7
+  },
+  "X_EarlyMiddleAge_Landmark2": {
+    "x": 6,
+    "y": 4
+  },
+  "X_EarlyMiddleAge_Landmark3": {
+    "x": 3,
+    "y": 3
+  },
+  "X_FutureEra_Landmark1": {
+    "x": 5,
+    "y": 7
+  },
+  "X_FutureEra_Landmark2": {
+    "x": 6,
+    "y": 6
+  },
+  "X_HighMiddleAge_Landmark1": {
+    "x": 6,
+    "y": 6
+  },
+  "X_HighMiddleAge_Landmark3": {
+    "x": 6,
+    "y": 4
+  },
+  "X_IndustrialAge_Landmark1": {
+    "x": 6,
+    "y": 7
+  },
+  "X_IndustrialAge_Landmark2": {
+    "x": 5,
+    "y": 7
+  },
+  "X_IronAge_Landmark1": {
+    "x": 7,
+    "y": 6
+  },
+  "X_IronAge_Landmark2": {
+    "x": 4,
+    "y": 4
+  },
+  "X_LateMiddleAge_Landmark1": {
+    "x": 5,
+    "y": 5
+  },
+  "X_LateMiddleAge_Landmark3": {
+    "x": 5,
+    "y": 5
+  },
+  "X_ModernEra_Landmark1": {
+    "x": 5,
+    "y": 6
+  },
+  "X_ModernEra_Landmark2": {
+    "x": 6,
+    "y": 7
+  },
+  "X_OceanicFuture_Landmark1": {
+    "x": 7,
+    "y": 6
+  },
+  "X_OceanicFuture_Landmark2": {
+    "x": 5,
+    "y": 5
+  },
+  "X_OceanicFuture_Landmark3": {
+    "x": 5,
+    "y": 7
+  },
+  "X_PostModernEra_Landmark1": {
+    "x": 5,
+    "y": 4
+  },
+  "X_PostModernEra_Landmark2": {
+    "x": 6,
+    "y": 7
+  },
+  "X_ProgressiveEra_Landmark1": {
+    "x": 7,
+    "y": 10
+  },
+  "X_ProgressiveEra_Landmark2": {
+    "x": 6,
+    "y": 5
+  },
+  "X_SpaceAgeAsteroidBelt_Landmark1": {
+    "x": 4,
+    "y": 7
+  },
+  "X_SpaceAgeJupiterMoon_Landmark1": {
+    "x": 5,
+    "y": 5
+  },
+  "X_SpaceAgeMars_Landmark1": {
+    "x": 5,
+    "y": 5
+  },
+  "X_SpaceAgeMars_Landmark2": {
+    "x": 5,
+    "y": 5
+  },
+  "X_SpaceAgeSpaceHub_Landmark1": {
+    "x": 3,
+    "y": 5
+  },
+  "X_SpaceAgeSpaceHub_Landmark2": {
+    "x": 4,
+    "y": 4
+  },
+  "X_SpaceAgeSpaceHub_Landmark3": {
+    "x": 4,
+    "y": 5
+  },
+  "X_SpaceAgeTitan_Landmark1": {
+    "x": 4,
+    "y": 4
+  },
+  "X_SpaceAgeTitan_Landmark2": {
+    "x": 4,
+    "y": 4
+  },
+  "X_SpaceAgeTitan_Landmark3": {
+    "x": 4,
+    "y": 4
+  },
+  "X_SpaceAgeVenus_Landmark1": {
+    "x": 6,
+    "y": 4
+  },
+  "X_TomorrowEra_Landmark1": {
+    "x": 7,
+    "y": 4
+  },
+  "X_TomorrowEra_Landmark2": {
+    "x": 5,
+    "y": 6
+  },
+  "X_VirtualFuture_Landmark1": {
+    "x": 6,
+    "y": 4
+  },
+  "X_VirtualFuture_Landmark2": {
+    "x": 6,
+    "y": 6
+  },
+  "Y_Aztecs_Ship1": {
+    "x": 2,
+    "y": 5
+  },
+  "Y_Egyptians_Ship1": {
+    "x": 2,
+    "y": 5
+  },
+  "Y_Japanese_Ship1": {
+    "x": 2,
+    "y": 5
+  },
+  "Y_Mughals_Ship1": {
+    "x": 2,
+    "y": 4
+  },
+  "Y_Polynesia_Ship1": {
+    "x": 2,
+    "y": 4
+  },
+  "Y_SpaceAgeMars_Ship1": {
+    "x": 7,
+    "y": 8
+  },
+  "Y_Vikings_Ship1": {
+    "x": 2,
+    "y": 5
+  },
+  "Y_VirtualFuture_Ship1": {
+    "x": 7,
+    "y": 8
+  },
+  "Z_MultiAge_CupBonus1": {
+    "x": 3,
+    "y": 3
+  },
+  "Z_MultiAge_CupBonus1b": {
+    "x": 3,
+    "y": 3
+  },
+  "hidden_reward_incident_barbarian_axe": {
+    "x": 18,
+    "y": 1
+  },
+  "hidden_reward_incident_barbarian_boss": {
+    "x": 17,
+    "y": 1
+  },
+  "hidden_reward_incident_barbarian_fire": {
+    "x": 5,
+    "y": 1
+  },
+  "hidden_reward_incident_blocked_road_1x1": {
+    "x": 1,
+    "y": 1
+  },
+  "hidden_reward_incident_blocked_road_2x2": {
+    "x": 2,
+    "y": 1
+  },
+  "hidden_reward_incident_fallen_tree_1x1": {
+    "x": 2,
+    "y": 1
+  },
+  "hidden_reward_incident_fallen_tree_2x2": {
+    "x": 4,
+    "y": 2
+  },
+  "hidden_reward_incident_pothole_1x1": {
+    "x": 1,
+    "y": 1
+  },
+  "hidden_reward_incident_pothole_2x2": {
+    "x": 3,
+    "y": 1
+  },
+  "hidden_reward_incident_raider": {
+    "x": 2,
+    "y": 1
+  },
+  "W_AllAge_Expedition16Small": {
+    "x": 3,
+    "y": 2
+  },
+  "W_AllAge_Expedition16": {
+    "x": 3,
+    "y": 3
+  },
+  "W_AllAge_EasterBonus1Small": {
+    "x": 2,
+    "y": 3
+  },
+  "W_AllAge_EasterBonus1": {
+    "x": 2,
+    "y": 3
+  }
+}
+
+

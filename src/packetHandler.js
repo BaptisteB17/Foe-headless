@@ -1,14 +1,143 @@
-// utils/payloadBuilder.js
 import { state } from './stateStore.js';
-import { warn }   from './logger.js';
+
+export const PacketHandler = {
+    handle(body) {
+        try {
+            const decoder = new TextDecoder('utf-8');
+            const payload = JSON.parse(decoder.decode(body));
+
+            if (Array.isArray(payload)) {
+                payload.forEach(req => {
+                    if (req.requestId != null) {
+                        req.requestId = state.nextRequestId++;
+                        state.lastRequestId = req.requestId;
+                        state.sentRequestIds.push(req.requestId);
+                    }
+                });
+            }
+
+            return new TextEncoder().encode(JSON.stringify(payload));
+        } catch (err) {
+            console.error("Error modifying request payload:", err);
+            return body;
+        }
+    }
+};
+
+
+function ensurePopGameState() {
+  if (!state.popGame) state.popGame = {};
+  if (!state.popGame.tilesById) state.popGame.tilesById = {};
+  if (!state.popGame.grid) state.popGame.grid = [];
+  if (typeof state.popGame.width !== 'number')  state.popGame.width  = 0;
+  if (typeof state.popGame.height !== 'number') state.popGame.height = 0;
+  if (!Array.isArray(state.popGame.tiles)) state.popGame.tiles = [];
+}
+
+function normalizePos(pos) {
+    // Server sometimes omits x/y when they're 0
+    return { x: Number(pos?.x ?? 0), y: Number(pos?.y ?? 0) };
+}
+
+function rebuildGridFromTiles(width, height, tiles) {
+  state.popGame.grid = Array.from({ length: height }, () => Array(width).fill(null));
+  state.popGame.tilesById = {};
+  for (const t of tiles) {
+    const { x, y } = normalizePos(t.position);
+    const entry = {
+      id: t.id,
+      type: t.type,
+      popType: t.popType,
+      x, y,
+      components: Array.isArray(t.components) ? t.components : []
+    };
+    if (y >= 0 && y < height && x >= 0 && x < width) {
+      state.popGame.grid[y][x] = t.id;
+    }
+    state.popGame.tilesById[t.id] = entry;
+  }
+}
+
+function rebuildTilesArrayFromIndex() {
+  const byId = state.popGame.tilesById || {};
+  state.popGame.tiles = Object.values(byId).map(t => ({
+    id: t.id,
+    type: t.type,
+    popType: t.popType,
+    position: { x: t.x, y: t.y },
+    components: Array.isArray(t.components) ? t.components : []
+  }));
+}
+function applyTileChanges(width, height, change) {
+  const tilesById = state.popGame.tilesById || {};
+  const grid = state.popGame.grid || [];
+
+  // Remove
+  for (const id of (change.removedTileIds || [])) {
+    const old = tilesById[id];
+    if (old && grid[old.y] && grid[old.y][old.x] === id) {
+      grid[old.y][old.x] = null;
+    }
+    delete tilesById[id];
+  }
+
+  // Update existing
+  for (const t of (change.updatedTiles || [])) {
+    const { x, y } = normalizePos(t.position);
+    const prev = tilesById[t.id];
+    if (prev && grid[prev.y] && grid[prev.y][prev.x] === t.id) {
+      grid[prev.y][prev.x] = null;
+    }
+    if (y >= 0 && y < height && x >= 0 && x < width) {
+      grid[y][x] = t.id;
+    }
+    tilesById[t.id] = {
+      id: t.id,
+      type: t.type,
+      popType: t.popType,
+      x, y,
+      components: Array.isArray(t.components) ? t.components : []
+    };
+  }
+
+  // Insert new
+  for (const t of (change.newTiles || [])) {
+    const { x, y } = normalizePos(t.position);
+    if (y >= 0 && y < height && x >= 0 && x < width) {
+      grid[y][x] = t.id;
+    }
+    tilesById[t.id] = {
+      id: t.id,
+      type: t.type,
+      popType: t.popType,
+      x, y,
+      components: Array.isArray(t.components) ? t.components : []
+    };
+  }
+
+  // Rebuild canonical tiles array for the task code
+  rebuildTilesArrayFromIndex();
+}
+
+
+
+export function createServerRequest(requestClass, requestMethod, requestData = []) {
+    const requestId = state.nextRequestId++;
+    state.lastRequestId  = requestId;
+    state.sentRequestIds.push(requestId);
+    return [{
+        __class__: "ServerRequest",
+        requestData,
+        requestClass,
+        requestMethod,
+        requestId
+    }];
+}
 
 export const payloadBuilder = {
-    generatePayload(requestClass, requestMethod) {
-
-		state.sentRequestIds ??= [];
-        state.nextReqId ??= 1;
-
-        const requestId = state.nextReqId++;
+    generatePayload: function (requestClass, requestMethod){
+        const requestId = state.nextRequestId++;
+        state.lastRequestId  = requestId;
         state.sentRequestIds.push(requestId);
 
         switch (requestClass) {
@@ -119,20 +248,48 @@ export const payloadBuilder = {
                         requestMethod: "changeDifficulty",
                         requestId: requestId
                     }];
+                } else if (requestMethod === 'getUnlockCosts4') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [4],
+                        requestClass: "GuildExpeditionService",
+                        requestMethod: "getUnlockCosts",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'unlockDifficulty4') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [4],
+                        requestClass: "GuildExpeditionService",
+                        requestMethod: "unlockDifficulty",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'changeDifficulty4') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [4],
+                        requestClass: "GuildExpeditionService",
+                        requestMethod: "changeDifficulty",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'selectTrial') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "GuildExpeditionService",
+                        requestMethod: "selectTrial",
+                        requestId: requestId
+                    }];
                 }
 
                 break;
     
             case 'ArmyUnitManagementService':
                 if (requestMethod === 'getArmyInfo') {
+                    // add battleType: 'guild_expedition' for GE fights
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [
-                            {
-                                __class__: "ArmyContext",
-                                battleType: "guild_expedition"
-                            }
-                        ],
+                        requestData: [],
                         requestClass: "ArmyUnitManagementService",
                         requestMethod: "getArmyInfo",
                         requestId: requestId
@@ -141,47 +298,30 @@ export const payloadBuilder = {
                 } else if (requestMethod === 'saveTemplate'){
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [{
-                            __class__: "ArmyPoolTemplate",
-                            id: state.templateId,
-                            unitTypeIds: [state.preferredUnit, state.preferredUnit, state.preferredUnit, state.preferredUnit, state.preferredUnit, state.preferredUnit, state.preferredUnit, state.preferredUnit]
-                        }],
+                        requestData: [],
                         requestClass: "ArmyUnitManagementService",
                         requestMethod: "saveTemplate",
                         requestId: requestId
                     }];
 
                 } else if (requestMethod === 'updatePools') {
-                    const attackingUnits = state.balistaIdList.slice(0, 8);
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [
-                            [
-                                {
-                                    __class__: "ArmyPool",
-                                    units: attackingUnits,
-                                    type: "attacking"
-                                },
-                                {
-                                    __class__: "ArmyPool",
-                                    units: [],
-                                    type: "defending"
-                                },
-                                {
-                                    __class__: "ArmyPool",
-                                    units: [],
-                                    type: "arena_defending"
-                                }
-                            ],
-                            {
-                                __class__: "ArmyContext",
-                                battleType: "guild_expedition"
-                            }
-                        ],
+                        requestData: [],
                         requestClass: "ArmyUnitManagementService",
                         requestMethod: "updatePools",
                         requestId: requestId
                     }];
+                } else if (requestMethod === 'deleteUnits') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [
+                        ],
+                        requestClass: "ArmyUnitManagementService",
+                        requestMethod: "deleteUnits",
+                        requestId: requestId
+                    }];
+                
                 }
                 break;
     
@@ -189,39 +329,16 @@ export const payloadBuilder = {
                 if (requestMethod === 'startByBattleType') {
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [
-                            {
-                                __class__: "GuildExpeditionBattleType",
-                                attackerPlayerId: 0,
-                                defenderPlayerId: 0,
-                                type: "guild_expedition",
-                                currentWaveId: 0,
-                                totalWaves: 0,
-                                encounterId: state.GEProgress,
-                                armyId: 0
-                            },
-                            true
-                        ],
+                        requestData: [],
                         requestClass: "BattlefieldService",
                         requestMethod: "startByBattleType",
                         requestId: requestId
                     }];
                 } else if (requestMethod === 'startSecondWave') {
+                    // In ForgeHX 1.350, next wave auto-battle calls startByBattleType(battleType, true)
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [
-                            {
-                                __class__: "GuildExpeditionBattleType",
-                                attackerPlayerId: 0,
-                                defenderPlayerId: 0,
-                                type: "guild_expedition",
-                                currentWaveId: 2,
-                                totalWaves: 0,
-                                encounterId: state.GEProgress,
-                                armyId: 0
-                            },
-                            true
-                        ],
+                        requestData: [],
                         requestClass: "BattlefieldService",
                         requestMethod: "startByBattleType",
                         requestId: requestId
@@ -232,6 +349,14 @@ export const payloadBuilder = {
                         requestData: [],
                         requestClass: "BattlefieldService",
                         requestMethod: "retreatRunningBattle",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'getArmyPreview') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "BattlefieldService",
+                        requestMethod: "getArmyPreview",
                         requestId: requestId
                     }];
                 }
@@ -246,6 +371,82 @@ export const payloadBuilder = {
                         requestClass: "OtherPlayerService",
                         requestMethod: "polivateRandomBuilding",
                         requestId: requestId
+                    }];
+                } else if (requestMethod === 'getOtherPlayerCityMapEntity') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "OtherPlayerService",
+                        requestMethod: "getOtherPlayerCityMapEntity",
+                        requestId: requestId
+                    }];
+                }
+                break;
+
+            case 'SeasonalEventService':
+                if (requestMethod === 'initMainComponentsData') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "SeasonalEventService",
+                        requestMethod: "initMainComponentsData",
+                        requestId: requestId
+                    }];
+                } 
+                break;
+            
+            case 'PopGameService':
+                if (requestMethod === 'getOverview') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "PopGameService",
+                    requestMethod: "getOverview",
+                    requestId
+                    }];
+                } else if (requestMethod === 'startGame') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "PopGameService",
+                    requestMethod: "startGame",
+                    requestId
+                    }];
+                } else if (requestMethod === 'popTile') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "PopGameService",
+                    requestMethod: "popTile",
+                    requestId
+                    }];
+                } else if (requestMethod === 'endGame') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "PopGameService",
+                    requestMethod: "endGame",
+                    requestId
+                    }];
+                }
+                break;
+
+            case 'EventModifierService':
+                if (requestMethod === 'getOverview') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "EventModifierService",
+                    requestMethod: "getOverview",
+                    requestId
+                    }];
+                } else if (requestMethod === 'useModifier') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "EventModifierService",
+                    requestMethod: "useModifier",
+                    requestId
                     }];
                 }
                 break;
@@ -268,6 +469,22 @@ export const payloadBuilder = {
                         requestMethod: "collectReward",
                         requestId: requestId
                     }];
+                } else if (requestMethod === 'getConfig') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "FriendsTavernService",
+                        requestMethod: "getConfig",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'getOwnTavern') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "FriendsTavernService",
+                        requestMethod: "getOwnTavern",
+                        requestId: requestId
+                    }];
                 }
                 break;
             
@@ -286,12 +503,19 @@ export const payloadBuilder = {
 
             case 'CityProductionService':
                 if (requestMethod === 'pickupProduction') {
-                    const productionId = state.productionFinishedList.shift();
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [[productionId]],
+                        requestData: [],
                         requestClass: "CityProductionService",
                         requestMethod: "pickupProduction",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'startProduction') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "CityProductionService",
+                        requestMethod: "startProduction",
                         requestId: requestId
                     }];
                 }
@@ -299,18 +523,9 @@ export const payloadBuilder = {
             
             case 'ResourceShopService':
                 if (requestMethod === 'buyOffer') {
-                    const medalPrice = state.nextGEAttemptCost;
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [
-                            "guild_expedition_attempt1medals0", 
-                            {
-                                __class__: "Resources",
-                                resources: {
-                                    medals: medalPrice
-                                }
-                            }
-                        ],
+                        requestData: [],
                         requestClass: "ResourceShopService",
                         requestMethod: "buyOffer",
                         requestId: requestId
@@ -319,7 +534,7 @@ export const payloadBuilder = {
                 }  else if (requestMethod === 'getContexts') {
                     return [{
                         __class__: "ServerRequest",
-                        requestData: [["guildExpedition"]],
+                        requestData: [], // add for GE: ["guildExpedition"]
                         requestClass: "ResourceShopService",
                         requestMethod: "getContexts",
                         requestId: requestId
@@ -349,7 +564,15 @@ export const payloadBuilder = {
                 break;
 
             case 'CastleSystemService':
-                if (requestMethod === 'collectDailyReward') {
+                if (requestMethod === 'getOverview') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "CastleSystemService",
+                        requestMethod: "getOverview",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'collectDailyReward') {
                     return [{
                         __class__: "ServerRequest",
                         requestData: [],
@@ -364,6 +587,26 @@ export const payloadBuilder = {
                         requestClass: "CastleSystemService",
                         requestMethod: "collectDailyPoints",
                         requestId: requestId
+                    }];
+                }
+                break;
+
+            case 'TradeService':
+                if (requestMethod === 'getTradeOffers') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [null],
+                    requestClass: "TradeService",
+                    requestMethod: "getTradeOffers",
+                    requestId
+                    }];
+                } else if (requestMethod === 'acceptOfferById') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "TradeService",
+                    requestMethod: "acceptOfferById",
+                    requestId
                     }];
                 }
                 break;
@@ -389,20 +632,13 @@ export const payloadBuilder = {
                         requestMethod: "getGreatBuildingInventoryForGreatBuilding",
                         requestId: requestId,
                     }];
-                } else if (requestMethod === 'unlockLevel') {
-                    return [{
-                        __class__: "ServerRequest",
-                        requestData: ["X_AllAge_Expedition"],
-                        requestClass: "BlueprintService",
-                        requestMethod: "unlockLevel",
-                        requestId: requestId,
-                    }];
                 }
                 break;
 
             case 'GreatBuildingsService':
                 if (requestMethod === 'getOtherPlayerOverview') {
                     const userId = state.userWithGbList.shift();
+                    if (userId == null) return null;
                     return [{
                         __class__: "ServerRequest",
                         requestData: [userId],
@@ -425,6 +661,22 @@ export const payloadBuilder = {
                         requestClass: "GreatBuildingsService",
                         requestMethod: "contributeForgePoints",
                         requestId: requestId
+                    }];
+                } else if (requestMethod === 'getUnlockCosts') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: ["X_AllAge_Expedition"],
+                        requestClass: "GreatBuildingsService",
+                        requestMethod: "getUnlockCosts",
+                        requestId: requestId,
+                    }];
+                } else if (requestMethod === 'unlockLevel') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: ["X_AllAge_Expedition"],
+                        requestClass: "GreatBuildingsService",
+                        requestMethod: "unlockLevel",
+                        requestId: requestId,
                     }];
                 }
                 break;
@@ -490,36 +742,204 @@ export const payloadBuilder = {
             
             case 'ClanService':
                 if (requestMethod === 'getClanData') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "ClanService",
+                    requestMethod: "getClanData",
+                    requestId
+                    }];
+                } else if (requestMethod === 'getOwnClanData') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "ClanService",
+                    requestMethod: "getOwnClanData",
+                    requestId
+                    }];
+                } else if (requestMethod === 'getTreasuryBag') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [
+                        {
+                            __enum__: "ResourceBagType",
+                            value: "ClanMain"
+                        }
+                    ],
+                    requestClass: "ClanService",
+                    requestMethod: "getTreasuryBag",
+                    requestId
+                    }];
+                } else if (requestMethod === 'donateTreasury') {
+                    return [{
+                    __class__: "ServerRequest",
+                    requestData: [],
+                    requestClass: "ClanService",
+                    requestMethod: "donateTreasury",
+                    requestId
+                    }];
+                }
+                break;
             
+            case 'QuestService':
+                if (requestMethod === 'advanceQuest') {
+                    return [{
+                    __class__: 'ServerRequest',
+                    requestData: [],
+                    requestClass: 'QuestService',
+                    requestMethod: 'advanceQuest',
+                    requestId
+                    }];
+                } else if (requestMethod === 'paySuccessCondition') {
                     return [{
                         __class__: "ServerRequest",
                         requestData: [],
-                        requestClass: "ClanService",
-                        requestMethod: "getClanData",
+                        requestClass: "QuestService",
+                        requestMethod: "paySuccessCondition",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'getUpdates') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "QuestService",
+                        requestMethod: "getUpdates",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'startNegotiation') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "QuestService",
+                        requestMethod: "startNegotiation",
                         requestId: requestId
                     }];
                 }
                 break;
 
+            case 'CityMapService':
+                if (requestMethod === 'placeBuilding') {
+                    return [{
+                    __class__: 'ServerRequest',
+                    requestData: [],
+                    requestClass: 'CityMapService',
+                    requestMethod: 'placeBuilding',
+                    requestId
+                    }];
+                } else if (requestMethod === 'removeBuilding') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "CityMapService",
+                        requestMethod: "removeBuilding",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'refreshConstructedEntities') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "CityMapService",
+                        requestMethod: "refreshConstructedEntities",
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'getEntities') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "CityMapService",
+                        requestMethod: "getEntities",
+                        requestId: requestId
+                    }];
+                }
+                break;
+            
+            case 'NegotiationGameService':
+                if (requestMethod === 'submitTurn') {
+                    return [{
+                    __class__: 'ServerRequest',
+                    requestData: [],
+                    requestClass: 'NegotiationGameService',
+                    requestMethod: 'submitTurn',
+                    requestId: requestId
+                    }];
+                } else if (requestMethod === 'giveUp') {
+                    return [{
+                        __class__: "ServerRequest",
+                        requestData: [],
+                        requestClass: "NegotiationGameService",
+                        requestMethod: "giveUp",
+                        requestId: requestId
+                    }];
+                }
+                break;
+
+            case "InventoryService":
+                if (requestMethod === 'getItemsByType') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'InventoryService',
+                        requestMethod: 'getItemsByType',
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'getItems') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'InventoryService',
+                        requestMethod: 'getItems',
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'getGreatBuildings') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'InventoryService',
+                        requestMethod: 'getGreatBuildings',
+                        requestId: requestId
+                    }];
+                }
+                break;
+
+            case "FriendsTavernShopService":
+                if (requestMethod === 'buyItem') {
+                    return [{
+                    __class__: 'ServerRequest',
+                    requestData: [],
+                    requestClass: 'FriendsTavernShopService',
+                    requestMethod: 'buyItem',
+                    requestId: requestId
+                    }];
+                } else if (requestMethod === 'getShop') {
+                    return [{
+                    __class__: 'ServerRequest',
+                    requestData: [],
+                    requestClass: 'FriendsTavernShopService',
+                    requestMethod: 'getShop',
+                    requestId: requestId
+                    }];
+                }
+                break; 
+
             case 'LogService':
-				if (requestMethod === 'logViewportMetrics') {
-					return [{
-						__class__     : 'ServerRequest',
-						requestData   : [{
-							__class__            : 'ViewportMetrics',
-							stageWidth           : 1440,
-							stageHeight          : 812,
-							bufferWidth          : 1440,
-							bufferHeight         : 812,
-							displayWidth         : 1440,
-							displayHeight        : 900,
-							contentsScaleFactor  : 1
-						}],
-						requestClass  : 'LogService',
-						requestMethod : 'logViewportMetrics',
-						requestId
-					}];
-				} else if (requestMethod === 'logPerformanceMetrics') {
+                if (requestMethod === 'logViewportMetrics') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [{
+                            __class__: 'ViewportMetrics',
+                            stageWidth: 1352,
+                            stageHeight: 947,
+                            bufferWidth: 1352,
+                            bufferHeight: 947,
+                            displayWidth: 1920,
+                            displayHeight: 1080,
+                            contentsScaleFactor: 1
+                        }],
+                        requestClass: 'LogService',
+                        requestMethod: 'logViewportMetrics',
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'logPerformanceMetrics') {
                     return [{
                         __class__: 'ServerRequest',
                         requestData: [{
@@ -529,22 +949,22 @@ export const payloadBuilder = {
                         }],
                         requestClass: 'LogService',
                         requestMethod: 'logPerformanceMetrics',
-                        requestId
+                        requestId: requestId
                     }];
                 }
                 break;
 
-			case 'StartupService':
-				if (requestMethod === 'getData') {
-					return [{
-						__class__     : 'ServerRequest',
-						requestData   : [],
-						requestClass  : 'StartupService',
-						requestMethod : 'getData',
-						requestId
-					}];
-				}
-				break;  
+            case 'StartupService':
+                if (requestMethod === 'getData') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'StartupService',
+                        requestMethod: 'getData',
+                        requestId: requestId
+                    }];
+                }
+                break;
 
             case 'SettingsService':
                 if (requestMethod === 'trackStartupTime') {
@@ -556,76 +976,44 @@ export const payloadBuilder = {
                         ],
                         requestClass: 'SettingsService',
                         requestMethod: 'trackStartupTime',
-                        requestId
+                        requestId: requestId
+                    }];
+                } else if (requestMethod === 'updateSettings') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'SettingsService',
+                        requestMethod: 'updateSettings',
+                        requestId: requestId
                     }];
                 }
                 break;
 
             case 'TrackingService':
                 if (requestMethod === 'trackLoginDone') {
-                return [{
-                    __class__: 'ServerRequest',
-                    requestData: [],
-                    requestClass: 'TrackingService',
-                    requestMethod: 'trackLoginDone',
-                    requestId
-                }];
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'TrackingService',
+                        requestMethod: 'trackLoginDone',
+                        requestId: requestId
+                    }];
                 }
                 break;
 
             case 'AnnouncementsService':
                 if (requestMethod === 'fetchAllAnnouncements') {
-                return [{
-                    __class__: 'ServerRequest',
-                    requestData: [],
-                    requestClass: 'AnnouncementsService',
-                    requestMethod: 'fetchAllAnnouncements',
-                    requestId
-                }];
-                }
-                break;
-
-            case 'InventoryService':
-                if (requestMethod === 'getItems') {
-                return [{
-                    __class__: 'ServerRequest',
-                    requestData: [],
-                    requestClass: 'InventoryService',
-                    requestMethod: 'getItems',
-                    requestId
-                }];
-                } else if (requestMethod === 'getGreatBuildings') {
-                return [{
-                    __class__: 'ServerRequest',
-                    requestData: [],
-                    requestClass: 'InventoryService',
-                    requestMethod: 'getGreatBuildings',
-                    requestId
-                }];
-                }
-                break;
-
-            case 'FriendsTavernService':
-                if (requestMethod === 'getOtherTavernStates') {
                     return [{
                         __class__: 'ServerRequest',
                         requestData: [],
-                        requestClass: 'FriendsTavernService',
-                        requestMethod: 'getOtherTavernStates',
-                        requestId
-                    }];
-                } else if (requestMethod === 'getSittingPlayersCount') {
-                return [{
-                        __class__: 'ServerRequest',
-                        requestData: [],
-                        requestClass: 'FriendsTavernService',
-                        requestMethod: 'getSittingPlayersCount',
-                        requestId
+                        requestClass: 'AnnouncementsService',
+                        requestMethod: 'fetchAllAnnouncements',
+                        requestId: requestId
                     }];
                 }
                 break;
 
-                
+            // Add more cases for other request classes and methods
             default:
                 console.error("Unsupported request class and method:", requestClass, requestMethod);
                 return null;
@@ -636,7 +1024,14 @@ export const payloadBuilder = {
 };
 
 export const responseHandler = {
-    handleResponse: function (response) {
+    handleResponse: async function (response) {
+
+        // Catch internal‑server “Error” replies and log them
+        if (response?.__class__ === 'Error') {
+            console.error(`[FoE-Tool] Server Error: ${response.title || 'Unknown'} - ${response.message || ''}`);
+            return;
+        }
+
         if (!response || typeof response !== "object") return;
 
         switch (response.requestClass) {
@@ -646,6 +1041,28 @@ export const responseHandler = {
                     if (timeValue !== undefined) {
                         state.currentTime = timeValue;
                     }
+                }
+                break;
+            
+            case "InventoryService":
+                if (response.requestMethod === "getItems") {
+                    const fpValue = {
+                        small_forgepoints: 2,
+                        medium_forgepoints: 5,
+                        large_forgepoints: 10,
+                        huge_forgepoints: 100,
+                        giant_forgepoints: 500,
+                        colossal_forgepoints: 1000
+                    };
+                    state.package_forge_points = (Array.isArray(response.responseData) ? response.responseData : []).reduce(
+                        (sum, entry) => {
+                            const gain = entry?.item?.__class__ === "ForgePointPackagePayload"
+                                ? Number(entry.item?.resource_package?.gain ?? 0)
+                                : (fpValue[entry?.itemAssetName] ?? 0);
+                            return sum + gain * (entry?.inStock ?? 0);
+                        },
+                        0
+                    );
                 }
                 break;
 
@@ -678,7 +1095,10 @@ export const responseHandler = {
                             });
                         }
                     } else if (response.requestMethod === "getSittingPlayersCount") {
-                        state.sittingTavernCount = response.responseData?.[2];
+                        if (response.responseData?.[0] === state.playerId) {
+                            state.sittingTavernCount = response.responseData?.[2];
+                            state.unlockedTavernChairs = response.responseData?.[1];
+                        }
                     }
                     break;
 
@@ -698,6 +1118,11 @@ export const responseHandler = {
                         const guilds = response.responseData?.guildMembers;
                         const neighbors = response.responseData?.neighbours;
 
+                        state.neighborsList = neighbors
+                        state.guildList = guilds
+                        state.friendsList = friends
+                        
+
                         // Clear list
                         state.polivateList = []; 
                         state.userWithGbList = [];
@@ -709,13 +1134,15 @@ export const responseHandler = {
 
                         if (Array.isArray(friends)) {
                             friends.forEach((friend) => {
-                                if (friend.is_friend && friend.is_active && !friend.next_interaction_in && !state.polivateList.includes(friend.player_id)) {
+                                if (friend.player_id !== state.playerId && friend.is_friend && friend.is_active && !friend.next_interaction_in && !state.polivateList.includes(friend.player_id)) {
                                     state.polivateList.push(friend.player_id);
                                 }
-                                if (friend.is_friend && friend.has_great_building && friend.is_active && !friend.isInvitedFriend) {
-                                    state.userWithGbList.push(friend.player_id);
+                                if (friend.player_id !== state.playerId && friend.is_friend && friend.has_great_building && friend.is_active && !friend.isInvitedFriend) {
+                                    if (!state.userWithGbList.includes(friend.player_id)) {
+                                        state.userWithGbList.push(friend.player_id);
+                                    }
                                 }
-                                if (!friend.is_active && !friend.isInvitedFriend) {
+                                if (!friend.is_active && !friend.isInvitedFriend && friend.player_id !== state.playerId) {
                                     state.inactivePlayersList.push(friend.player_id);
                                 }
                                 if (friend.isInvitedFriend) {
@@ -734,7 +1161,7 @@ export const responseHandler = {
                         }
                         if (Array.isArray(guilds)) {
                             guilds.forEach((guild) => {
-                                if (guild.is_guild_member && !guild.next_interaction_in && !state.polivateList.includes(guild.player_id)) {
+                                if (guild.player_id !== state.playerId && guild.is_guild_member && !guild.next_interaction_in && !state.polivateList.includes(guild.player_id)) {
                                     state.polivateList.push(guild.player_id);
                                 }
                             });
@@ -742,21 +1169,45 @@ export const responseHandler = {
                     
                         if (Array.isArray(neighbors)) {
                             neighbors.forEach((neighbor) => {
-                                if (neighbor.is_neighbor && !neighbor.next_interaction_in && !state.polivateList.includes(neighbor.player_id)) {
+                                if (neighbor.player_id !== state.playerId && neighbor.is_neighbor && !neighbor.next_interaction_in && !state.polivateList.includes(neighbor.player_id)) {
                                     state.polivateList.push(neighbor.player_id);
                                 }
-                                if  (neighbor.is_neighbor && neighbor.has_great_building) {
-                                    state.userWithGbList.push(neighbor.player_id);
+                                if (neighbor.player_id !== state.playerId && neighbor.is_neighbor && neighbor.has_great_building) {
+                                    if (!state.userWithGbList.includes(neighbor.player_id)) {
+                                        state.userWithGbList.push(neighbor.player_id);
+                                    }
                                 }
                             });
+                        }
+
+                    } else if (response.requestMethod === 'getOtherPlayerCityMapEntity') {
+                        const ent = response.responseData;
+                        if (ent && !ent.connected) {
+                            const idx = state.greatBuildingShortlist.findIndex(
+                            g => g.gb_id === ent.id && g.gb_owner_id === ent.player_id
+                            );
+                            if (idx !== -1) {
+                                state.greatBuildingShortlist.splice(idx, 1);
+                                console.log("Building not connected, deleting from list", idx)
+                            }
+                        }
+                    } else if (response.requestMethod === 'getCityProtections') {
+                        const list = response.responseData;
+                        if (list) {
+                            state.protectedPlayers = list
                         }
                     }
                     break;
 
                 case "StartupService":
                     if (response.requestMethod === "getData") {
-                        state.player.id = response.responseData?.user_data?.player_id;
+                        state.playerId = response.responseData?.user_data?.player_id;
                         state.playerGuildName = response.responseData?.user_data?.clan_name;
+                        state.playerEra = response.responseData?.user_data?.era;
+                        state.polivateList = state.polivateList.filter(id => id !== state.playerId);
+                        state.userWithGbList = state.userWithGbList.filter(id => id !== state.playerId);
+                        state.inactivePlayersList = state.inactivePlayersList.filter(id => id !== state.playerId);
+                        state.unlockedArea = response.responseData?.city_map?.unlocked_areas;
 
                         if (
                             response.responseData?.running_battle?.battleType?.attackerPlayerId ||
@@ -764,32 +1215,53 @@ export const responseHandler = {
                             response.responseData?.running_battle?.battleType?.type
                         ) {
                             state.isRunningBattle = true;
-                            warn("battle running")
+                            console.log("battle running")
                         } else {
                             state.isRunningBattle = false;
                         }
 
                         if (Array.isArray(response.responseData?.city_map?.entities)) {
+                            state.cityEntities = response.responseData.city_map.entities
                             response.responseData.city_map.entities.forEach((entity) => {
                                 if (entity.state?.__class__ === "ProductionFinishedState") {
                                     state.productionFinishedList.push(entity.id);
                                 }
+                                if (entity.cityentity_id === "X_FutureEra_Landmark1") {     // Check for Arc GB match
+                                    const contribBonus = Array.isArray(entity.bonuses)
+                                        ? entity.bonuses.find(b => b?.type === "contribution_boost")?.value
+                                        : undefined;
+                                    state.arcBonusPercent = contribBonus ?? entity.bonus?.value ?? 0;
+                                }
                             });
+                        }
+
+                        if (!state.isStartupComplete) {
+                            console.log("activating startup")
+                            state.isStartupComplete = true;
+                            if (typeof document !== "undefined" && typeof Event !== "undefined") { document.dispatchEvent(new Event("foeStartupComplete")); }
                         }
                     }
                     break;
                 
                 case "GuildExpeditionService":
-                    if (response.requestMethod === "getOverview" || response.requestMethod === "changeDifficulty") {
-                        state.GEState = response.responseData?.state;
-                        state.GEParticipating = response.responseData?.isPlayerParticipating;
-                
-                        if (!response.responseData.progress.currentEntityId) {
-                            state.GEProgress = 0;
+                    if (response.requestMethod === "getOverview" || response.requestMethod === "changeDifficulty" || response.requestMethod === "selectTrial") {
+                        const data = response.responseData;
+                        state.GEState = data?.state;
+
+                        if (data?.__class__ === "GuildExpeditionTrialsOverview") {
+                            state.GETrialsOverview = data;
+                            state.GEParticipating = null;
+                            state.GEProgress = null;
+                            console.log("GE trials overview received (no trial selected yet):", data.trials?.length ?? 0, "trials");
                         } else {
-                            state.GEProgress = response.responseData.progress.currentEntityId;
+                            state.GEParticipating = data?.isPlayerParticipating;
+                            if (!data?.progress?.currentEntityId) {
+                                state.GEProgress = 0;
+                            } else {
+                                state.GEProgress = data.progress.currentEntityId;
+                            }
+                            console.log("current GE step:", state.GEProgress);
                         }
-                        console.log("current GE step:", state.GEProgress)
 
                     } else if (response.requestMethod === "getState") {
                         state.GEProgress = response.responseData?.[0]?.currentEntityId;
@@ -867,17 +1339,20 @@ export const responseHandler = {
                 
                 case "BattlefieldService":
                     if (response.requestMethod === "startByBattleType") {
-                        const outcome = response.responseData?.[0]?.state?.ranking_data?.winner;
+                        state.secondWaveEra = response.responseData?.battleType?.era
+                        state.secondWaveTotalWaves = response.responseData?.battleType?.totalWaves
+                        const outcome = response.responseData?.state?.ranking_data?.winner;
                         if (outcome === 1) {
                             state.lastBattleOutcome = true;
                         } else {
                             state.lastBattleOutcome = false;
                         }
 
-                        // Check if there is an additional wave to fight
-                        const nextWave = response.responseData?.[0]?.state?.ranking_data?.nextArmy;
-                        if (nextWave) {
+                        // Check if there is an additional wave to fight (matches BattleRealmState.hasNextWave)
+                        const nextWave = response.responseData?.state?.ranking_data?.nextArmy;
+                        if (Array.isArray(nextWave?.units) && nextWave.units.length > 0) {
                             state.nextWave = true;
+                            console.log("Preparing for second wave")
                         } else {
                             state.nextWave = false;
                         }
@@ -886,7 +1361,28 @@ export const responseHandler = {
 
                 case "ResourceShopService":
                     if (response.requestMethod === "getContexts") {
-                        state.nextGEAttemptCost = response.responseData?.[0].offers?.[0].costsOptions?.[0].resources?.medals
+                        const ctxs = Array.isArray(response.responseData) ? response.responseData : [response.responseData];
+
+                        // For GE
+                        const geCtx = ctxs.find(c => c?.context === 'guildExpedition' && Array.isArray(c.offers));
+                        if (geCtx) {
+                            const medalCost = geCtx.offers?.[0]?.costsOptions?.[0]?.resources?.medals;
+                            if (medalCost != null) state.nextGEAttemptCost = medalCost;
+                        }
+
+                        // To buy FPs
+                        const fpCtx = ctxs.find(c => c?.context === 'forgePoints' && Array.isArray(c.offers));
+                        if (fpCtx) state.forgePointsOffers = fpCtx.offers.map(o => ({
+                            id: o.id,
+                            gain: Number(o?.gains?.resources?.strategy_points ?? 0),
+                            costs: o.costsOptions || [],
+                        }));
+                    } else if (response.requestMethod === "buyOffer") {
+                        // Update next GE attempt medal cost from the refreshed offer list
+                        const offers = Array.isArray(response.responseData) ? response.responseData : [];
+                        const geAttemptOffer = offers.find(o => o?.gains?.resources?.guild_expedition_attempt != null);
+                        const nextMedalCost = geAttemptOffer?.costsOptions?.[0]?.resources?.medals;
+                        if (nextMedalCost != null) state.nextGEAttemptCost = nextMedalCost;
                     }
                     break;
                 
@@ -904,7 +1400,7 @@ export const responseHandler = {
                                     console.log("Switching to server using login URL:", responseData);
                                     
                                     // Redirect to the new server
-                                    state.location.href = responseData;
+                                    state.switchWorldUrl = responseData;
                                 } else {
                                     console.error("Token not found in switchWorld response.");
                                 }
@@ -923,21 +1419,27 @@ export const responseHandler = {
                         state.castleRewardCollectionTime = response.responseData?.dailyRewardCollectionAvailableAt
                         state.castleBonusPointsCollectionTime = response.responseData?.dailyBonusPointsCollectionAvailableAt
                     }
+                    break;
                 
                 case "BoostService":
                     if (response.requestMethod === "extendTimerBoosts") {
-                        if (response.responseData?.boosts?.expireTime > 1) {
+                        if (response.responseData?.expireTime > 1) {
+                            console.log("Tavern Boost active"); 
                             state.boostActive = true;
                         } else {
+                            console.log("Tavern Boost not active"); 
                             state.boostActive = false;
                         }
                     } else if (response.requestMethod === "getTimerBoost") {
-                        if (response.responseData?.boosts?.expireTime > 1) {
+                        if (response.responseData?.expireTime > 1) {
+                            console.log("Tavern Boost active"); 
                             state.boostActive = true;
                         } else {
+                            console.log("Tavern Boost not active"); 
                             state.boostActive = false;
                         }
                     }
+                    break;
 
                 case "BlueprintService":
                     if (response.requestMethod === "getGreatBuildingInventoryForGreatBuilding") {
@@ -959,8 +1461,8 @@ export const responseHandler = {
                 case "GreatBuildingsService":
                     if (response.requestMethod === "getOtherPlayerOverview") {
 
-                        response.responseData.forEach((gb) => {
-                            if (gb.current_progress > 1) {
+                        (Array.isArray(response.responseData) ? response.responseData : []).forEach((gb) => {
+                            if (gb.current_progress > 0 && gb.level) {
                                 const gbDetails = {
                                     gb_id: gb.entity_id,
                                     gb_level: gb.level,
@@ -969,31 +1471,71 @@ export const responseHandler = {
                                     gb_max_progress: gb.max_progress,
                                     gb_owner_id: gb.player.player_id,
                                 };
-                
-                                state.greatBuildingInvestList.push(gbDetails);
+                                // Update existing entry in-place so re-opened GBs stay fresh
+                                const existing = state.greatBuildingInvestList.find(g => g.gb_id === gbDetails.gb_id && g.gb_owner_id === gbDetails.gb_owner_id);
+                                if (existing) {
+                                    existing.gb_level = gbDetails.gb_level;
+                                    existing.gb_type = gbDetails.gb_type;
+                                    existing.gb_progress = gbDetails.gb_progress;
+                                    existing.gb_max_progress = gbDetails.gb_max_progress;
+                                } else {
+                                    state.greatBuildingInvestList.push(gbDetails);
+                                }
                             }
                         });
                     } else if (response.requestMethod === "getConstruction") {
-                    const rankings = Array.isArray(response.responseData?.rankings)
-                        ? response.responseData.rankings
-                        : [];
+                        const rankings = Array.isArray(response.responseData?.rankings)
+                            ? response.responseData.rankings
+                            : [];
 
-                    // keep every row that has a concrete player_id
-                    const validRankings = rankings
-                        .filter(r => r.player?.player_id != null)          // drop “no participant yet”
-                        .map(r => ({
-                        player_id   : r.player.player_id,
-                        forge_points: r.forge_points ?? 0,
-                        rank        : r.rank ?? null                     // owner row has null
-                        }));
+                        // keep every row that has a concrete player_id
+                        const validRankings = rankings
+                            .filter(r => r.player?.player_id != null)
+                            .map(r => ({
+                            player_id   : r.player.player_id,
+                            forge_points: r.forge_points ?? 0,
+                            rank        : r.rank ?? null
+                            }));
+                        
+                        // List FP, BP and medal rewards for each place
+                        const rewardsFP = [0, 0, 0, 0, 0];
+                        const rewardsBP = [0, 0, 0, 0, 0];
+                        const rewardsMedals = [0, 0, 0, 0, 0];
 
-                    // locate the GB we *just* queried (investFP sets this helper id)
-                    const gb = state.greatBuildingInvestList
-                        .find(g => 
-                            g.gb_id === state.currentGbCheckId &&
-                            g.gb_owner_id === state.currentGbCheckOwnerId);
-                    if (gb) gb.rankings = validRankings;
-                    }               
+                        rankings.forEach(r => {
+                            const idx = (r.rank ?? 0) -1;
+                            if (idx >= 0 && idx < 5 && r.reward?.strategy_point_amount != null) {
+                                rewardsFP[idx] = r.reward.strategy_point_amount
+                            }
+                            if (idx >= 0 && idx < 5) {
+                                if (Array.isArray(r.reward?.blueprintRewards)) {
+                                    rewardsBP[idx] = r.reward.blueprintRewards.reduce((sum, bp) => sum + Number(bp?.amount ?? 0), 0);
+                                } else if (r.reward?.blueprints != null) {
+                                    rewardsBP[idx] = r.reward.blueprints;
+                                }
+                            }
+                            if (idx >= 0 && idx < 5 && r.reward?.resources?.medals != null) {
+                                rewardsMedals[idx] = r.reward.resources.medals
+                            }
+                        })
+
+                        // locate the GB we *just* queried (investFP sets this helper id)
+                        const gb = state.greatBuildingInvestList
+                            .find(g => 
+                                g.gb_id === state.currentGbCheckId &&
+                                g.gb_owner_id === state.currentGbCheckOwnerId);
+                        if (gb) {
+                            gb.rankings = validRankings;
+                            gb.rewardsFP = rewardsFP;
+                            gb.rewardsBP = rewardsBP;
+                            gb.rewardsMedals = rewardsMedals;
+                            console.log('Ranking added for', gb);
+                        }
+                    } else if (response.requestMethod === "getAvailablePackageForgePoints") {
+                        // Still pushed by the server after contributeForgePoints even though ForgeHX 1.350 has no outbound call for it
+                        const availableFP = Array.isArray(response.responseData) ? response.responseData[0] : 0;
+                        state.package_forge_points = availableFP;
+                    }
                     break;
 
                 case "CityMapService":
@@ -1009,6 +1551,12 @@ export const responseHandler = {
                             if (matchingGb) {
                                 matchingGb.is_available = isConnected ? true : false;
                             } 
+                        }
+                    } else if (response.requestMethod === "getNextId") {
+                        const nextBuildingId = response.responseData;
+
+                        if (nextBuildingId) {
+                            state.nextConstructionID = nextBuildingId
                         }
                     }
                     break;
@@ -1026,15 +1574,15 @@ export const responseHandler = {
                                 // Assign the clan ID to state.randomClanId
                                 if (randomRanking?.clan?.id !== undefined) {
                                     state.randomClanId = randomRanking.clan.id;
-                                    // console.log(`Random Clan ID selected: ${state.randomClanId}`);
+                                    console.log(`Random Clan ID selected: ${state.randomClanId}`);
                                 } else {
-                                    warn("No valid clan ID found in the random rankin.");
+                                    console.warn("No valid clan ID found in the random ranking.");
                                 }
                             } else {
-                                warn("Rankings array is empty or invalid");
+                                console.warn("Rankings array is empty or invalid.");
                             }
                         } else {
-                            warn("Clan search was not successful");
+                            console.log("Clan search not successful.");
                         }
                     }
                     break;
@@ -1055,13 +1603,132 @@ export const responseHandler = {
                                 }
                             });
                 
-                            // console.log(`Player to invite: ${state.playersToInvite}`);
+                            console.log(`Player to invite: ${state.playersToInvite}`);
                         } else {
-                            warn("Invalid or missing members data in the response");
+                            console.log("Invalid or missing members data in the response.");
                         }
                     }
                     break;
 
+                case 'QuestService':
+                    if (response.requestMethod === 'getUpdates') {
+                        const quests = Array.isArray(response.responseData)
+                        ? response.responseData
+                        : [];
+
+                        state.questList = quests;
+                    } else if (response.requestMethod === 'startNegotiation') {
+                        if (response?.responseData?.possibleCosts?.resources) {
+                            state.negotiationResources = response?.responseData?.possibleCosts?.resources
+                        }
+                    }
+                    break;
+                
+                case 'TradeService':
+                    if (response.requestMethod === 'getTradeOffers') {
+                        const trades = Array.isArray(response.responseData)
+                        ? response.responseData
+                        : [];
+
+                        state.tradeOffers = trades;
+                    }
+                    break;
+
+                case 'CityProductionService':
+                    const m = response.requestMethod;
+                    if (m === 'pickupProduction' || m === 'startProduction' || m === 'cancelProduction') {
+                        const updated = Array.isArray(response.responseData?.updatedEntities) ? response.responseData.updatedEntities: [];
+
+                        if (!Array.isArray(state.cityEntities)) state.cityEntities = [];
+                        for (const ent of updated) {
+                            const idx = state.cityEntities.findIndex(e => e?.id === ent?.id);
+                            if (idx >= 0) {
+                                state.cityEntities[idx] = ent;
+                            } else {
+                                state.cityEntities.push(ent);
+                            }
+                        }
+                    }
+                    break;
+                    
+                case 'NegotiationGameService':
+                    if (response.requestMethod === 'submitTurn') {
+                        const results = Array.isArray(response.responseData?.turnResult?.slots) ? response.responseData.turnResult.slots: [];
+                        state.negotiationResult = results
+                        state.negotitionState = response.responseData?.state
+
+                    } else if (response.requestMethod === 'getUnfinished') {
+                        state.negotiationUnfinished = true;
+                        console.log("NEGO ONGOING")
+                    }
+                    break;
+
+                case 'FriendsTavernShopService':
+                    if (response.requestMethod === 'getShop') {
+                        const items = Array.isArray(response.responseData?.items) ? response.responseData.items : [];
+                        state.tavernShopItems = items;
+                        state.tavernShopActiveBoostId = response.responseData?.boostState?.activeBoostItemId ?? '';
+                    }
+                    break;
+
+                case 'PopGameService': {
+                    if (response.requestMethod === 'getOverview') {
+                        const ov = response.responseData || {};
+                        ensurePopGameState();
+                        state.popGame.context = ov.context ?? state.popGame.context ?? 'fall_event';
+                        state.popGame.startGameCost = ov.startGameCost?.resources || {};
+                        state.popGame.boosters = Array.isArray(ov.boosters) ? ov.boosters : [];
+                        state.popGame.multiplierConfigs = Array.isArray(ov.multiplierConfigs) ? ov.multiplierConfigs : [];
+                        state.popGame.activeMultiplierOptionId = ov.activeMultiplierOptionId ?? null;
+
+                        const game = ov.currentGame || {};
+                        const cfg  = game.config || {};
+                        // Store dims both in config and at top-level
+                        state.popGame.config = {
+                        movesResourceId: cfg.movesResourceId ?? null,
+                        width:  Number(cfg.width  ?? 0),
+                        height: Number(cfg.height ?? 0),
+                        emptyTiles: Array.isArray(cfg.emptyTiles) ? cfg.emptyTiles : [],
+                        rewardLevels: Array.isArray(cfg.rewardLevels) ? cfg.rewardLevels : []
+                        };
+                        state.popGame.width  = state.popGame.config.width;
+                        state.popGame.height = state.popGame.config.height;
+
+                        // Normalize and store tiles canonically
+                        const rawTiles = Array.isArray(game.tiles) ? game.tiles : [];
+                        state.popGame.tiles = rawTiles.map(t => {
+                        const { x, y } = normalizePos(t.position);
+                        return {
+                            id: t.id,
+                            type: t.type,
+                            popType: t.popType,
+                            position: { x, y },
+                            components: Array.isArray(t.components) ? t.components : []
+                        };
+                        });
+
+                        // Keep fast index/grid in sync
+                        rebuildGridFromTiles(state.popGame.width, state.popGame.height, state.popGame.tiles);
+
+                        console.log(`[PopGame] Overview loaded: ${state.popGame.width}×${state.popGame.height}, tiles=${state.popGame.tiles.length}, activeMult=${state.popGame.activeMultiplierOptionId}`);
+
+                    } else if (response.requestMethod === 'popTile') {
+                        const width  = Number(state.popGame?.width  ?? 0);
+                        const height = Number(state.popGame?.height ?? 0);
+                        ensurePopGameState();
+
+                        const changes = Array.isArray(response.responseData?.changes) ? response.responseData.changes : [];
+                        for (const ch of changes) {
+                        state.popGame.lastLeaguePointsGained = ch.leaguePointsGained || null;
+                        if (ch.leaguePointsGained?.regularPopPoints) {
+                            state.popGame.totalLeaguePoints = (state.popGame.totalLeaguePoints || 0) + Number(ch.leaguePointsGained.regularPopPoints || 0);
+                        }
+                        applyTileChanges(width, height, ch);   // <-- also refreshes state.popGame.tiles
+                        }
+
+                    }
+                    break;
+                    }
             // Add more cases as needed
             default:
                 break;

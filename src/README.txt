@@ -1,26 +1,32 @@
-This is a head-less version of the FoE bot. 
+Foe-headless — Headless Node.js version of FoE-Tool (ForgeHX 1.350+)
 
-The bot executes the session.js script to log into the game remotely and connect to a server from the list. 
+Overview:
+- Authenticates via `src/session.js`, seeds mandatory portal/metrics cookies, joins one or multiple game worlds (`world`, `worlds`, or `all`), and automatically extracts the gateway `h` hash, signature salt, and `Client-Identification` metadata from the live `ForgeHX-*.js` client bundle (including Haxe 5 / OpenFL 7 bundles).
+- Executes `startup` followed by the FoE-Tool task pipeline in a serialized FIFO packet queue with Box–Muller log-normal (`sleepHuman`) pacing and vanilla auto-chained packet sequences.
 
-Then, /tasks are processed sequentially in the order indicated by tasks/index.js
-All tasks are currently working, except guildExpedition that has not been ported to this bot.
+Usage:
+  node bin/foe-tool.js -c config.yml
+  node bin/foe-tool.js -c config.yml -t investMaxROI
+  node bin/foe-tool.js -c config.yml -t collectProductionAll,collectPolivate,guildExpedition -w all
+  node bin/foe-tool.js --list-tasks
 
-Note that version, salt key etc are collected automatically, so bot should theoretically be robust to updates.
+Default pipeline (matching FoE-Tool `main.js`):
+  1. startup
+  2. collectProductionAll
+  3. questMainLoop
+  4. playPopGame
+  5. collectPolivate (alias: polivate)
+  6. collectTavern (alias: collectOwnTavern)
+  7. visitTavern (alias: tavernCollection)
+  8. collectCastle (alias: collectCastleSystem)
+  9. collectIncident (alias: collectIncidents)
 
-
-To do:
-
-1 - COOKIES UPGRQDE
-To match game packets perfectly, additional cookies must be generated. The utils/forgeCookies.js already recreates almost all the required cookies
-To complete this upgrade, careful analysis of all cookies sent must be performed in browser and allocate the individual cookies to the relevant requests.
-Some additional calls are likely required to fetch son set-header cookies
-
-2 - Change world
-Add feature to loop through all worlds automatically
-
-3 - Guild guildExpedition
-Port and update guild expedition logic
-
-4 - Forge point spend / snipe
-Build new logic such that forge point collection and spend is performed in a smarter way, e.g. optimizing ROI when investing FP
-Finding snipable buildings etc
+Additional tasks available via `-t <name>` or `tasks:` in `config.yml`:
+  - investMaxROI (3-phase Arc-adjusted sniper/lock optimizer with vanilla GB open/contribute chains)
+  - investFP (3-phase target Great Building investor)
+  - guildExpedition (difficulties 1–4, trial selection, wave 1 & 2 auto-battles, medal attempt shop)
+  - manageFriends (alias: manageActiveFriends)
+  - manageInvitations (alias: manageFriendsInvitations)
+  - upgradeToR (Tower of Relics blueprint unlock via GreatBuildingsService)
+  - collectProduction (alias: collectProductions — per-building pickup)
+  - changeWorld (in-session WorldService world switch + startup)

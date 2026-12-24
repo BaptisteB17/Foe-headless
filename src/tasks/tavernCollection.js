@@ -1,23 +1,21 @@
 // src/tasks/tavernCollection.js
-import chalk                    from 'chalk';
-import readline                 from 'readline';
-import { payloadBuilder }       from '../packetHandler.js';
-import { sendPacket }           from '../transport/sendPacket.js';
-import { state }                from '../stateStore.js';
-import { sleep, randomBetween } from '../utils/sleep.js';
-import { log }                  from '../logger.js';
-import { ProgressBar }          from '../utils/progressBar.js';
+import chalk              from 'chalk';
+import { payloadBuilder } from '../packetHandler.js';
+import { sendPacket }     from '../transport/sendPacket.js';
+import { state }          from '../stateStore.js';
+import { sleepHuman }     from '../utils/sleep.js';
+import { log }            from '../logger.js';
+import { ProgressBar }    from '../utils/progressBar.js';
 
-/*
- * Task: repeatedly collect from other taverns until the queue is empty
+/**
+ * Task: visit and sit in friends' open taverns (`visitTavern`).
  */
-
-export default async function tavernCollection({ cfg, client, jar }) {
+export async function tavernCollection({ client, jar } = {}) {
   const total = state.openTaverns.length;
-    if (total === 0) {
-      log('[Tavern] No taverns to collect');
-      return;
-    }
+  if (total === 0) {
+    log('[Tavern] No taverns to collect');
+    return;
+  }
 
   log(`[Tavern] Starting ${chalk.yellow(total)} collections…`);
 
@@ -25,6 +23,7 @@ export default async function tavernCollection({ cfg, client, jar }) {
   bar.start(total);
 
   while (state.openTaverns.length > 0) {
+    await sleepHuman(700, 0.4);
     const payload = payloadBuilder.generatePayload(
       'FriendsTavernService',
       'getOtherTavern'
@@ -32,10 +31,12 @@ export default async function tavernCollection({ cfg, client, jar }) {
 
     await sendPacket({ client, jar }, payload);
     bar.tick();
-    await sleep(randomBetween(0.4, 0.8));
+    await sleepHuman(800, 0.4);
   }
 
   bar.stop();
   log('[Tavern] All taverns collected');
   process.stdout.write('\n');
 }
+
+export default tavernCollection;

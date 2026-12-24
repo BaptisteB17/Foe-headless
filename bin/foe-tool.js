@@ -1,40 +1,100 @@
 #!/usr/bin/env node
-import { Command }              from 'commander';
-import { loadConfig }           from '../src/config.js';
-import { initSession }          from '../src/session.js';
-import { createScheduler }      from '../src/scheduler.js';
-import { log }                  from '../src/logger.js';
-import taskList                 from '../src/tasks/index.js';
+import chalk                                  from 'chalk';
+import { Command }                            from 'commander';
+import { loadConfig }                         from '../src/config.js';
+import { initSession, joinWorld }             from '../src/session.js';
+import { createScheduler }                    from '../src/scheduler.js';
+import { log, err }                           from '../src/logger.js';
+import { sleepBetween }                       from '../src/utils/sleep.js';
+import {
+  defaultTaskList,
+  taskRegistry,
+  resolveWorldTasks
+} from '../src/tasks/index.js';
+
 const program = new Command();
 program
   .option('-c, --config <file>', 'config file', 'config.yml')
-  .option('-t, --task <name>',   'run a single task (or "all")', 'all')
+  .option('-t, --task <name>',   'run a single task, comma-separated tasks, or "all"', 'all')
+  .option('-w, --world <world>', 'override target world (e.g. "fr5", "fr4,fr5", or "all")')
+  .option('--list-tasks',        'list available tasks and exit')
   .parse(process.argv);
 
 (async () => {
-    const opts = program.opts();
-    const cfg  = loadConfig(opts.config);
-    const { play, game, jar } = await initSession(cfg);
+  const opts = program.opts();
 
-    // Single-task mode: bypass scheduler entirely
-    if (opts.task !== 'all') {
-        const fn = tasks[opts.task];
-        if (!fn) {
-        console.error(`Unknown task "${opts.task}". Available tasks: ${Object.keys(tasks).join(', ')}`);
-        process.exit(1);
+  if (opts.listTasks) {
+    log('Default pipeline (matching FoE-Tool):');
+    for (const t of defaultTaskList) {
+      console.log(`  - ${chalk.cyan(t.name)}`);
+    }
+    console.log('');
+    log('All available task names & aliases:');
+    for (const name of Object.keys(taskRegistry)) {
+      console.log(`  - ${name}`);
+    }
+    process.exit(0);
+  }
+
+  let cfg;
+  try {
+    cfg = loadConfig(opts.config);
+  } catch (configErr) {
+    err(`Failed to load config file "${opts.config}": ${configErr.message}`);
+    process.exit(1);
+  }
+
+  if (opts.world) {
+    cfg.world = opts.world;
+  }
+
+  // Validate requested task names before logging in
+  let plannedTasks;
+  try {
+    plannedTasks = resolveWorldTasks(opts.task, cfg.tasks);
+  } catch (taskErr) {
+    err(taskErr.message);
+    process.exit(1);
+  }
+
+  const { game, jar, targetWorlds, region } = await initSession(cfg);
+
+  for (let wIdx = 0; wIdx < targetWorlds.length; wIdx++) {
+    const worldId = targetWorlds[wIdx];
+
+    if (wIdx > 0) {
+      await sleepBetween(2000, 4000);
+      await joinWorld({ worldId, jar, region });
+    }
+
+    log(
+      `[RUNNER] Running ${chalk.yellow(plannedTasks.length)} task(s) on world ${chalk.cyan(worldId)} ` +
+      `(${wIdx + 1}/${targetWorlds.length})`
+    );
+
+    const sch = createScheduler(cfg.rateLimit);
+
+    for (const { name, fn } of plannedTasks) {
+      sch.add(async () => {
+        if (name !== 'startup') {
+          log(`[TASK] Starting ${chalk.cyan(name)}…`);
         }
         await fn({ cfg, client: game, jar });
-        process.exit(0);
+        if (name === 'startup' && plannedTasks.length > 1) {
+          // Match FoE-Tool's 8-18s post-startup delay before automation tasks begin
+          const postLoadDelay = 8_000 + Math.random() * 10_000;
+          log(`[RUNNER] Game ready – starting automation in ${(postLoadDelay / 1000) | 0}s`);
+          await sleepBetween(postLoadDelay, postLoadDelay + 250);
+        }
+      });
     }
 
-  // “All” mode: queue everything with random delays
-    const sch = createScheduler(cfg.rateLimit);
-        for (const { name, fn } of taskList) {
-        sch.add(() => fn({ cfg, client: game, jar }));
-    }
-
-    // Wait until every queued task (and its post-delay) completes
     await sch.onIdle();
-    log('✅ All tasks finished');
-    process.exit(0);
-})();
+  }
+
+  log('✅ All tasks finished');
+  process.exit(0);
+})().catch(fatal => {
+  err('[FATAL]', fatal);
+  process.exit(1);
+});

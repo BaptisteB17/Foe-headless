@@ -1,0 +1,38 @@
+# Example configuration for Foe-headless (copy to config.yml)
+username: "your_username"
+password: "your_password"
+region: "fr"
+
+# World selection:
+# - Single world:   world: "fr5"
+# - Multiple worlds: worlds: ["fr4", "fr5"]
+# - All active worlds on account: worlds: "all"
+world: "fr5"
+
+# Scheduler inter-task delay (milliseconds)
+rateLimit:
+  minDelayMs: 400
+  maxDelayMs: 1100
+
+# Optional task settings
+preferredUnit: "balista"
+maxAttemptCost: 60
+targetGreatBuilding: "X_AllAge_Expedition"
+minROI: 0.10
+
+# Optional custom task list (omit to run the default FoE-Tool pipeline):
+# tasks:
+#   - collectProductionAll
+#   - questMainLoop
+#   - playPopGame
+#   - collectPolivate
+#   - collectTavern
+#   - visitTavern
+#   - collectCastle
+#   - collectIncident
+#   - manageFriends
+#   - manageInvitations
+#   - investMaxROI
+#   - investFP
+#   - upgradeToR
+#   - guildExpedition

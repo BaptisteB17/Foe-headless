@@ -1,149 +1,283 @@
 // src/session.js
-import got 						from 'got';
-import chalk 					from 'chalk';
-import { CookieJar } 			from 'tough-cookie';
-import { log } 					from './logger.js';
-import { state } 				from './stateStore.js';
+import got                      from 'got';
+import chalk                    from 'chalk';
+import { CookieJar }            from 'tough-cookie';
+import { log }                  from './logger.js';
+import { state }                from './stateStore.js';
 import { sleep, randomBetween } from './utils/sleep.js';
-import { seedMandatoryCookies, seedMetricsUvId, seedUetCookies, seedUrlParameters } from './utils/forgeCookies.js';
-import util from 'util';
+import {
+  seedMandatoryCookies,
+  seedMetricsUvId,
+  seedUrlParameters,
+  seedIgConvLastSite
+} from './utils/forgeCookies.js';
+import { setActiveTransport }   from './transport/sendPacket.js';
+
+const USER_AGENT =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
+
+// Cache parsed ForgeHX bundle values across world switches in the same session
+const forgeBundleCache = new Map();
+
+/**
+ * Extract `{ server, hash }` from `/game/index` HTML.
+ */
+export function extractGatewayFromHtml(html, fallbackWorld = null) {
+  const fullMatch = /gatewayUrl:\s*['"]https:\/\/([^.'"]+)\.forgeofempires\.com\/game\/json\?h=([^'"]+)['"]/.exec(html);
+  if (fullMatch) {
+    return { server: fullMatch[1], hash: fullMatch[2] };
+  }
+  const hOnly = /gatewayUrl:\s*['"][^'"]*?\?h=([^'"]+)['"]/.exec(html);
+  if (hOnly) {
+    return { server: fallbackWorld, hash: hOnly[1] };
+  }
+  return null;
+}
+
+/**
+ * Extract the live ForgeHX client bundle URL from `/game/index` HTML,
+ * supporting Haxe 5 / OpenFL 7 filenames (`ForgeHX-openfl7.1.1-haxe5.0.0-preview.1-29332565.js`)
+ * while ignoring example comments (`foezz.innogamescdn.com/...-a1b2c3d4.js`).
+ */
+export function extractForgeHXUrlFromHtml(html) {
+  const bundleVarMatch = /\bclientBundleUrl\s*=\s*['"]([^'"]*ForgeHX-[^'"]+\.js)['"]/.exec(html);
+  if (bundleVarMatch) return bundleVarMatch[1];
+
+  const scriptTagMatch = /<script[^>]+src=['"]([^'"]*ForgeHX-[^'"]+\.js)['"]/i.exec(html);
+  if (scriptTagMatch) return scriptTagMatch[1];
+
+  const genericRe = /['"](https?:\/\/[^'"]*ForgeHX-[^'"]+\.js)['"]/g;
+  let m;
+  while ((m = genericRe.exec(html)) !== null) {
+    const candidate = m[1];
+    if (candidate.includes('foezz.innogamescdn.com') || candidate.endsWith('-a1b2c3d4.js')) {
+      continue;
+    }
+    return candidate;
+  }
+  return null;
+}
+
+/**
+ * Extract signature salt and Client-Identification fields from ForgeHX JS bundle text.
+ */
+export function parseForgeHXBundle(forgeJs) {
+  const saltMatch = /this\._signatureHash\s*\+\s*["']([A-Za-z0-9+/=]+)["']/.exec(forgeJs);
+  if (!saltMatch) throw new Error('signature salt not found in ForgeHX bundle');
+
+  const versionMatch = /\("Client-Identification",\s*\["version=([\d.]+)",\s*"requiredVersion=([\d.]+)"/.exec(forgeJs);
+  if (!versionMatch) throw new Error('Client-Identification header versions not found in ForgeHX bundle');
+
+  const platformMatch = /_getPlatformForClientIdentifiaction\s*:\s*function\s*\(\)\s*{\s*return\s*["']([^"']+)["']\s*}/.exec(forgeJs);
+  const platformVersionMatch = /_getPlatformVersionForClientIdentification\s*:\s*function\s*\(\)\s*{\s*return\s*["']([^"']+)["']\s*}/.exec(forgeJs);
+  if (!platformMatch || !platformVersionMatch) {
+    throw new Error('platform info not found in ForgeHX bundle');
+  }
+
+  return {
+    salt           : saltMatch[1],
+    version        : versionMatch[1],
+    requiredVersion: versionMatch[2],
+    platform       : platformMatch[1],
+    platformVersion: platformVersionMatch[1]
+  };
+}
+
+/**
+ * Resolve which world IDs to run against based on CLI/config and player's active worlds.
+ */
+export function resolveTargetWorlds(cfg = {}) {
+  const playerWorldIds = Object.keys(state.player.worlds || {});
+
+  if (cfg.world) {
+    if (cfg.world === 'all') return playerWorldIds;
+    return String(cfg.world)
+      .split(',')
+      .map(w => w.trim())
+      .filter(Boolean);
+  }
+
+  if (cfg.worlds) {
+    if (cfg.worlds === 'all') return playerWorldIds;
+    if (Array.isArray(cfg.worlds) && cfg.worlds.length > 0) {
+      return cfg.worlds.map(w => String(w).trim()).filter(Boolean);
+    }
+  }
+
+  if (playerWorldIds.length === 0) return [];
+  return [playerWorldIds[6] ?? playerWorldIds[0]];
+}
+
+/**
+ * Load a world's `/game/index` login URL, reset per-world runtime state,
+ * and populate `worldCatalogHash`, `signatureSalt`, and `Client-Identification` headers.
+ */
+export async function connectWorldFromLoginUrl({ loginUrl, expectedWorldId = null, jar }) {
+  const html = await got.get(loginUrl, {
+    cookieJar: jar,
+    http2    : true,
+    headers  : { 'user-agent': USER_AGENT }
+  }).text();
+
+  const gw = extractGatewayFromHtml(html, expectedWorldId);
+  const scriptUrl = extractForgeHXUrlFromHtml(html);
+
+  if (!gw?.hash || !scriptUrl) {
+    throw new Error('unable to extract gateway h hash or ForgeHX bundle URL from /game/index');
+  }
+
+  const resolvedWorld = gw.server || expectedWorldId;
+  if (!resolvedWorld) {
+    throw new Error('unable to determine target world identifier from login page');
+  }
+
+  state.switchWorld(resolvedWorld);
+  state.loginTimestamp   = Date.now();
+  state.worldCatalogHash = gw.hash;
+
+  seedIgConvLastSite(jar, `https://${resolvedWorld}.forgeofempires.com/game/index`);
+
+  let parsed = forgeBundleCache.get(scriptUrl);
+  if (!parsed) {
+    const forgeJs = await got.get(scriptUrl, {
+      http2  : true,
+      headers: { 'user-agent': USER_AGENT }
+    }).text();
+    parsed = parseForgeHXBundle(forgeJs);
+    forgeBundleCache.set(scriptUrl, parsed);
+  }
+
+  state.signatureSalt = parsed.salt;
+  state.setHeaderInfo(
+    parsed.version,
+    parsed.requiredVersion,
+    parsed.platform,
+    parsed.platformVersion
+  );
+
+  return resolvedWorld;
+}
+
+/**
+ * Join a specific world via `play_now_login` and initialize its gateway hash & ForgeHX keys.
+ */
+export async function joinWorld({ worldId, jar, region = 'fr' }) {
+  const portalOrigin = `https://${region}0.forgeofempires.com`;
+
+  const join = await got
+    .post(`${portalOrigin}/start/index?action=play_now_login`, {
+      cookieJar: jar,
+      form     : { json: JSON.stringify({ world_id: worldId }) },
+      http2    : true,
+      headers  : {
+        origin            : portalOrigin,
+        referer           : `${portalOrigin}/page/`,
+        'user-agent'      : USER_AGENT,
+        'x-requested-with': 'XMLHttpRequest',
+        'content-type'    : 'application/x-www-form-urlencoded'
+      }
+    })
+    .json();
+
+  if (!join?.login_url) {
+    throw new Error(`play_now_login response missing login_url for world "${worldId}"`);
+  }
+
+  const connectedWorld = await connectWorldFromLoginUrl({
+    loginUrl       : join.login_url,
+    expectedWorldId: worldId,
+    jar
+  });
+
+  log(`[CONNECTION] Successful connection to world: ${chalk.yellow(connectedWorld)} (client v${state.header.version})`);
+  return connectedWorld;
+}
 
 export async function initSession(cfg) {
-	/* ── scaffolding ──────────────────────────────────────────────────── */
-	const jar   = new CookieJar();
-	// seedMandatoryCookies(jar);
-	// seedMetricsUvId(jar);
-	// seedUetCookies(jar);
-	// seedUrlParameters(jar);
-	console.log(
-		util.inspect(
-			jar.serializeSync().cookies,  // array of raw cookie objects
-			{ depth: null, colors: true }
-		)
-	);
-	console.log(jar.getCookieStringSync('https://fr-play.forgeofempires.com'));
-	
-	const trace = resp => {
-		const status =
-			resp.statusCode ?? resp.rawResponse?.statusCode;
-			log('[STATUS]', status);
-		return resp;
-	};
+  const region       = cfg.region || 'fr';
+  const playOrigin   = `https://${region}-play.forgeofempires.com`;
+  const portalOrigin = `https://${region}0.forgeofempires.com`;
 
-	const play = got.extend({
-		prefixUrl: 'https://fr-play.forgeofempires.com',
-		cookieJar: jar,
-		http2: true,
-		headers: {
-			'user-agent': 'Mozilla/5.0 (Macintosh) Chrome/137 Safari/537.36',
-			'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8'
-		}
-	});
+  /* ── Cookie jar scaffolding (matches browser pre-login cookie state) ── */
+  const jar = new CookieJar();
+  seedMandatoryCookies(jar, region);
+  seedMetricsUvId(jar);
+  seedUrlParameters(jar);
+  seedIgConvLastSite(jar, `${playOrigin}/`);
 
-	/* ── 1 · account login ─────────────────────────────────────────────── */
-	const login = await play
-		.post('api/login', {
-			json: { username: cfg.username, password: cfg.password, useRememberMe: false },
-			headers: {
-				origin:  'https://fr-play.forgeofempires.com',
-				referer: 'https://fr-play.forgeofempires.com/'
-			}
-		})
-		.json();
+  const play = got.extend({
+    prefixUrl: playOrigin,
+    cookieJar: jar,
+    http2    : true,
+    headers  : {
+      'user-agent'     : USER_AGENT,
+      'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8'
+    }
+  });
 
-	if (!login.redirectUrl) throw new Error('login response missing redirectUrl');
-	await got.get(login.redirectUrl, { cookieJar: jar, http2: true, hooks: { afterResponse: [trace] } });
-	log(`[CONNECTION] Successful log-in with account: ${chalk.yellow(cfg.username)}`)
+  /* ── 1 · Account login ─────────────────────────────────────────────── */
+  const login = await play
+    .post('api/login', {
+      json: {
+        username     : cfg.username,
+        password     : cfg.password,
+        useRememberMe: Boolean(cfg.useRememberMe ?? false)
+      },
+      headers: {
+        origin : playOrigin,
+        referer: `${playOrigin}/`
+      }
+    })
+    .json();
 
-	/* ── 2 · world catalogue ───────────────────────────────────────────── */
-	await sleep(randomBetween(0.8, 1.2));
-	const worlds = await got
-		.post(
-			'https://fr0.forgeofempires.com/start/index?action=fetch_worlds_for_login_page',
-			{
-				cookieJar: jar,
-				form: { json: 'null' },
-				http2: true,
-				headers: {
-					origin:  'https://fr0.forgeofempires.com',
-					referer: 'https://fr0.forgeofempires.com/page/',
-					'x-requested-with': 'XMLHttpRequest'
-				}
-			}
-		)
-		.json();
+  if (!login.redirectUrl) throw new Error('login response missing redirectUrl');
+  await got.get(login.redirectUrl, {
+    cookieJar: jar,
+    http2    : true,
+    headers  : { 'user-agent': USER_AGENT }
+  });
+  log(`[CONNECTION] Successful log-in with account: ${chalk.yellow(cfg.username)}`);
 
-	state.setPlayerInfo(worlds);
-	state.setWorldCatalog(worlds.worlds);
+  /* ── 2 · World catalogue ───────────────────────────────────────────── */
+  await sleep(randomBetween(0.8, 1.2));
+  const worlds = await got
+    .post(`${portalOrigin}/start/index?action=fetch_worlds_for_login_page`, {
+      cookieJar: jar,
+      form     : { json: 'null' },
+      http2    : true,
+      headers  : {
+        origin            : portalOrigin,
+        referer           : `${portalOrigin}/page/`,
+        'user-agent'      : USER_AGENT,
+        'x-requested-with': 'XMLHttpRequest'
+      }
+    })
+    .json();
 
-	const world = Object.keys(state.player.worlds)[6];
-	state.switchWorld(world);
+  state.setPlayerInfo(worlds);
+  state.setWorldCatalog(worlds.worlds ?? []);
 
-	/* ── 3 · join world host ───────────────────────────────────────────── */
-	await sleep(randomBetween(0.8, 1.2));
-	const join = await got
-		.post(
-			'https://fr0.forgeofempires.com/start/index?action=play_now_login',
-			{
-				cookieJar: jar,
-				form: { json: JSON.stringify({ world_id: world }) },
-				http2: true,
-				headers: {
-					origin:  'https://fr0.forgeofempires.com',
-					referer: 'https://fr0.forgeofempires.com/page/',
-					'x-requested-with': 'XMLHttpRequest',
-					'content-type': 'application/x-www-form-urlencoded'
-				}
-			}
-		)
-		.json();
+  const targetWorlds = resolveTargetWorlds(cfg);
+  if (targetWorlds.length === 0) {
+    throw new Error('No playable worlds found on this account');
+  }
 
-	log(`[CONNECTION] Successful connection to world: ${chalk.yellow(world)}`);
-	state.loginTimestamp = Date.now();
+  /* ── 3 · Join initial world & extract h + ForgeHX 1.350 headers ───── */
+  await sleep(randomBetween(0.8, 1.2));
+  await joinWorld({ worldId: targetWorlds[0], jar, region });
 
-	/* ── 4 · extract h and salt ────────────────────────────────────────── */
-	const html = await got.get(join.login_url, { cookieJar: jar, http2: true }).text();
-	const hMatch       = /gatewayUrl:\s*'[^']*?\?h=([^']+)'/.exec(html);
-	const scriptMatch = /['"]([^'"]*ForgeHX-[a-f0-9]{8}\.js)['"]/.exec(html);
+  const game = got.extend({
+    cookieJar: jar,
+    http2    : true,
+    headers  : {
+      'accept'         : '*/*',
+      'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8',
+      'cache-control'  : 'no-cache',
+      'user-agent'     : USER_AGENT
+    }
+  });
 
-	if (!hMatch || !scriptMatch) throw new Error('unable to extract h or ForgeHX path');
-	
-	state.worldCatalogHash = hMatch[1];
+  setActiveTransport({ client: game, jar });
 
-	const forgeJs = await got.get(scriptMatch[1], { http2: true }).text();
-	const saltMatch = /this\._signatureHash\s*\+\s*["']([A-Za-z0-9+/=]+)["']/.exec(forgeJs);
-
-	if (!saltMatch) throw new Error('signature salt not found');
-	state.signatureSalt = saltMatch[1];
-
-	// log(`h=${state.worldCatalogHash}  salt=${state.signatureSalt}`);
-
-	/* ── Get header info ──────────────────────────────────────────────────────────── */
-	const versionMatch = /\("Client-Identification",\s*\["version=([\d.]+)",\s*"requiredVersion=([\d.]+)"/.exec(forgeJs);
-	if (!versionMatch) throw new Error('Client-Identification header versions not found');
-
-	const platformMatch = /_getPlatformForClientIdentifiaction\s*:\s*function\s*\(\)\s*{\s*return\s*["']([^"']+)["']\s*}/.exec(forgeJs);
-	const platformVersionMatch = /_getPlatformVersionForClientIdentification\s*:\s*function\s*\(\)\s*{\s*return\s*["']([^"']+)["']\s*}/.exec(forgeJs);
-	if (!platformMatch || !platformVersionMatch) throw new Error('platform info not found');
-
-	// call into state to assign
-	state.setHeaderInfo(
-		versionMatch[1],        // version
-		versionMatch[2],        // requiredVersion
-		platformMatch[1],      // platform
-		platformVersionMatch[1]    // platformVersion
-	);
-
-	const game = got.extend({
-		cookieJar: jar,
-		http2:      true,
-		headers: {
-			'accept'         : '*/*',
-			'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8',
-			'cache-control'  : 'no-cache',
-			'user-agent'     : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36'
-		}
-	});
-
-	return { play, game, jar, cfg };
+  return { play, game, jar, cfg, targetWorlds, region };
 }

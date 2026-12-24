@@ -1,44 +1,39 @@
 // src/utils/progressBar.js
 // -----------------------------------------------------------------------------
-//  A minimal, reusable progress‑bar helper for in‑place terminal rendering.
-//  Usage:
-//      import { ProgressBar } from '../utils/progressBar.js';
-//      const bar = new ProgressBar('[Friends]', { color: 'green' });
-//      bar.start(total);
-//      ...bar.tick();      // on each completed unit
-//      bar.stop();         // when finished
+//  A minimal, reusable progress-bar helper for in-place terminal rendering.
+//  Gracefully degrades when stdout is not an interactive TTY (cron/Docker/logs).
 // -----------------------------------------------------------------------------
-import chalk from 'chalk';
+import chalk    from 'chalk';
 import readline from 'readline';
-import { log } from '../logger.js';
+import { log }  from '../logger.js';
 
-/**
- * Simple terminal progress bar.
- */
 export class ProgressBar {
   /**
    * @param {string} label – Fixed label printed in front of the bar (e.g. "[Friends]").
    * @param {{color?: string, width?: number}} [opts]
    */
   constructor(label = '', opts = {}) {
-    this.label   = label;
-    this.width   = opts.width ?? 60;
-    this.color   = opts.color ?? 'green';
-    this.colorFn = chalk[this.color] ?? chalk.green;
-    this.total   = 0;
-    this.done    = 0;
-    this._reserved = false; // whether we already wrote a dummy line
+    this.label     = label;
+    this.width     = opts.width ?? 60;
+    this.color     = opts.color ?? 'green';
+    this.colorFn   = chalk[this.color] ?? chalk.green;
+    this.total     = 0;
+    this.done      = 0;
+    this._reserved = false;
+    this._isTTY    = Boolean(process.stdout?.isTTY);
   }
 
   /** Reserve a line and paint the empty bar. */
   start(total) {
     this.total = Math.max(1, total);
     this.done  = 0;
-    if (!this._reserved) {
+    if (this._isTTY && !this._reserved) {
       process.stdout.write('\n');
       this._reserved = true;
     }
-    this._render();
+    if (this._isTTY) {
+      this._render();
+    }
   }
 
   /** Increment the bar by `step` (default 1). */
@@ -53,7 +48,7 @@ export class ProgressBar {
     this._render();
   }
 
-  /** Final newline so following logs appear below the bar. */
+  /** Finalize the bar. */
   stop() {
     if (this._reserved) {
       this._reserved = false;
@@ -61,13 +56,15 @@ export class ProgressBar {
   }
 
   _render() {
-    const filled   = Math.round((this.done / this.total) * this.width);
-    const empty    = this.width - filled;
-    const percent  = Math.round((this.done / this.total) * 100);
+    const filled  = Math.round((this.done / this.total) * this.width);
+    const empty   = this.width - filled;
+    const percent = Math.round((this.done / this.total) * 100);
 
-    readline.moveCursor(process.stdout, 0, -1);
-    readline.clearLine(process.stdout, 0);
-    readline.cursorTo(process.stdout, 0);
+    if (this._isTTY) {
+      readline.moveCursor(process.stdout, 0, -1);
+      readline.clearLine(process.stdout, 0);
+      readline.cursorTo(process.stdout, 0);
+    }
 
     const bar = this.colorFn('■'.repeat(filled)) + chalk.gray('·'.repeat(empty));
     log(
@@ -79,5 +76,4 @@ export class ProgressBar {
   }
 }
 
-/** Convenience factory. */
 export const createProgressBar = (label, opts) => new ProgressBar(label, opts);

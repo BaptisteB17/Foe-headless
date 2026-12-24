@@ -1,76 +1,73 @@
 // src/tasks/manageInvitations.js
-import chalk                    from 'chalk';
-import { payloadBuilder }       from '../packetHandler.js';
-import { sendPacket }           from '../transport/sendPacket.js';
-import { state }                from '../stateStore.js';
-import { sleep, randomBetween } from '../utils/sleep.js';
-import { log }                  from '../logger.js';
-import { ProgressBar }          from '../utils/progressBar.js';
+import chalk                        from 'chalk';
+import { payloadBuilder }           from '../packetHandler.js';
+import { sendPacket }               from '../transport/sendPacket.js';
+import { state }                    from '../stateStore.js';
+import { sleepBetween, sleepHuman } from '../utils/sleep.js';
+import { log, warn }                from '../logger.js';
+import { ProgressBar }              from '../utils/progressBar.js';
 
 /**
- * Task: search a random clan, fetch its members, and send friend invitations
+ * Task: send friend invitations to members of a randomly chosen top-50 clan.
  */
-
-export default async function manageInvitations({ cfg, client, jar }) {
-  // 1. fetch clan rankings
-  const rankPayload = payloadBuilder.generatePayload(
-    'RankingService',
-    'searchRanking'
-  );
+export async function manageInvitations({ client, jar } = {}) {
+  // 1. Fetch clan rankings
+  const rankPayload = payloadBuilder.generatePayload('RankingService', 'searchRanking');
   await sendPacket({ client, jar }, rankPayload);
-  await sleep(randomBetween(0.3, 0.7));
+  await sleepBetween(2000, 3500);
 
-  // 2. fetch clan members
-  const clanPayload = payloadBuilder.generatePayload(
-    'ClanService',
-    'getClanData'
-  );
-  // append selected clan id
-  clanPayload[0].requestData.push(state.randomClanId);
-  await sendPacket({ client, jar }, clanPayload);
-  await sleep(randomBetween(0.3, 0.7));
-
-  // 3. invite players
-  const toInvite = [...state.playersToInvite];
-  const total = toInvite.length;
-
-  if (total === 0) {
-    log('[Invitations] No players to invite'); 
+  if (state.randomClanId == null) {
+    log('[Invitations] No candidate clan found in rankings');
     return;
   }
 
-  log(`[Invitations] Sending ${chalk.yellow(total)} friend requests…`);
+  // 2. Fetch clan members
+  const clanPayload = payloadBuilder.generatePayload('ClanService', 'getClanData');
+  clanPayload[0].requestData.push(state.randomClanId);
+  await sendPacket({ client, jar }, clanPayload);
+  await sleepBetween(1500, 2500);
 
-  // ProgressBar handles line reservation & redraws internally
+  // 3. Invite players
+  const toInvite = [...state.playersToInvite];
+  const total    = toInvite.length;
+
+  if (total === 0) {
+    log('[Invitations] No players to invite');
+    return;
+  }
+
+  log(`[Invitations] Sending up to ${chalk.yellow(total)} friend requests…`);
+
   const bar = new ProgressBar('>', { color: 'green', width: 60 });
   bar.start(total);
 
   for (const playerId of toInvite) {
-    // Safety limits -----------------------------------------------------------
     if (state.totalFriendsCount >= 140 || state.invitedPlayersCount >= 80) {
       break;
     }
 
-    // Build invite payload ----------------------------------------------------
-    const invitePayload = payloadBuilder.generatePayload(
-      'FriendService',
-      'invitePlayerById'
-    );
+    const invitePayload = payloadBuilder.generatePayload('FriendService', 'invitePlayerById');
     invitePayload[0].requestData.push(playerId);
 
-    await sendPacket({ client, jar }, invitePayload);
+    const respBatch  = await sendPacket({ client, jar }, invitePayload);
+    const inviteResp = Array.isArray(respBatch)
+      ? respBatch.find(r => r?.requestClass === 'FriendService' && r?.requestMethod === 'invitePlayerById')
+      : null;
 
-    // State bookkeeping -------------------------------------------------------
-    state.invitedPlayersCount++;
-    state.totalFriendsCount++;
+    if (inviteResp?.responseData?.__class__ === 'Error') {
+      warn(`[Invitations] Skipped invite for ${playerId}: ${inviteResp.responseData.message || 'Error'}`);
+    } else {
+      state.invitedPlayersCount++;
+      state.totalFriendsCount++;
+    }
 
-    // Advance progress --------------------------------------------------------
     bar.tick();
-    await sleep(randomBetween(0.3, 0.7));
+    await sleepHuman(1400, 0.4);
   }
 
-  // Finish --------------------------------------------------------------------
   bar.stop();
-  log('[Invitations] All invites sent');
+  log('[Invitations] Friend invitation pass completed');
   process.stdout.write('\n');
 }
+
+export default manageInvitations;

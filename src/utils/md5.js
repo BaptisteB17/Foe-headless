@@ -156,6 +156,8 @@ class RW {
     }
 }
 
+export { RW };
+
 export function md5(input) {
     return RW.md5(input);
 }
