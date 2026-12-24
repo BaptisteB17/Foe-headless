@@ -17,6 +17,7 @@ import chalk               from 'chalk';
 import { state }           from '../stateStore.js';
 import { log, warn, err }  from '../logger.js';
 import { responseHandler } from '../packetHandler.js';
+import { recordWsEvent }   from '../utils/packetLogger.js';
 
 const RECONNECTION_TIMEOUTS    = [1_000, 2_000, 4_000, 8_000, 15_000, 30_000];
 const RANDOM_TIMEOUT_MAX       = 2_000;
@@ -98,10 +99,14 @@ export class SocketClient {
    * Cleanly shut down the socket, keepalive ping, state logging, and reconnect timers.
    */
   close() {
+    const hadSocket = Boolean(this._ws || this._connected);
     this._closedIntentionally = true;
     this.stopStateLogging();
     this._clearReconnectTimers();
     this._resetSocket();
+    if (hadSocket) {
+      recordWsEvent('WS_CLOSE', { worldId: this.worldId, reason: 'client_close' });
+    }
     this._connected           = false;
     this._authenticated       = false;
     this._connectionState     = 0;
@@ -217,6 +222,7 @@ export class SocketClient {
     };
 
     this._ws.send(JSON.stringify(payload));
+    recordWsEvent('WS_SEND', { worldId: this.worldId, frame: payload });
     return requestId;
   }
 
@@ -313,8 +319,15 @@ export class SocketClient {
         : null;
       if (timeoutId?.unref) timeoutId.unref();
 
+      const handshakeHeaders = this._buildHandshakeHeaders();
+      recordWsEvent('WS_CONNECT', {
+        url    : this.url,
+        worldId: this.worldId,
+        headers: handshakeHeaders
+      });
+
       const ws = new WebSocket(this.url, {
-        headers           : this._buildHandshakeHeaders(),
+        headers           : handshakeHeaders,
         perMessageDeflate : true
       });
 
@@ -396,6 +409,7 @@ export class SocketClient {
     this._pingTimer = setInterval(() => this._sendPing(), pingIntervalMs);
     if (this._pingTimer.unref) this._pingTimer.unref();
 
+    recordWsEvent('WS_OPEN', { url: this.url, worldId: this.worldId });
     log(`[WS] Connected to ${chalk.cyan(this.url)}`);
     this.authenticate();
   }
@@ -404,21 +418,28 @@ export class SocketClient {
     if (this._connected && this._ws?.readyState === WebSocket.OPEN) {
       try {
         this._ws.send('PING');
+        recordWsEvent('WS_PING', { worldId: this.worldId, frame: 'PING' });
       } catch { /* close handler will schedule reconnect */ }
     }
   }
 
   _onSocketMessage(raw) {
     const text = typeof raw === 'string' ? raw : raw.toString('utf8');
-    if (text === 'PONG') return;
+    if (text === 'PONG') {
+      recordWsEvent('WS_PONG', { worldId: this.worldId, frame: 'PONG' });
+      return;
+    }
 
     let parsed;
     try {
       parsed = JSON.parse(text);
     } catch {
+      recordWsEvent('WS_MESSAGE', { worldId: this.worldId, frame: text.slice(0, 200) });
       warn(`[WS] Received non-JSON frame: ${text.slice(0, 120)}`);
       return;
     }
+
+    recordWsEvent('WS_MESSAGE', { worldId: this.worldId, frame: parsed });
 
     if (this._handleAuthIfPresent(parsed)) {
       return;
@@ -513,13 +534,15 @@ export class SocketClient {
     }
   }
 
-  _onSocketDisconnected() {
+  _onSocketDisconnected(code, reason) {
+    recordWsEvent('WS_CLOSE', { worldId: this.worldId, code, reason });
     if (!this._closedIntentionally) {
       this._requestReconnect();
     }
   }
 
   _onSocketConnectionFault(error) {
+    recordWsEvent('WS_ERROR', { worldId: this.worldId, error });
     if (!this._closedIntentionally) {
       warn(`[WS] Connection fault: ${error?.message || error}`);
       this._requestReconnect();
@@ -559,6 +582,8 @@ export class SocketClient {
     const idx = Math.min(this._reconnectTries, RECONNECTION_TIMEOUTS.length - 1);
     const delayMs = RECONNECTION_TIMEOUTS[idx] + Math.floor(Math.random() * RANDOM_TIMEOUT_MAX);
     this._reconnectTries++;
+
+    recordWsEvent('WS_RECONNECT', { worldId: this.worldId, attempt: this._reconnectTries, delayMs });
 
     this._reconnectTimer = setTimeout(() => {
       this._reconnectTimer = null;

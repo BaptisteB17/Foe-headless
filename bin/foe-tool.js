@@ -7,6 +7,7 @@ import { createScheduler }                    from '../src/scheduler.js';
 import { log, err }                           from '../src/logger.js';
 import { sleepBetween }                       from '../src/utils/sleep.js';
 import { closeActiveSocket }                  from '../src/transport/socketClient.js';
+import { startPacketLog, closePacketLog }     from '../src/utils/packetLogger.js';
 import {
   defaultTaskList,
   taskRegistry,
@@ -15,10 +16,12 @@ import {
 
 const program = new Command();
 program
-  .option('-c, --config <file>', 'config file', 'config.yml')
-  .option('-t, --task <name>',   'run a single task, comma-separated tasks, or "all"', 'all')
-  .option('-w, --world <world>', 'override target world (e.g. "fr5", "fr4,fr5", or "all")')
-  .option('--list-tasks',        'list available tasks and exit')
+  .option('-c, --config <file>',    'config file', 'config.yml')
+  .option('-t, --task <name>',      'run a single task, comma-separated tasks, or "all"', 'all')
+  .option('-w, --world <world>',    'override target world (e.g. "fr5", "fr4,fr5", or "all")')
+  .option('-r, --record-log [file]','record all HTTP & WebSocket exchanges to a redacted JSONL file')
+  .option('--recordlog [file]',     'alias for --record-log')
+  .option('--list-tasks',           'list available tasks and exit')
   .parse(process.argv);
 
 (async () => {
@@ -49,12 +52,19 @@ program
     cfg.world = opts.world;
   }
 
+  const recordOpt = opts.recordLog ?? opts.recordlog ?? cfg.recordLog;
+  if (recordOpt) {
+    const logPath = startPacketLog(recordOpt === true ? undefined : recordOpt);
+    log(`[RECORD] Recording all HTTP & WebSocket exchanges (redacted) to ${chalk.cyan(logPath)}`);
+  }
+
   // Validate requested task names before logging in
   let plannedTasks;
   try {
     plannedTasks = resolveWorldTasks(opts.task, cfg.tasks);
   } catch (taskErr) {
     err(taskErr.message);
+    await closePacketLog();
     process.exit(1);
   }
 
@@ -95,9 +105,11 @@ program
 
   log('✅ All tasks finished');
   closeActiveSocket();
+  await closePacketLog();
   process.exit(0);
-})().catch(fatal => {
+})().catch(async fatal => {
   err('[FATAL]', fatal);
   closeActiveSocket();
+  await closePacketLog();
   process.exit(1);
 });

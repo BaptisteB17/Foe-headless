@@ -8,6 +8,8 @@ Usage:
   node bin/foe-tool.js -c config.yml
   node bin/foe-tool.js -c config.yml -t investMaxROI
   node bin/foe-tool.js -c config.yml -t collectProductionAll,collectPolivate,guildExpedition -w all
+  node bin/foe-tool.js -c config.yml -t startup --record-log
+  node bin/foe-tool.js -c config.yml -t collectPolivate,visitTavern --record-log logs/capture.jsonl
   node bin/foe-tool.js --list-tasks
 
 Default pipeline (matching FoE-Tool `main.js`):

@@ -20,6 +20,9 @@ maxAttemptCost: 60
 targetGreatBuilding: "X_AllAge_Expedition"
 minROI: 0.10
 
+# Optional: record all HTTP & WebSocket exchanges (redacted JSONL)
+# recordLog: true  # or a custom path like "logs/my-run.jsonl"
+
 # Optional custom task list (omit to run the default FoE-Tool pipeline):
 # tasks:
 #   - collectProductionAll

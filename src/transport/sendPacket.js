@@ -1,5 +1,6 @@
 import { buildSignature }                from '../utils/signature.js';
 import { getClientIdentificationHeader } from '../utils/clientHeader.js';
+import { recordHttpExchange }            from '../utils/packetLogger.js';
 import { state }                         from '../stateStore.js';
 import { log, err }                      from '../logger.js';
 import { responseHandler }               from '../packetHandler.js';
@@ -28,28 +29,40 @@ async function _dispatchPacket({ client: game, jar }, payload) {
     throw new Error('World connection not initialized (missing currentWorld or worldCatalogHash)');
   }
 
-  const body      = JSON.stringify(payload);
-  const signature = buildSignature(body);
-  const url       = `https://${state.currentWorld}.forgeofempires.com/game/json?h=${state.worldCatalogHash}`;
+  const body       = JSON.stringify(payload);
+  const signature  = buildSignature(body);
+  const url        = `https://${state.currentWorld}.forgeofempires.com/game/json?h=${state.worldCatalogHash}`;
+  const reqHeaders = {
+    'Content-Type'         : 'application/json',
+    'Signature'            : signature,
+    'Client-Identification': getClientIdentificationHeader(),
+    'Origin'               : `https://${state.currentWorld}.forgeofempires.com`,
+    'Referer'              : state.gameIndexUrl || `https://${state.currentWorld}.forgeofempires.com/game/index?ref=master-page-login`,
+    'Sec-Fetch-Dest'       : 'empty',
+    'Sec-Fetch-Mode'       : 'cors',
+    'Sec-Fetch-Site'       : 'same-origin'
+  };
 
+  const startedAt = Date.now();
   let res;
   try {
     res = await game.post(url, {
       body,
       cookieJar: jar,
       http2    : true,
-      headers  : {
-        'Content-Type'         : 'application/json',
-        'Signature'            : signature,
-        'Client-Identification': getClientIdentificationHeader(),
-        'Origin'               : `https://${state.currentWorld}.forgeofempires.com`,
-        'Referer'              : state.gameIndexUrl || `https://${state.currentWorld}.forgeofempires.com/game/index?ref=master-page-login`,
-        'Sec-Fetch-Dest'       : 'empty',
-        'Sec-Fetch-Mode'       : 'cors',
-        'Sec-Fetch-Site'       : 'same-origin'
-      }
+      headers  : reqHeaders
     });
   } catch (networkErr) {
+    recordHttpExchange({
+      label     : 'game_json',
+      method    : 'POST',
+      url,
+      reqHeaders,
+      reqBody   : payload,
+      durationMs: Date.now() - startedAt,
+      error     : networkErr,
+      jar
+    });
     err('[NETWORK]', networkErr.message);
     throw networkErr;
   }
@@ -59,6 +72,19 @@ async function _dispatchPacket({ client: game, jar }, payload) {
   }
 
   const responses = JSON.parse(res.body);
+
+  recordHttpExchange({
+    label     : 'game_json',
+    method    : 'POST',
+    url,
+    reqHeaders,
+    reqBody   : payload,
+    statusCode: res.statusCode,
+    resHeaders: res.headers,
+    resBody   : responses,
+    durationMs: Date.now() - startedAt,
+    jar
+  });
 
   if (Array.isArray(responses)) {
     responses.forEach(rsp => {
