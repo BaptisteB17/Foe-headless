@@ -43,7 +43,7 @@ async function _dispatchPacket({ client: game, jar }, payload) {
         'Signature'            : signature,
         'Client-Identification': getClientIdentificationHeader(),
         'Origin'               : `https://${state.currentWorld}.forgeofempires.com`,
-        'Referer'              : `https://${state.currentWorld}.forgeofempires.com/game/index?ref=master-page-login`,
+        'Referer'              : state.gameIndexUrl || `https://${state.currentWorld}.forgeofempires.com/game/index?ref=master-page-login`,
         'Sec-Fetch-Dest'       : 'empty',
         'Sec-Fetch-Mode'       : 'cors',
         'Sec-Fetch-Site'       : 'same-origin'

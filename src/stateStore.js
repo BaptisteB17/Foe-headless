@@ -11,10 +11,13 @@ function createInitialWorldRuntimeState() {
     sentRequestIds: [],
     isStartupComplete: false,
     switchWorldUrl: null,
+    gameIndexUrl: null,
+    openflVersion: 'OFL-7.1.1',
     socketGatewayUrl: null,
     socketToken: null,
     socketConnected: false,
     socketAuthenticated: false,
+    connectionStateLogging: null,
 
     // Runtime cache
     currentTime: null,

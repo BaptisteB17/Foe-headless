@@ -1,11 +1,14 @@
 // src/transport/socketClient.js
 // ----------------------------------------------------------------------------
 //  ForgeHX 1.350 WebSocket client matching SocketConnectionProvider,
-//  SocketModel, and SocketAuthenticationService behavior 1:1:
+//  SocketModel, SocketAuthenticationService, ChatService room joins,
+//  and StateLogManager / SocketStateTrackerHandler 1:1:
 //    - Single-object ServerRequest JSON framing sharing state.nextRequestId
 //    - Authenticates with SocketAuthenticationService.authWithToken([token])
-//    - Queues inbound push messages until startup calls startHandling()
+//    - Joins chat rooms (chat_global, chat_neighbors, chat_clan) after auth
+//    - Queues inbound push messages until ConfigureSocketCommand calls startHandling()
 //    - Keepalive: sends raw "PING" every 30s + random(0, 1000)ms; ignores "PONG"
+//    - Periodic LogService.logState reporting using intervalPools from setLogState
 //    - Reconnect: 5-10s cooldown -> [1,2,4,8,15,30]s + 0-2s jitter (max 15)
 //    - Re-auth: up to 3 retries with 3-8s random delay on auth failure
 // ----------------------------------------------------------------------------
@@ -15,14 +18,14 @@ import { state }           from '../stateStore.js';
 import { log, warn, err }  from '../logger.js';
 import { responseHandler } from '../packetHandler.js';
 
-const RECONNECTION_TIMEOUTS   = [1_000, 2_000, 4_000, 8_000, 15_000, 30_000];
-const RANDOM_TIMEOUT_MAX      = 2_000;
-const MAX_CONNECTION_ATTEMPTS = 15;
+const RECONNECTION_TIMEOUTS    = [1_000, 2_000, 4_000, 8_000, 15_000, 30_000];
+const RANDOM_TIMEOUT_MAX       = 2_000;
+const MAX_CONNECTION_ATTEMPTS  = 15;
 const MAX_FAILED_AUTH_ATTEMPTS = 3;
-const PING_BASE_MS            = 30_000;
-const PING_JITTER_MS          = 1_000;
-const RECONNECT_COOLDOWN_MIN  = 5_000;
-const RECONNECT_COOLDOWN_MAX  = 10_000;
+const PING_BASE_MS             = 30_000;
+const PING_JITTER_MS           = 1_000;
+const RECONNECT_COOLDOWN_MIN   = 5_000;
+const RECONNECT_COOLDOWN_MAX   = 10_000;
 
 const DEFAULT_USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
@@ -53,11 +56,22 @@ export class SocketClient {
     this._reconnectCooldownTimer = null;
     this._reconnectTimer         = null;
     this._reauthTimer            = null;
+    this._stateLogTimer          = null;
     this._reconnectTries         = 0;
     this._failedAuthAttempts     = 0;
     this._activePools            = new Set();
     this._pendingPoolNoAuth      = null;
+    this._chatRooms              = new Set();
+    this._joinedChatRooms        = new Set();
     this._lastAuthRequestId      = null;
+
+    // SocketStateTrackerHandler fields (matches LogService.logState VO)
+    this._connectionState        = 0; // 0=disconnected, 1=connected, 2=authenticated
+    this._connectionStartMs      = 0;
+    this._reconnectCount         = 0;
+    this._elapsedGameStartMs     = Date.now();
+    this._stateLogConfig         = null;
+    this._stateLogReporter       = null;
   }
 
   get isConnected() {
@@ -74,7 +88,6 @@ export class SocketClient {
 
   /**
    * Open the WebSocket connection with the exact browser handshake headers & cookies.
-   * Resolves once connected (or after `openTimeoutMs` so startup is not blocked indefinitely).
    */
   connect(openTimeoutMs = 5_000) {
     this._closedIntentionally = false;
@@ -82,14 +95,17 @@ export class SocketClient {
   }
 
   /**
-   * Cleanly shut down the socket, ping timer, and any pending reconnect/reauth timers.
+   * Cleanly shut down the socket, keepalive ping, state logging, and reconnect timers.
    */
   close() {
     this._closedIntentionally = true;
+    this.stopStateLogging();
     this._clearReconnectTimers();
     this._resetSocket();
-    this._connected     = false;
-    this._authenticated = false;
+    this._connected           = false;
+    this._authenticated       = false;
+    this._connectionState     = 0;
+    this._joinedChatRooms.clear();
     state.socketConnected     = false;
     state.socketAuthenticated = false;
   }
@@ -106,6 +122,76 @@ export class SocketClient {
     for (const msg of pending) {
       this._dispatchParsedMessage(msg);
     }
+  }
+
+  /**
+   * Build the `ConnectionState` telemetry payload matching ForgeHX's `SocketStateTrackerHandler`.
+   */
+  getConnectionStateVO() {
+    const connectedTime =
+      this._connectionState === 2 && this._connectionStartMs > 0
+        ? Math.floor((Date.now() - this._connectionStartMs) / 1_000)
+        : 0;
+
+    return {
+      __class__    : 'ConnectionState',
+      state        : this._connectionState,
+      componentId  : 'socketServer',
+      connectedTime,
+      reconnects   : this._reconnectCount
+    };
+  }
+
+  /**
+   * Start periodic `LogService.logState` reporting driven by `LogService.setLogState.intervalPools`
+   * (e.g. `{ "0": 300, "900": 600 }` -> every 300s until 900s elapsed, then every 600s).
+   */
+  startStateLogging(config, reportFn) {
+    this.stopStateLogging();
+    if (!config?.intervalPools || typeof reportFn !== 'function') return;
+
+    const pools = Object.entries(config.intervalPools)
+      .map(([threshold, interval]) => ({
+        thresholdSec: Number(threshold),
+        intervalSec : Number(interval)
+      }))
+      .filter(p => Number.isFinite(p.thresholdSec) && Number.isFinite(p.intervalSec) && p.intervalSec > 0)
+      .sort((a, b) => a.thresholdSec - b.thresholdSec);
+
+    if (pools.length === 0) return;
+
+    this._stateLogConfig   = pools;
+    this._stateLogReporter = reportFn;
+    this._scheduleNextStateLog();
+  }
+
+  stopStateLogging() {
+    if (this._stateLogTimer) {
+      clearTimeout(this._stateLogTimer);
+      this._stateLogTimer = null;
+    }
+  }
+
+  _scheduleNextStateLog() {
+    if (this._closedIntentionally || !this._stateLogConfig || !this._stateLogReporter) return;
+
+    const elapsedSec = Math.floor((Date.now() - this._elapsedGameStartMs) / 1_000);
+    let activePool = this._stateLogConfig[0];
+    for (const p of this._stateLogConfig) {
+      if (elapsedSec >= p.thresholdSec) activePool = p;
+    }
+
+    const delayMs = activePool.intervalSec * 1_000;
+    this._stateLogTimer = setTimeout(async () => {
+      this._stateLogTimer = null;
+      if (this._closedIntentionally) return;
+      try {
+        await this._stateLogReporter(this.getConnectionStateVO());
+      } catch { /* non-fatal telemetry */ }
+      this._scheduleNextStateLog();
+    }, delayMs);
+
+    if (this._stateLogTimer.unref) this._stateLogTimer.unref();
   }
 
   /**
@@ -142,6 +228,24 @@ export class SocketClient {
     const reqId = this.send('SocketAuthenticationService', 'authWithToken', [this.token]);
     this._lastAuthRequestId = reqId;
     return reqId;
+  }
+
+  joinChat(roomName) {
+    if (!roomName) return;
+    this._chatRooms.add(roomName);
+    if (!this._connected || !this._authenticated) return;
+    if (this._joinedChatRooms.has(roomName)) return;
+    this._joinedChatRooms.add(roomName);
+    this.send('ChatService', 'joinChat', [roomName]);
+  }
+
+  leaveChat(roomName) {
+    if (!roomName) return;
+    this._chatRooms.delete(roomName);
+    this._joinedChatRooms.delete(roomName);
+    if (this._connected) {
+      this.send('ChatService', 'leaveChat', [roomName]);
+    }
   }
 
   joinConnectionPool(poolName) {
@@ -256,7 +360,6 @@ export class SocketClient {
         ws.off('error', ws._foeListeners.onError);
         ws.off('message', ws._foeListeners.onMessage);
       }
-      // Prevent unhandled 'error' event while closing an aborted handshake
       ws.on('error', () => {});
       try {
         if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
@@ -278,8 +381,14 @@ export class SocketClient {
   }
 
   _onSocketConnected() {
-    this._connected = true;
-    state.socketConnected = true;
+    if (this._connectionStartMs !== 0) {
+      this._reconnectCount++;
+    }
+    this._connectionStartMs = Date.now();
+    this._connectionState   = 1;
+    this._connected         = true;
+    state.socketConnected   = true;
+    this._joinedChatRooms.clear();
     this._clearReconnectTimers();
 
     // Exact ForgeHX keepalive timer: 30000 + random(0, 1000) ms
@@ -311,7 +420,6 @@ export class SocketClient {
       return;
     }
 
-    // Always process authWithToken immediately even while buffering other startup push frames
     if (this._handleAuthIfPresent(parsed)) {
       return;
     }
@@ -331,10 +439,11 @@ export class SocketClient {
     if (!authResp) return false;
 
     const ok = Boolean(authResp.responseData);
-    this._authenticated = ok;
+    this._authenticated       = ok;
     state.socketAuthenticated = ok;
 
     if (ok) {
+      this._connectionState    = 2;
       this._failedAuthAttempts = 0;
       this._reconnectTries     = 0;
       log(`[WS] Authenticated on ${chalk.cyan(this.worldId)}`);
@@ -348,13 +457,21 @@ export class SocketClient {
       for (const pool of poolsToJoin) {
         this.send('SocketAuthenticationService', 'joinConnectionPool', [pool]);
       }
+
+      // Join any chat rooms queued before authentication completed
+      for (const room of this._chatRooms) {
+        if (!this._joinedChatRooms.has(room)) {
+          this._joinedChatRooms.add(room);
+          this.send('ChatService', 'joinChat', [room]);
+        }
+      }
     } else {
+      this._connectionState = 1;
       this._failedAuthAttempts++;
       warn(`[WS] authWithToken failed (attempt ${this._failedAuthAttempts}/${MAX_FAILED_AUTH_ATTEMPTS})`);
       this._scheduleReauthenticate();
     }
 
-    // If the batch contained other messages alongside authWithToken, route them normally
     const rest = items.filter(r => r !== authResp);
     if (rest.length > 0) {
       if (this._queueMessages) this._queuedMessages.push(rest);
@@ -414,12 +531,13 @@ export class SocketClient {
     this._resetSocket();
     this._connected           = false;
     this._authenticated       = false;
+    this._connectionState     = 0;
+    this._joinedChatRooms.clear();
     state.socketConnected     = false;
     state.socketAuthenticated = false;
 
     if (this._reconnectCooldownTimer || this._reconnectTimer) return;
 
-    // SocketConnectionProvider cooldown: random(5000, 10000)ms
     const cooldownMs =
       RECONNECT_COOLDOWN_MIN +
       Math.floor(Math.random() * (RECONNECT_COOLDOWN_MAX - RECONNECT_COOLDOWN_MIN));

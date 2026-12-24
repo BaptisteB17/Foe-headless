@@ -951,6 +951,14 @@ export const payloadBuilder = {
                         requestMethod: 'logPerformanceMetrics',
                         requestId: requestId
                     }];
+                } else if (requestMethod === 'logState') {
+                    return [{
+                        __class__: 'ServerRequest',
+                        requestData: [],
+                        requestClass: 'LogService',
+                        requestMethod: 'logState',
+                        requestId: requestId
+                    }];
                 }
                 break;
 
@@ -1729,6 +1737,11 @@ export const responseHandler = {
                     }
                     break;
                     }
+            case 'LogService':
+                if (response.requestMethod === 'setLogState' && response.responseData) {
+                    state.connectionStateLogging = response.responseData;
+                }
+                break;
             // Add more cases as needed
             default:
                 break;
